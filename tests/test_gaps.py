@@ -103,3 +103,14 @@ def test_eurostat_net_earnings_internal_consistency_before_2024():
     n = n[n["year"] <= 2023]
     d = (n["gross"] - n["tax"] - n["social_security"] + n["family_allowances"].fillna(0) - n["net"]).abs()
     assert (d < 5).all()
+
+
+def test_mne_gva_table_adds_up_and_matches_known_points():
+    g = load("mne_gva").set_index("year")
+    assert g.index.min() == 1995 and g.index.max() == 2025
+    d = (g["gva_all_sectors"] - g["gva_mne_dominated_sectors"] - g["gva_other_sectors"]).abs()
+    assert (d <= 3).all()  # CSO rounding
+    assert g.loc[2013, "gva_mne_dominated_sectors"] == pytest.approx(39558) and g.loc[2025, "gva_all_sectors"] == pytest.approx(573444)
+    assert 22 < g.loc[2013, "mne_dominated_share_pct"] < 25 and 48 < g.loc[2025, "mne_dominated_share_pct"] < 51
+    # the step in 2015 is visible in this CSO series too: the multinational-dominated sectors more than doubled in one year
+    assert g.loc[2015, "gva_mne_dominated_sectors"] / g.loc[2014, "gva_mne_dominated_sectors"] > 2

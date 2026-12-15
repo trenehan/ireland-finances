@@ -83,7 +83,7 @@ def test_report_is_built_from_data_and_complete():
     for i in range(len(j["years"])):
         tot = j["left_after_vat"][i] + j["vat_estimate"][i] + j["income_tax"][i] + j["usc"][i] + j["prsi"][i]
         assert abs(tot - 100_000) < 5, (j["years"][i], tot)
-    assert html.count("<canvas") == 21
+    assert html.count("<canvas") == 22
     assert "cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1" in html  # pinned library version
 
 
@@ -92,3 +92,17 @@ def test_published_pages_have_sources_footer_and_description():
         html = (REPORT.parent / name).read_text(encoding="utf-8")
         assert "About this page" in html and "not tax, legal or financial advice" in html
         assert '<meta name="description"' in html and "github.com/trenehan/ireland-finances" in html
+
+
+def test_graph_one_callouts_and_explanations_are_computed_and_sourced():
+    html = REPORT.read_text(encoding="utf-8")
+    d = json.loads(re.search(r"const D = (\{.*?\});\nconst css", html, re.S).group(1))
+    items = d["callouts"]["items"]
+    assert [c["n"] for c in items] == [1, 2, 3] and {c["type"] for c in items} == {"band", "point", "range"}
+    ex = " ".join(d["callouts"]["explain"])
+    assert "cso.ie/en/media/csoie/newsevents/documents/IrelandEconomicGrowthFigures.pdf" in ex and "NIE_2016_FAQS.pdf" in ex
+    assert "26.3%" in ex and "relocations of entire balance sheets" in ex
+    g = pd.read_csv(P / "mne_gva.csv").set_index("year")
+    mult = g.loc[2025, "gva_mne_dominated_sectors"] / g.loc[2013, "gva_mne_dominated_sectors"]
+    assert f"grew {mult:.1f} times" in ex  # the number in the text is the number in the data
+    assert d["gva"]["years"] == list(range(2013, 2026)) and html.count("c_gva") >= 2

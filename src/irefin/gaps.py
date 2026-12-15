@@ -95,6 +95,26 @@ def mortgage_rates() -> tuple[pd.DataFrame, list[dict]]:
     return out.loc[1995:].reset_index(), [_p(f), _p(c)]
 
 
+def mne_gva() -> tuple[pd.DataFrame, list[dict]]:
+    """Gross value added (current prices, EUR million) of the CSO's 'foreign-owned multinational enterprise dominated'
+    sectors versus all other sectors, annual sums of complete years (CSO NAQ06)."""
+    d = cso.load("NAQ06")
+    x = d[d["Statistic"] == "GVA at Current Basic Prices"].copy()
+    x["year"] = x["Quarter"].str[:4].astype(int)
+    g = x.groupby(["Sector", "year"])["value"].agg(["sum", "count"])
+    g = g[g["count"] == 4]["sum"].unstack(0)
+    out = pd.DataFrame(
+        {
+            "gva_all_sectors": g["All sectors"],
+            "gva_mne_dominated_sectors": g["Foreign-owned multinational enterprise dominated"],
+            "gva_other_sectors": g[[c for c in g.columns if c.startswith("Other sectors")][0]],
+        }
+    )
+    out["mne_dominated_share_pct"] = out["gva_mne_dominated_sectors"] / out["gva_all_sectors"] * 100
+    out.index.name = "year"
+    return out.loc[1995:].reset_index(), [_p(d)]
+
+
 def housing_supply_long() -> tuple[pd.DataFrame, list[dict]]:
     RAW_HOUSING.mkdir(parents=True, exist_ok=True)
     path = RAW_HOUSING / "esb_connections_by_sector_annually.csv"
@@ -258,7 +278,7 @@ def build_net_earnings() -> tuple[pd.DataFrame, pd.DataFrame, list[dict]]:
 
 def build_all() -> dict:
     manifest = {}
-    for name, fn in {"house_prices_long": house_prices_long, "mortgage_rates": mortgage_rates, "housing_supply_long": housing_supply_long}.items():
+    for name, fn in {"house_prices_long": house_prices_long, "mortgage_rates": mortgage_rates, "housing_supply_long": housing_supply_long, "mne_gva": mne_gva}.items():
         df, prov = fn()
         df.to_csv(PROCESSED / f"{name}.csv", index=False)
         manifest[name] = {"rows": len(df), "years": [int(df.year.min()), int(df.year.max())], "sources": prov}

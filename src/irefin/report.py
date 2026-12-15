@@ -41,6 +41,36 @@ def build_data() -> dict:
         "GDP per head": idx(gdp_pc), "GNI* per head": idx(gni_pc), "Personal consumption per head": idx(cons), "Median equivalised income": idx(med),
     }
     d = {"index_1995": {n: [[int(y), round(float(v), 1)] for y, v in s.items()] for n, s in series_1.items()}}
+    g = {"GDP per head": gdp_pc, "GNI* per head": gni_pc, "Personal consumption per head": cons}
+    chg = lambda ser, a, b: (float(ser.loc[b]) / float(ser.loc[a]) - 1) * 100  # noqa: E731
+    CSO_PRESS = "https://www.cso.ie/en/media/csoie/newsevents/documents/IrelandEconomicGrowthFigures.pdf"
+    CSO_FAQ = "https://www.cso.ie/en/media/csoie/methods/nationalincomeandexpenditureannualresults/NIE_2016_FAQS.pdf"
+    mg = _r("mne_gva").set_index("year")
+    tcm = _r("tax_composition").set_index("year")
+    mne_x = float(mg["gva_mne_dominated_sectors"].loc[2025] / mg["gva_mne_dominated_sectors"].loc[2013])
+    oth_x = float(mg["gva_other_sectors"].loc[2025] / mg["gva_other_sectors"].loc[2013])
+    inc13 = float((mg["gva_mne_dominated_sectors"].loc[2025] - mg["gva_mne_dominated_sectors"].loc[2013]) / (mg["gva_all_sectors"].loc[2025] - mg["gva_all_sectors"].loc[2013]) * 100)
+    inc15 = float((mg["gva_mne_dominated_sectors"].loc[2025] - mg["gva_mne_dominated_sectors"].loc[2015]) / (mg["gva_all_sectors"].loc[2025] - mg["gva_all_sectors"].loc[2015]) * 100)
+    ratio = na["gdp"] / na["gni_star"]
+    cpi_x = float(cpi.loc[2025] / cpi.loc[2013])
+    d["gva"] = {
+        "years": [int(y) for y in mg.loc[2013:2025].index],
+        "mne": [round(float(v) / 1000, 1) for v in mg.loc[2013:2025, "gva_mne_dominated_sectors"]],
+        "other": [round(float(v) / 1000, 1) for v in mg.loc[2013:2025, "gva_other_sectors"]],
+        "share": [round(float(v), 1) for v in mg.loc[2013:2025, "mne_dominated_share_pct"]],
+    }
+    d["callouts"] = {
+        "items": [
+            {"type": "band", "n": 1, "from": 2008, "to": 2012, "label": "Crash"},
+            {"type": "point", "n": 2, "series": "GDP per head", "x": 2015, "lx": 2007.2, "ly": 352, "label": f"2015: GDP per head +{chg(gdp_pc, 2014, 2015):.0f}% in one year"},
+            {"type": "range", "n": 3, "from": 2013, "to": 2025, "label": "2013 to 2025"},
+        ],
+        "explain": [
+            f"<b>The crash, 2008 to 2012.</b> From 2007 to 2012 GDP per head fell {abs(chg(gdp_pc, 2007, 2012)):.0f}%, household consumption per head {abs(chg(cons, 2007, 2012)):.0f}% and GNI* per head {abs(chg(gni_pc, 2007, 2012)):.0f}% (real, per head).",
+            f"<b>2015: a one-off step.</b> On this chart's measure GDP per head rose {chg(gdp_pc, 2014, 2015):.0f}% in 2015 (after {chg(gdp_pc, 2013, 2014):.0f}% in 2014), against {chg(gni_pc, 2014, 2015):.0f}% for GNI* and {chg(cons, 2014, 2015):.1f}% for household consumption. The CSO measured a 26.3% rise in real GDP for 2015 and called it unprecedented in OECD economies; in the same release personal consumption rose 4.5%, employment 2.6% and retail sales volume 8.2% (<a href=\"{CSO_PRESS}\">CSO press statement, 13 July 2016</a>). It later explained that the level shift was \"driven by relocations of entire balance sheets to Ireland\", dominated by intellectual property (<a href=\"{CSO_FAQ}\">CSO national income and expenditure 2016 FAQ</a>). Our figure differs from the CSO's because this chart divides nominal GDP by population and consumer prices instead of using the CSO's volume measure.",
+            f"<b>2013 to 2025: the sustained rise.</b> Over these years GDP per head rose {float(gdp_pc.loc[2025] / gdp_pc.loc[2013]):.1f} times (real, per head), GNI* per head {float(gni_pc.loc[2025] / gni_pc.loc[2013]):.1f} times and household consumption per head {float(cons.loc[2025] / cons.loc[2013]):.1f} times. The CSO's quarterly accounts split value added between sectors dominated by foreign-owned multinationals and all other sectors (chart below). In current prices the multinational-dominated sectors grew {mne_x:.1f} times between 2013 and 2025, against {oth_x:.1f} times for all other sectors (consumer prices rose {(cpi_x - 1) * 100:.0f}% over the same years). Their share of total value added went from {float(mg['mne_dominated_share_pct'].loc[2013]):.0f}% to {float(mg['mne_dominated_share_pct'].loc[2025]):.0f}%, and they account for {inc13:.0f}% of the increase in value added since 2013 ({inc15:.0f}% of the increase after 2015's step). The gap between GDP and GNI* also widened: GDP was {float(ratio.loc[2013]):.2f} times GNI* in 2013 and {float(ratio.loc[2025]):.2f} times in 2025, and the difference is profit paid abroad and the effects of re-domiciled companies and of depreciation on relocated intellectual property and leased aircraft, which GNI* removes. Corporation tax receipts (CSO general government accounts) rose from EUR {float(tcm['corporation_tax'].loc[2013]) / 1000:.1f}bn to EUR {float(tcm['corporation_tax'].loc[2025]) / 1000:.1f}bn. GDP per head also swings: it fell {abs(chg(gdp_pc, 2022, 2023)):.0f}% in 2023 while consumption rose {chg(cons, 2022, 2023):.0f}%. The CSO has said that, because of the globalised nature of the economy, GDP and GNP do not always help to understand what is happening, and it publishes GNI*, which excludes re-domiciled companies and the depreciation of relocated intellectual property and leased aircraft.",
+        ],
+    }
     d["gov"] = {
         "Revenue per head": _series(gov.reset_index(), "year", "revenue_total_real_per_head"),
         "Spending per head": _series(gov.reset_index(), "year", "expenditure_total_real_per_head"),
@@ -184,6 +214,9 @@ p,li{max-width:75ch}
 .chart{position:relative;height:320px}
 .chart.tall{height:420px}
 .note{color:var(--mute);font-size:.88rem;margin:6px 0 0}
+.callouts{list-style:none;margin:12px 0 0;padding:0;counter-reset:c}
+.callouts li{position:relative;padding:0 0 10px 34px;font-size:.92rem;max-width:80ch}
+.callouts li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
@@ -214,6 +247,10 @@ a{color:var(--accent)}
 <h2>1. "Rich on paper"</h2>
 <p>Real (2025 prices) per-head measures, 1995 = 100. GDP per head is inflated by multinational activity; the household-side measures are what people actually have to spend.</p>
 <div class="card"><div class="chart"><canvas id="c_index"></canvas></div>
+<ol id="idx_callouts" class="callouts"></ol>
+<h3>What drove the rise: value added by type of sector (EUR billion, current prices)</h3>
+<div class="chart"><canvas id="c_gva"></canvas></div>
+<p class="note">Source: CSO quarterly national accounts, gross value added for sectors dominated by foreign-owned multinational enterprises and for all other sectors; annual sums. Current prices, so inflation is included in both.</p>
 <p class="note">Sources: CSO national accounts, population and CPI; CSO household accounts; Eurostat EU-SILC/ECHP for median income (1995 to 2001 is a different survey, 2002 is missing).</p></div>
 
 <h2>2. Government income and spending</h2>
@@ -327,7 +364,32 @@ document.getElementById('tiles').innerHTML = [
  [T.spend+'x','Real government spending per head (excl. capital transfers), 1995 to 2024'],[T.p2e+' vs '+T.p2e_2015,'House price / earnings, 2025 vs 2015']
 ].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
 
-line('c_index', D.index_1995, {scales:{x:{type:'linear',grid:{display:false}},y:{title:{display:true,text:'1995 = 100'}}}});
+const calloutPlugin = {id:'callouts', afterDatasetsDraw(chart){
+  const {ctx, chartArea:a, scales:{x,y}} = chart; const CARD = css.getPropertyValue('--card').trim(), ACC = css.getPropertyValue('--accent').trim();
+  const narrow = chart.width < 460;
+  const badge=(cx,cy,n)=>{ctx.beginPath();ctx.arc(cx,cy,9,0,7);ctx.fillStyle=ACC;ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(n),cx,cy+0.5);};
+  ctx.save();
+  for(const c of D.callouts.items){
+    if(c.type==='range'){ const x0=x.getPixelForValue(c.from), x1=x.getPixelForValue(c.to); ctx.fillStyle='rgba(106,163,255,0.07)'; ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top); ctx.strokeStyle=ACC; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,a.top); ctx.lineTo(x0,a.bottom); ctx.stroke(); ctx.setLineDash([]); badge(x1-16,a.top+14,c.n); if(!narrow){ctx.fillStyle=MUTE;ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(c.label,x1-30,a.top+8);} continue; }
+    if(c.type==='band'){ const x0=x.getPixelForValue(c.from), x1=x.getPixelForValue(c.to); ctx.fillStyle='rgba(125,133,151,0.16)'; ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top); badge((x0+x1)/2,a.top+14,c.n); if(!narrow){ctx.fillStyle=MUTE;ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(c.label,(x0+x1)/2,a.top+28);} continue; }
+    const ds = chart.data.datasets.find(d=>d.label===c.series); const pt = ds.data.find(p=>p.x===c.x); const px=x.getPixelForValue(c.x), py=y.getPixelForValue(pt.y);
+    ctx.beginPath(); ctx.arc(px,py,6,0,7); ctx.lineWidth=2; ctx.strokeStyle=ACC; ctx.stroke();
+    const lx=x.getPixelForValue(c.lx), ly=y.getPixelForValue(c.ly);
+    ctx.font='12px system-ui'; const maxW=150, words=c.label.split(' '), lines=[]; let cur='';
+    for(const w of words){ const t=cur?cur+' '+w:w; if(ctx.measureText(t).width>maxW && cur){lines.push(cur);cur=w;} else cur=t; } lines.push(cur);
+    const boxW = narrow? 22 : Math.max(...lines.map(l=>ctx.measureText(l).width))+38, boxH = narrow? 22 : lines.length*15+12;
+    ctx.beginPath(); ctx.moveTo(lx+boxW/2, ly+boxH/2); ctx.lineTo(px,py); ctx.lineWidth=1.5; ctx.strokeStyle=ACC; ctx.stroke();
+    if(narrow){ badge(lx+11,ly+11,c.n); continue; }
+    ctx.fillStyle=CARD; ctx.strokeStyle=ACC; ctx.lineWidth=1.5; ctx.beginPath(); ctx.roundRect(lx,ly,boxW,boxH,6); ctx.fill(); ctx.stroke();
+    badge(lx+15,ly+boxH/2,c.n);
+    ctx.fillStyle=css.getPropertyValue('--ink').trim(); ctx.font='12px system-ui'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    lines.forEach((l,i)=>ctx.fillText(l,lx+29,ly+8+i*15+ (boxH-12-lines.length*15)/2 + 7));
+  }
+  ctx.restore();
+}};
+new Chart(document.getElementById('c_index'), {type:'line', plugins:[calloutPlugin], data:{datasets:Object.entries(D.index_1995).map(([n,pts],i)=>({label:n,data:pts.map(p=>({x:p[0],y:p[1]})),borderColor:PAL[i%PAL.length],backgroundColor:PAL[i%PAL.length],borderWidth:2,pointRadius:0,tension:.15}))}, options:opts({scales:{x:{type:'linear',min:1995,max:2025,grid:{display:false}},y:{min:80,max:450,title:{display:true,text:'1995 = 100'}}}})});
+new Chart(document.getElementById('c_gva'),{type:'bar',data:{labels:D.gva.years,datasets:[{label:'Sectors dominated by foreign-owned multinationals',data:D.gva.mne,backgroundColor:PAL[8]},{label:'All other sectors',data:D.gva.other,backgroundColor:PAL[1]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{footer:items=>'Multinational-dominated share: '+D.gva.share[items[0].dataIndex]+'%'}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,title:{display:true,text:'EUR billion'}}}}});
+document.getElementById('idx_callouts').innerHTML = D.callouts.explain.map(t=>`<li>${t}</li>`).join('');
 line('c_gov', D.gov);
 const L=D.ct_latest;
 document.getElementById('ct_intro').textContent = `Revenue does not publish who the payers are, so individual companies cannot be named from official data. It does publish how concentrated the tax is. In ${L.year} the 10 largest payers paid ${L.top10_pct}% of net corporation tax, up from ${L.top10_2010_pct}% in 2010; the top 100 paid about ${L.top100_pct}%, and foreign-owned multinationals paid about ${L.foreign_pct}%.`;

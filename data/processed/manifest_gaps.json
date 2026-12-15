@@ -50,6 +50,21 @@
       }
     ]
   },
+  "mne_gva": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "NAQ06",
+        "title": "Gross Value Added for Foreign-owned Multinational Enterprises",
+        "updated": "2026-12-04T11:00:00.000Z",
+        "retrieved": "2026-12-15T01:40:50.879864+00:00"
+      }
+    ]
+  },
   "affordability_long": {
     "rows": 30,
     "years": [
