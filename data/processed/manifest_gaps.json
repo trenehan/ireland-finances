@@ -1,0 +1,94 @@
+{
+  "house_prices_long": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "HSA06",
+        "title": "Average Price of Houses",
+        "updated": "2021-01-15T11:00:00.000Z",
+        "retrieved": "2026-12-15T00:20:30.459227+00:00"
+      }
+    ]
+  },
+  "mortgage_rates": {
+    "rows": 29,
+    "years": [
+      1995,
+      2023
+    ],
+    "sources": [
+      {
+        "code": "FIM09",
+        "title": "Financial Interest Rates (Historical Series)",
+        "updated": "2020-05-19T11:00:00.000Z",
+        "retrieved": "2026-12-15T00:20:32.027426+00:00"
+      },
+      {
+        "code": "CBM02",
+        "title": "Retail Interest Rates: Households",
+        "updated": "2024-02-21T11:00:00.000Z",
+        "retrieved": "2026-12-15T00:20:32.854035+00:00"
+      }
+    ]
+  },
+  "housing_supply_long": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "ESB connections (Dept of Housing)",
+        "title": "https://opendata.housing.gov.ie/dataset/eceebb25-071c-4f0e-a293-541e14bc37f1/resource/cbd1927d-12eb-4385-a3a2-d942e280c544/download/esb_connections_by_sector_annually_0.csv",
+        "updated": null,
+        "retrieved": "2026-12-15"
+      }
+    ]
+  },
+  "affordability_long": {
+    "rows": 30,
+    "years": [
+      1996,
+      2025
+    ]
+  },
+  "waiting_lists": {
+    "monthly_rows": 260,
+    "annual_rows": 22,
+    "years": [
+      2014,
+      2026
+    ],
+    "sources": [
+      {
+        "code": "NTPF open data",
+        "title": "https://www.ntpf.ie/waiting-list-data/open-data/",
+        "updated": null,
+        "retrieved": "2026-12-15"
+      }
+    ]
+  },
+  "net_earnings_eurostat": {
+    "rows": 130,
+    "years": [
+      2000,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "earn_nt_net",
+        "title": "Annual net earnings",
+        "updated": "2026-11-10T11:00:00+0100",
+        "retrieved": "2026-12-15T00:24:31.751809+00:00"
+      }
+    ]
+  },
+  "engine_crosscheck": {
+    "rows": 125
+  }
+}

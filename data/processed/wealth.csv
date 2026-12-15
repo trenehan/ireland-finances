@@ -1,0 +1,229 @@
+year,kind,group,stat,value
+2018,household_composition,1 adult aged 65 years and over,Median gross wealth,199200.0
+2018,household_composition,1 adult aged less than 65 years,Median gross wealth,92300.0
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Median gross wealth,331700.0
+2018,household_composition,"2 adults, both aged less than 65 years",Median gross wealth,216800.0
+2018,household_composition,3 or more adults,Median gross wealth,327600.0
+2018,household_composition,"1 adult, with children under 18 years",Median gross wealth,8100.0
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Median gross wealth,265400.0
+2018,household_composition,Other households with children under 18 years,Median gross wealth,296400.0
+2020,household_composition,1 adult aged 65 years and over,Median gross wealth,227800.0
+2020,household_composition,1 adult aged less than 65 years,Median gross wealth,76600.0
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Median gross wealth,370500.0
+2020,household_composition,"2 adults, both aged less than 65 years",Median gross wealth,219900.0
+2020,household_composition,3 or more adults,Median gross wealth,354600.0
+2020,household_composition,"1 adult, with children under 18 years",Median gross wealth,10000.0
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Median gross wealth,280600.0
+2020,household_composition,Other households with children under 18 years,Median gross wealth,331100.0
+2023,household_composition,1 adult aged 65 years and over,Median gross wealth,313400.0
+2023,household_composition,1 adult aged less than 65 years,Median gross wealth,152100.0
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Median gross wealth,452900.0
+2023,household_composition,"2 adults, both aged less than 65 years",Median gross wealth,282200.0
+2023,household_composition,3 or more adults,Median gross wealth,445800.0
+2023,household_composition,"1 adult, with children under 18 years",Median gross wealth,11100.0
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Median gross wealth,361800.0
+2023,household_composition,Other households with children under 18 years,Median gross wealth,369400.0
+2018,household_composition,1 adult aged 65 years and over,Mean gross wealth,321300.0
+2018,household_composition,1 adult aged less than 65 years,Mean gross wealth,222800.0
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Mean gross wealth,545000.0
+2018,household_composition,"2 adults, both aged less than 65 years",Mean gross wealth,359600.0
+2018,household_composition,3 or more adults,Mean gross wealth,575900.0
+2018,household_composition,"1 adult, with children under 18 years",Mean gross wealth,100800.0
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Mean gross wealth,409500.0
+2018,household_composition,Other households with children under 18 years,Mean gross wealth,530400.0
+2020,household_composition,1 adult aged 65 years and over,Mean gross wealth,331700.0
+2020,household_composition,1 adult aged less than 65 years,Mean gross wealth,207900.0
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Mean gross wealth,591600.0
+2020,household_composition,"2 adults, both aged less than 65 years",Mean gross wealth,354900.0
+2020,household_composition,3 or more adults,Mean gross wealth,669800.0
+2020,household_composition,"1 adult, with children under 18 years",Mean gross wealth,114700.0
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Mean gross wealth,449600.0
+2020,household_composition,Other households with children under 18 years,Mean gross wealth,615800.0
+2023,household_composition,1 adult aged 65 years and over,Mean gross wealth,429400.0
+2023,household_composition,1 adult aged less than 65 years,Mean gross wealth,294500.0
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Mean gross wealth,724300.0
+2023,household_composition,"2 adults, both aged less than 65 years",Mean gross wealth,439800.0
+2023,household_composition,3 or more adults,Mean gross wealth,773000.0
+2023,household_composition,"1 adult, with children under 18 years",Mean gross wealth,128700.0
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Mean gross wealth,508100.0
+2023,household_composition,Other households with children under 18 years,Mean gross wealth,756800.0
+2018,household_composition,1 adult aged 65 years and over,Median net wealth,198600.0
+2018,household_composition,1 adult aged less than 65 years,Median net wealth,31700.0
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Median net wealth,318200.0
+2018,household_composition,"2 adults, both aged less than 65 years",Median net wealth,117300.0
+2018,household_composition,3 or more adults,Median net wealth,266400.0
+2018,household_composition,"1 adult, with children under 18 years",Median net wealth,2600.0
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Median net wealth,101300.0
+2018,household_composition,Other households with children under 18 years,Median net wealth,197400.0
+2020,household_composition,1 adult aged 65 years and over,Median net wealth,223800.0
+2020,household_composition,1 adult aged less than 65 years,Median net wealth,51200.0
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Median net wealth,364700.0
+2020,household_composition,"2 adults, both aged less than 65 years",Median net wealth,141000.0
+2020,household_composition,3 or more adults,Median net wealth,317100.0
+2020,household_composition,"1 adult, with children under 18 years",Median net wealth,6300.0
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Median net wealth,139500.0
+2020,household_composition,Other households with children under 18 years,Median net wealth,235000.0
+2023,household_composition,1 adult aged 65 years and over,Median net wealth,305200.0
+2023,household_composition,1 adult aged less than 65 years,Median net wealth,105200.0
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Median net wealth,446800.0
+2023,household_composition,"2 adults, both aged less than 65 years",Median net wealth,150100.0
+2023,household_composition,3 or more adults,Median net wealth,407200.0
+2023,household_composition,"1 adult, with children under 18 years",Median net wealth,5100.0
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Median net wealth,201300.0
+2023,household_composition,Other households with children under 18 years,Median net wealth,277400.0
+2018,household_composition,1 adult aged 65 years and over,Mean net wealth,315700.0
+2018,household_composition,1 adult aged less than 65 years,Mean net wealth,178400.0
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Mean net wealth,514900.0
+2018,household_composition,"2 adults, both aged less than 65 years",Mean net wealth,284900.0
+2018,household_composition,3 or more adults,Mean net wealth,506600.0
+2018,household_composition,"1 adult, with children under 18 years",Mean net wealth,53600.0
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Mean net wealth,271800.0
+2018,household_composition,Other households with children under 18 years,Mean net wealth,401000.0
+2020,household_composition,1 adult aged 65 years and over,Mean net wealth,325000.0
+2020,household_composition,1 adult aged less than 65 years,Mean net wealth,177700.0
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Mean net wealth,574800.0
+2020,household_composition,"2 adults, both aged less than 65 years",Mean net wealth,290900.0
+2020,household_composition,3 or more adults,Mean net wealth,618900.0
+2020,household_composition,"1 adult, with children under 18 years",Mean net wealth,78900.0
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Mean net wealth,323500.0
+2020,household_composition,Other households with children under 18 years,Mean net wealth,485500.0
+2023,household_composition,1 adult aged 65 years and over,Mean net wealth,418100.0
+2023,household_composition,1 adult aged less than 65 years,Mean net wealth,256600.0
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Mean net wealth,709500.0
+2023,household_composition,"2 adults, both aged less than 65 years",Mean net wealth,372100.0
+2023,household_composition,3 or more adults,Mean net wealth,730500.0
+2023,household_composition,"1 adult, with children under 18 years",Mean net wealth,96100.0
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Mean net wealth,390000.0
+2023,household_composition,Other households with children under 18 years,Mean net wealth,660000.0
+2018,household_composition,1 adult aged 65 years and over,Share of total net wealth,8.7
+2018,household_composition,1 adult aged less than 65 years,Share of total net wealth,6.9
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Share of total net wealth,17.0
+2018,household_composition,"2 adults, both aged less than 65 years",Share of total net wealth,12.8
+2018,household_composition,3 or more adults,Share of total net wealth,24.3
+2018,household_composition,"1 adult, with children under 18 years",Share of total net wealth,0.7
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Share of total net wealth,17.1
+2018,household_composition,Other households with children under 18 years,Share of total net wealth,12.5
+2020,household_composition,1 adult aged 65 years and over,Share of total net wealth,8.1
+2020,household_composition,1 adult aged less than 65 years,Share of total net wealth,5.8
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Share of total net wealth,17.2
+2020,household_composition,"2 adults, both aged less than 65 years",Share of total net wealth,11.1
+2020,household_composition,3 or more adults,Share of total net wealth,26.4
+2020,household_composition,"1 adult, with children under 18 years",Share of total net wealth,0.9
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Share of total net wealth,17.4
+2020,household_composition,Other households with children under 18 years,Share of total net wealth,13.1
+2023,household_composition,1 adult aged 65 years and over,Share of total net wealth,8.6
+2023,household_composition,1 adult aged less than 65 years,Share of total net wealth,6.5
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Share of total net wealth,17.7
+2023,household_composition,"2 adults, both aged less than 65 years",Share of total net wealth,11.0
+2023,household_composition,3 or more adults,Share of total net wealth,25.3
+2023,household_composition,"1 adult, with children under 18 years",Share of total net wealth,0.8
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Share of total net wealth,16.2
+2023,household_composition,Other households with children under 18 years,Share of total net wealth,13.9
+2018,household_composition,1 adult aged 65 years and over,Share of households,9.2
+2018,household_composition,1 adult aged less than 65 years,Share of households,13.0
+2018,household_composition,"2 adults, at least 1 aged 65 years and over",Share of households,11.0
+2018,household_composition,"2 adults, both aged less than 65 years",Share of households,15.0
+2018,household_composition,3 or more adults,Share of households,16.0
+2018,household_composition,"1 adult, with children under 18 years",Share of households,4.3
+2018,household_composition,"2 adults, with 1-3 children under 18 years",Share of households,21.1
+2018,household_composition,Other households with children under 18 years,Share of households,10.4
+2020,household_composition,1 adult aged 65 years and over,Share of households,9.5
+2020,household_composition,1 adult aged less than 65 years,Share of households,12.5
+2020,household_composition,"2 adults, at least 1 aged 65 years and over",Share of households,11.5
+2020,household_composition,"2 adults, both aged less than 65 years",Share of households,14.8
+2020,household_composition,3 or more adults,Share of households,16.4
+2020,household_composition,"1 adult, with children under 18 years",Share of households,4.2
+2020,household_composition,"2 adults, with 1-3 children under 18 years",Share of households,20.7
+2020,household_composition,Other households with children under 18 years,Share of households,10.4
+2023,household_composition,1 adult aged 65 years and over,Share of households,10.0
+2023,household_composition,1 adult aged less than 65 years,Share of households,12.3
+2023,household_composition,"2 adults, at least 1 aged 65 years and over",Share of households,12.1
+2023,household_composition,"2 adults, both aged less than 65 years",Share of households,14.4
+2023,household_composition,3 or more adults,Share of households,16.9
+2023,household_composition,"1 adult, with children under 18 years",Share of households,4.1
+2023,household_composition,"2 adults, with 1-3 children under 18 years",Share of households,20.1
+2023,household_composition,Other households with children under 18 years,Share of households,10.3
+2018,net_wealth_decile,1st decile,Median net wealth,-3773.0
+2018,net_wealth_decile,2nd decile,Median net wealth,2812.0
+2018,net_wealth_decile,3rd decile,Median net wealth,16927.0
+2018,net_wealth_decile,4th decile,Median net wealth,72132.0
+2018,net_wealth_decile,5th decile,Median net wealth,127333.0
+2018,net_wealth_decile,6th decile,Median net wealth,193669.0
+2018,net_wealth_decile,7th decile,Median net wealth,266012.0
+2018,net_wealth_decile,8th decile,Median net wealth,362940.0
+2018,net_wealth_decile,9th decile,Median net wealth,575749.0
+2018,net_wealth_decile,10th decile,Median net wealth,1225582.0
+2020,net_wealth_decile,1st decile,Median net wealth,-1449.0
+2020,net_wealth_decile,2nd decile,Median net wealth,5740.0
+2020,net_wealth_decile,3rd decile,Median net wealth,27099.0
+2020,net_wealth_decile,4th decile,Median net wealth,94292.0
+2020,net_wealth_decile,5th decile,Median net wealth,163475.0
+2020,net_wealth_decile,6th decile,Median net wealth,232355.0
+2020,net_wealth_decile,7th decile,Median net wealth,314419.0
+2020,net_wealth_decile,8th decile,Median net wealth,429296.0
+2020,net_wealth_decile,9th decile,Median net wealth,638726.0
+2020,net_wealth_decile,10th decile,Median net wealth,1288202.0
+2023,net_wealth_decile,1st decile,Median net wealth,-1921.0
+2023,net_wealth_decile,2nd decile,Median net wealth,7906.0
+2023,net_wealth_decile,3rd decile,Median net wealth,30295.0
+2023,net_wealth_decile,4th decile,Median net wealth,138540.0
+2023,net_wealth_decile,5th decile,Median net wealth,216514.0
+2023,net_wealth_decile,6th decile,Median net wealth,297506.0
+2023,net_wealth_decile,7th decile,Median net wealth,389685.0
+2023,net_wealth_decile,8th decile,Median net wealth,509522.0
+2023,net_wealth_decile,9th decile,Median net wealth,778677.0
+2023,net_wealth_decile,10th decile,Median net wealth,1533382.0
+2018,net_wealth_decile,2nd decile,Lower decile boundary,442.0
+2018,net_wealth_decile,3rd decile,Lower decile boundary,8196.0
+2018,net_wealth_decile,4th decile,Lower decile boundary,41973.0
+2018,net_wealth_decile,5th decile,Lower decile boundary,100696.0
+2018,net_wealth_decile,6th decile,Lower decile boundary,159724.0
+2018,net_wealth_decile,7th decile,Lower decile boundary,226710.0
+2018,net_wealth_decile,8th decile,Lower decile boundary,311956.0
+2018,net_wealth_decile,9th decile,Lower decile boundary,438304.0
+2018,net_wealth_decile,10th decile,Lower decile boundary,763502.0
+2020,net_wealth_decile,2nd decile,Lower decile boundary,1326.0
+2020,net_wealth_decile,3rd decile,Lower decile boundary,12934.0
+2020,net_wealth_decile,4th decile,Lower decile boundary,56039.0
+2020,net_wealth_decile,5th decile,Lower decile boundary,123726.0
+2020,net_wealth_decile,6th decile,Lower decile boundary,198426.0
+2020,net_wealth_decile,7th decile,Lower decile boundary,268120.0
+2020,net_wealth_decile,8th decile,Lower decile boundary,365816.0
+2020,net_wealth_decile,9th decile,Lower decile boundary,513571.0
+2020,net_wealth_decile,10th decile,Lower decile boundary,837853.0
+2023,net_wealth_decile,2nd decile,Lower decile boundary,2440.0
+2023,net_wealth_decile,3rd decile,Lower decile boundary,17267.0
+2023,net_wealth_decile,4th decile,Lower decile boundary,82239.0
+2023,net_wealth_decile,5th decile,Lower decile boundary,178760.0
+2023,net_wealth_decile,6th decile,Lower decile boundary,256877.0
+2023,net_wealth_decile,7th decile,Lower decile boundary,337887.0
+2023,net_wealth_decile,8th decile,Lower decile boundary,446551.0
+2023,net_wealth_decile,9th decile,Lower decile boundary,616127.0
+2023,net_wealth_decile,10th decile,Lower decile boundary,1024033.0
+2018,net_wealth_decile,1st decile,Upper decile boundary,441.0
+2018,net_wealth_decile,2nd decile,Upper decile boundary,8195.0
+2018,net_wealth_decile,3rd decile,Upper decile boundary,41972.0
+2018,net_wealth_decile,4th decile,Upper decile boundary,100695.0
+2018,net_wealth_decile,5th decile,Upper decile boundary,159723.0
+2018,net_wealth_decile,6th decile,Upper decile boundary,226709.0
+2018,net_wealth_decile,7th decile,Upper decile boundary,311955.0
+2018,net_wealth_decile,8th decile,Upper decile boundary,438303.0
+2018,net_wealth_decile,9th decile,Upper decile boundary,763501.0
+2020,net_wealth_decile,1st decile,Upper decile boundary,1325.0
+2020,net_wealth_decile,2nd decile,Upper decile boundary,12933.0
+2020,net_wealth_decile,3rd decile,Upper decile boundary,56038.0
+2020,net_wealth_decile,4th decile,Upper decile boundary,123725.0
+2020,net_wealth_decile,5th decile,Upper decile boundary,198425.0
+2020,net_wealth_decile,6th decile,Upper decile boundary,268119.0
+2020,net_wealth_decile,7th decile,Upper decile boundary,365815.0
+2020,net_wealth_decile,8th decile,Upper decile boundary,513570.0
+2020,net_wealth_decile,9th decile,Upper decile boundary,837852.0
+2023,net_wealth_decile,1st decile,Upper decile boundary,2439.0
+2023,net_wealth_decile,2nd decile,Upper decile boundary,17266.0
+2023,net_wealth_decile,3rd decile,Upper decile boundary,82238.0
+2023,net_wealth_decile,4th decile,Upper decile boundary,178759.0
+2023,net_wealth_decile,5th decile,Upper decile boundary,256876.0
+2023,net_wealth_decile,6th decile,Upper decile boundary,337886.0
+2023,net_wealth_decile,7th decile,Upper decile boundary,446550.0
+2023,net_wealth_decile,8th decile,Upper decile boundary,616126.0
+2023,net_wealth_decile,9th decile,Upper decile boundary,1024032.0

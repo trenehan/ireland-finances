@@ -1,0 +1,232 @@
+{
+  "population_structure": {
+    "rows": 32,
+    "years": [
+      1995,
+      2026
+    ],
+    "columns": [
+      "year",
+      "population_thousands",
+      "age_0_14_thousands",
+      "age_65_plus_thousands",
+      "age_65_plus_pct",
+      "age_0_14_pct",
+      "population_growth_pct",
+      "employment_thousands",
+      "employed_per_100_population",
+      "unemployment_rate_pct",
+      "unemployment_source"
+    ],
+    "sources": [
+      {
+        "code": "PEA01",
+        "title": "Population Estimates (Persons in April)",
+        "updated": "2026-08-24T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:26.767231+00:00"
+      },
+      {
+        "code": "NAQ09",
+        "title": "Persons in Employment",
+        "updated": "2026-12-04T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:59.267090+00:00"
+      },
+      {
+        "code": "LRA03",
+        "title": "Seasonally Adjusted Annual Average Standardised Unemployment Rates (SUR)",
+        "updated": "2020-05-18T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:25.157517+00:00"
+      },
+      {
+        "code": "une_rt_a",
+        "title": "Unemployment by sex and age - annual data",
+        "updated": "2026-12-10T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:15.268201+00:00"
+      }
+    ]
+  },
+  "housing_capacity": {
+    "rows": 32,
+    "years": [
+      1995,
+      2026
+    ],
+    "columns": [
+      "year",
+      "population_thousands",
+      "net_migration_thousands",
+      "immigrants_thousands",
+      "housing_stock",
+      "vacant_dwellings",
+      "is_census_year",
+      "new_dwelling_completions",
+      "persons_per_dwelling_census",
+      "net_migration_per_completion",
+      "pop_change_per_completion",
+      "housing_spend_real_per_head",
+      "housing_benefit_real_per_head"
+    ],
+    "sources": [
+      {
+        "code": "CD464",
+        "title": "Total housing stock",
+        "updated": "2020-05-19T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:18.578414+00:00"
+      },
+      {
+        "code": "FP008",
+        "title": "Housing Stock and Vacant Dwellings 2016 to 2022",
+        "updated": "2022-06-23T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:19.757324+00:00"
+      },
+      {
+        "code": "NDA01",
+        "title": "New Dwelling Completions",
+        "updated": "2026-10-29T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:21.683557+00:00"
+      }
+    ]
+  },
+  "health_capacity": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "acute_hospital_beds_per_100k",
+      "doctors_per_100k",
+      "life_expectancy_at_birth",
+      "unmet_need_cost_pct",
+      "unmet_need_waiting_list_pct",
+      "health_spend_real_per_head",
+      "age_65_plus_pct"
+    ],
+    "sources": [
+      {
+        "code": "hlth_rs_bds",
+        "title": "Hospital beds by type of care - historical data (1960-2020)",
+        "updated": "2024-01-03T23:00:00+0100",
+        "retrieved": "2026-12-14T23:58:54.546969+00:00"
+      },
+      {
+        "code": "hlth_rs_bds1",
+        "title": "Hospital beds by function and type of care",
+        "updated": "2026-07-13T11:00:00+0200",
+        "retrieved": "2026-12-14T23:58:55.445935+00:00"
+      },
+      {
+        "code": "hlth_rs_prs1",
+        "title": "Health personnel (excluding nursing and caring professionals) - historical data (1980-2021)",
+        "updated": "2024-01-03T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:16.271434+00:00"
+      },
+      {
+        "code": "demo_mlexpec",
+        "title": "Life expectancy by age and sex",
+        "updated": "2026-12-10T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:18.582078+00:00"
+      },
+      {
+        "code": "hlth_silc_08",
+        "title": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
+        "updated": "2026-10-20T23:00:00+0200",
+        "retrieved": "2026-12-14T23:57:19.607246+00:00"
+      }
+    ]
+  },
+  "education_outcomes": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "primary_pupils",
+      "primary_classes",
+      "second_level_pupils",
+      "early_school_leavers_pct",
+      "tertiary_attainment_25_34_pct",
+      "pupils_per_class_primary",
+      "education_spend_real_per_head",
+      "education_spend_real_per_pupil_1st_2nd_level_incl_tertiary"
+    ],
+    "sources": [
+      {
+        "code": "EDA57",
+        "title": "National School Pupils",
+        "updated": "2026-07-14T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:22.590812+00:00"
+      },
+      {
+        "code": "EDA70",
+        "title": "Pupils Enrolled in Second Level Schools",
+        "updated": "2026-12-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:56:23.497939+00:00"
+      },
+      {
+        "code": "edat_lfse_14",
+        "title": "Early leavers from education and training by labour status",
+        "updated": "2026-12-10T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:20.418185+00:00"
+      },
+      {
+        "code": "edat_lfse_03",
+        "title": "Population in private households by educational attainment level",
+        "updated": "2026-12-10T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:21.304333+00:00"
+      }
+    ]
+  },
+  "social_protection_outcomes": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "arop_before_transfers_pct",
+      "arop_after_transfers_pct",
+      "poverty_reduction_pp",
+      "social_protection_spend_real_per_head",
+      "gov_investment_real_per_head"
+    ],
+    "sources": [
+      {
+        "code": "ilc_li10",
+        "title": "At-risk-of-poverty rate before social transfers (pensions excluded from social transfers) by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:57:22.260841+00:00"
+      },
+      {
+        "code": "ilc_li02",
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:05.464809+00:00"
+      },
+      {
+        "code": "gov_10a_main",
+        "title": "Government revenue, expenditure and main aggregates",
+        "updated": "2026-10-21T11:00:00+0200",
+        "retrieved": "2026-12-14T23:57:22.735020+00:00"
+      }
+    ]
+  },
+  "spending_vs_outcomes": {
+    "rows": 419,
+    "years": [
+      1995,
+      2025
+    ],
+    "derived_from": [
+      "population_structure",
+      "housing_capacity",
+      "health_capacity",
+      "education_outcomes",
+      "social_protection_outcomes"
+    ]
+  }
+}

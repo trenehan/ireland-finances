@@ -1,0 +1,2481 @@
+year,code,name,level,eur_m
+1995,GF01,General public services,1,3972.2
+1996,GF01,General public services,1,4037.7
+1997,GF01,General public services,1,4271.8
+1998,GF01,General public services,1,4625.7
+1999,GF01,General public services,1,4296.4
+2000,GF01,General public services,1,4517.6
+2001,GF01,General public services,1,4628.4
+2002,GF01,General public services,1,5045.0
+2003,GF01,General public services,1,5306.3
+2004,GF01,General public services,1,5798.6
+2005,GF01,General public services,1,6225.7
+2006,GF01,General public services,1,6377.0
+2007,GF01,General public services,1,6664.7
+2008,GF01,General public services,1,7153.8
+2009,GF01,General public services,1,7851.3
+2010,GF01,General public services,1,8687.1
+2011,GF01,General public services,1,10144.5
+2012,GF01,General public services,1,11530.7
+2013,GF01,General public services,1,12191.1
+2014,GF01,General public services,1,11770.3
+2015,GF01,General public services,1,11427.7
+2016,GF01,General public services,1,10904.1
+2017,GF01,General public services,1,10593.7
+2018,GF01,General public services,1,10913.0
+2019,GF01,General public services,1,10062.2
+2020,GF01,General public services,1,9839.8
+2021,GF01,General public services,1,10153.7
+2022,GF01,General public services,1,10053.7
+2023,GF01,General public services,1,10698.5
+2024,GF01,General public services,1,11160.2
+2025,GF01,General public services,1,
+1995,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,915.7
+1996,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1023.9
+1997,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1125.0
+1998,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1366.4
+1999,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1448.5
+2000,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1556.9
+2001,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,1926.4
+2002,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2253.4
+2003,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2444.6
+2004,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2757.5
+2005,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3130.5
+2006,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3123.8
+2007,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2993.7
+2008,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2846.2
+2009,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3122.5
+2010,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2733.9
+2011,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2774.4
+2012,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2747.2
+2013,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3138.7
+2014,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,2893.3
+2015,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3025.9
+2016,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3212.2
+2017,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3157.0
+2018,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3882.8
+2019,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3498.9
+2020,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,3892.8
+2021,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,4669.9
+2022,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,4639.9
+2023,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,5022.5
+2024,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,5174.8
+2025,GF0101,"Executive and legislative organs, financial and fiscal affairs, external affairs",2,
+1995,GF0102,Foreign economic aid,2,88.3
+1996,GF0102,Foreign economic aid,2,96.2
+1997,GF0102,Foreign economic aid,2,121.7
+1998,GF0102,Foreign economic aid,2,123.6
+1999,GF0102,Foreign economic aid,2,145.4
+2000,GF0102,Foreign economic aid,2,171.0
+2001,GF0102,Foreign economic aid,2,230.4
+2002,GF0102,Foreign economic aid,2,296.3
+2003,GF0102,Foreign economic aid,2,365.9
+2004,GF0102,Foreign economic aid,2,430.5
+2005,GF0102,Foreign economic aid,2,504.8
+2006,GF0102,Foreign economic aid,2,528.3
+2007,GF0102,Foreign economic aid,2,591.7
+2008,GF0102,Foreign economic aid,2,796.1
+2009,GF0102,Foreign economic aid,2,690.1
+2010,GF0102,Foreign economic aid,2,561.5
+2011,GF0102,Foreign economic aid,2,537.7
+2012,GF0102,Foreign economic aid,2,531.3
+2013,GF0102,Foreign economic aid,2,572.2
+2014,GF0102,Foreign economic aid,2,514.7
+2015,GF0102,Foreign economic aid,2,541.1
+2016,GF0102,Foreign economic aid,2,475.2
+2017,GF0102,Foreign economic aid,2,537.9
+2018,GF0102,Foreign economic aid,2,574.2
+2019,GF0102,Foreign economic aid,2,410.3
+2020,GF0102,Foreign economic aid,2,563.0
+2021,GF0102,Foreign economic aid,2,550.1
+2022,GF0102,Foreign economic aid,2,514.9
+2023,GF0102,Foreign economic aid,2,562.4
+2024,GF0102,Foreign economic aid,2,547.3
+2025,GF0102,Foreign economic aid,2,
+1995,GF0103,General services,2,180.3
+1996,GF0103,General services,2,217.2
+1997,GF0103,General services,2,215.3
+1998,GF0103,General services,2,331.1
+1999,GF0103,General services,2,391.7
+2000,GF0103,General services,2,521.6
+2001,GF0103,General services,2,526.6
+2002,GF0103,General services,2,519.7
+2003,GF0103,General services,2,499.7
+2004,GF0103,General services,2,523.0
+2005,GF0103,General services,2,478.6
+2006,GF0103,General services,2,634.1
+2007,GF0103,General services,2,675.1
+2008,GF0103,General services,2,640.8
+2009,GF0103,General services,2,214.9
+2010,GF0103,General services,2,229.8
+2011,GF0103,General services,2,540.4
+2012,GF0103,General services,2,467.9
+2013,GF0103,General services,2,448.1
+2014,GF0103,General services,2,475.1
+2015,GF0103,General services,2,595.3
+2016,GF0103,General services,2,566.6
+2017,GF0103,General services,2,608.6
+2018,GF0103,General services,2,691.4
+2019,GF0103,General services,2,1049.9
+2020,GF0103,General services,2,1096.4
+2021,GF0103,General services,2,1180.4
+2022,GF0103,General services,2,1101.4
+2023,GF0103,General services,2,1167.0
+2024,GF0103,General services,2,1445.4
+2025,GF0103,General services,2,
+1995,GF0104,Basic research,2,54.0
+1996,GF0104,Basic research,2,60.1
+1997,GF0104,Basic research,2,74.4
+1998,GF0104,Basic research,2,76.8
+1999,GF0104,Basic research,2,76.1
+2000,GF0104,Basic research,2,113.5
+2001,GF0104,Basic research,2,132.6
+2002,GF0104,Basic research,2,118.8
+2003,GF0104,Basic research,2,162.8
+2004,GF0104,Basic research,2,313.6
+2005,GF0104,Basic research,2,303.6
+2006,GF0104,Basic research,2,163.4
+2007,GF0104,Basic research,2,358.5
+2008,GF0104,Basic research,2,387.7
+2009,GF0104,Basic research,2,368.7
+2010,GF0104,Basic research,2,366.9
+2011,GF0104,Basic research,2,452.1
+2012,GF0104,Basic research,2,420.9
+2013,GF0104,Basic research,2,200.7
+2014,GF0104,Basic research,2,225.2
+2015,GF0104,Basic research,2,258.8
+2016,GF0104,Basic research,2,305.4
+2017,GF0104,Basic research,2,297.5
+2018,GF0104,Basic research,2,364.3
+2019,GF0104,Basic research,2,383.6
+2020,GF0104,Basic research,2,355.8
+2021,GF0104,Basic research,2,357.1
+2022,GF0104,Basic research,2,360.3
+2023,GF0104,Basic research,2,380.6
+2024,GF0104,Basic research,2,497.7
+2025,GF0104,Basic research,2,
+1995,GF0105,R&D General public services,2,0.0
+1996,GF0105,R&D General public services,2,0.0
+1997,GF0105,R&D General public services,2,10.3
+1998,GF0105,R&D General public services,2,10.2
+1999,GF0105,R&D General public services,2,0.0
+2000,GF0105,R&D General public services,2,0.0
+2001,GF0105,R&D General public services,2,0.0
+2002,GF0105,R&D General public services,2,0.0
+2003,GF0105,R&D General public services,2,0.0
+2004,GF0105,R&D General public services,2,0.0
+2005,GF0105,R&D General public services,2,0.0
+2006,GF0105,R&D General public services,2,0.0
+2007,GF0105,R&D General public services,2,0.0
+2008,GF0105,R&D General public services,2,0.0
+2009,GF0105,R&D General public services,2,0.0
+2010,GF0105,R&D General public services,2,0.0
+2011,GF0105,R&D General public services,2,0.0
+2012,GF0105,R&D General public services,2,0.0
+2013,GF0105,R&D General public services,2,0.0
+2014,GF0105,R&D General public services,2,0.0
+2015,GF0105,R&D General public services,2,0.0
+2016,GF0105,R&D General public services,2,0.0
+2017,GF0105,R&D General public services,2,0.0
+2018,GF0105,R&D General public services,2,0.0
+2019,GF0105,R&D General public services,2,0.1
+2020,GF0105,R&D General public services,2,0.0
+2021,GF0105,R&D General public services,2,0.1
+2022,GF0105,R&D General public services,2,0.2
+2023,GF0105,R&D General public services,2,0.2
+2024,GF0105,R&D General public services,2,0.2
+2025,GF0105,R&D General public services,2,
+1995,GF0106,General public services n.e.c.,2,3.6
+1996,GF0106,General public services n.e.c.,2,2.5
+1997,GF0106,General public services n.e.c.,2,3.0
+1998,GF0106,General public services n.e.c.,2,6.9
+1999,GF0106,General public services n.e.c.,2,8.0
+2000,GF0106,General public services n.e.c.,2,4.0
+2001,GF0106,General public services n.e.c.,2,8.3
+2002,GF0106,General public services n.e.c.,2,12.3
+2003,GF0106,General public services n.e.c.,2,5.5
+2004,GF0106,General public services n.e.c.,2,7.9
+2005,GF0106,General public services n.e.c.,2,5.4
+2006,GF0106,General public services n.e.c.,2,10.4
+2007,GF0106,General public services n.e.c.,2,7.4
+2008,GF0106,General public services n.e.c.,2,14.8
+2009,GF0106,General public services n.e.c.,2,18.0
+2010,GF0106,General public services n.e.c.,2,7.3
+2011,GF0106,General public services n.e.c.,2,37.1
+2012,GF0106,General public services n.e.c.,2,37.8
+2013,GF0106,General public services n.e.c.,2,37.9
+2014,GF0106,General public services n.e.c.,2,36.1
+2015,GF0106,General public services n.e.c.,2,32.7
+2016,GF0106,General public services n.e.c.,2,35.1
+2017,GF0106,General public services n.e.c.,2,45.0
+2018,GF0106,General public services n.e.c.,2,50.7
+2019,GF0106,General public services n.e.c.,2,52.1
+2020,GF0106,General public services n.e.c.,2,55.2
+2021,GF0106,General public services n.e.c.,2,55.8
+2022,GF0106,General public services n.e.c.,2,58.6
+2023,GF0106,General public services n.e.c.,2,63.5
+2024,GF0106,General public services n.e.c.,2,75.0
+2025,GF0106,General public services n.e.c.,2,
+1995,GF0107,Public debt transactions,2,2730.4
+1996,GF0107,Public debt transactions,2,2637.7
+1997,GF0107,Public debt transactions,2,2722.2
+1998,GF0107,Public debt transactions,2,2710.6
+1999,GF0107,Public debt transactions,2,2226.7
+2000,GF0107,Public debt transactions,2,2150.8
+2001,GF0107,Public debt transactions,2,1804.3
+2002,GF0107,Public debt transactions,2,1844.6
+2003,GF0107,Public debt transactions,2,1827.8
+2004,GF0107,Public debt transactions,2,1766.0
+2005,GF0107,Public debt transactions,2,1802.7
+2006,GF0107,Public debt transactions,2,1917.0
+2007,GF0107,Public debt transactions,2,2038.3
+2008,GF0107,Public debt transactions,2,2468.3
+2009,GF0107,Public debt transactions,2,3437.0
+2010,GF0107,Public debt transactions,2,4787.7
+2011,GF0107,Public debt transactions,2,5802.8
+2012,GF0107,Public debt transactions,2,7325.7
+2013,GF0107,Public debt transactions,2,7793.5
+2014,GF0107,Public debt transactions,2,7625.9
+2015,GF0107,Public debt transactions,2,6973.9
+2016,GF0107,Public debt transactions,2,6309.6
+2017,GF0107,Public debt transactions,2,5947.7
+2018,GF0107,Public debt transactions,2,5349.5
+2019,GF0107,Public debt transactions,2,4667.3
+2020,GF0107,Public debt transactions,2,3876.5
+2021,GF0107,Public debt transactions,2,3340.3
+2022,GF0107,Public debt transactions,2,3378.5
+2023,GF0107,Public debt transactions,2,3502.4
+2024,GF0107,Public debt transactions,2,3419.8
+2025,GF0107,Public debt transactions,2,
+1995,GF0108,Transfers of a general character between different levels of government,2,0.0
+1996,GF0108,Transfers of a general character between different levels of government,2,0.0
+1997,GF0108,Transfers of a general character between different levels of government,2,0.0
+1998,GF0108,Transfers of a general character between different levels of government,2,0.0
+1999,GF0108,Transfers of a general character between different levels of government,2,0.0
+2000,GF0108,Transfers of a general character between different levels of government,2,0.0
+2001,GF0108,Transfers of a general character between different levels of government,2,0.0
+2002,GF0108,Transfers of a general character between different levels of government,2,0.0
+2003,GF0108,Transfers of a general character between different levels of government,2,0.0
+2004,GF0108,Transfers of a general character between different levels of government,2,0.0
+2005,GF0108,Transfers of a general character between different levels of government,2,0.0
+2006,GF0108,Transfers of a general character between different levels of government,2,0.0
+2007,GF0108,Transfers of a general character between different levels of government,2,0.0
+2008,GF0108,Transfers of a general character between different levels of government,2,0.0
+2009,GF0108,Transfers of a general character between different levels of government,2,0.0
+2010,GF0108,Transfers of a general character between different levels of government,2,0.0
+2011,GF0108,Transfers of a general character between different levels of government,2,0.0
+2012,GF0108,Transfers of a general character between different levels of government,2,0.0
+2013,GF0108,Transfers of a general character between different levels of government,2,0.0
+2014,GF0108,Transfers of a general character between different levels of government,2,0.0
+2015,GF0108,Transfers of a general character between different levels of government,2,0.0
+2016,GF0108,Transfers of a general character between different levels of government,2,0.0
+2017,GF0108,Transfers of a general character between different levels of government,2,0.0
+2018,GF0108,Transfers of a general character between different levels of government,2,0.0
+2019,GF0108,Transfers of a general character between different levels of government,2,0.0
+2020,GF0108,Transfers of a general character between different levels of government,2,0.0
+2021,GF0108,Transfers of a general character between different levels of government,2,0.0
+2022,GF0108,Transfers of a general character between different levels of government,2,0.0
+2023,GF0108,Transfers of a general character between different levels of government,2,0.0
+2024,GF0108,Transfers of a general character between different levels of government,2,0.0
+2025,GF0108,Transfers of a general character between different levels of government,2,
+1995,GF02,Defence,1,444.4
+1996,GF02,Defence,1,467.7
+1997,GF02,Defence,1,491.3
+1998,GF02,Defence,1,496.6
+1999,GF02,Defence,1,513.9
+2000,GF02,Defence,1,557.8
+2001,GF02,Defence,1,635.1
+2002,GF02,Defence,1,607.4
+2003,GF02,Defence,1,609.9
+2004,GF02,Defence,1,687.6
+2005,GF02,Defence,1,648.2
+2006,GF02,Defence,1,685.5
+2007,GF02,Defence,1,745.1
+2008,GF02,Defence,1,831.4
+2009,GF02,Defence,1,707.0
+2010,GF02,Defence,1,595.8
+2011,GF02,Defence,1,679.5
+2012,GF02,Defence,1,643.5
+2013,GF02,Defence,1,655.6
+2014,GF02,Defence,1,711.3
+2015,GF02,Defence,1,718.6
+2016,GF02,Defence,1,738.5
+2017,GF02,Defence,1,700.1
+2018,GF02,Defence,1,797.0
+2019,GF02,Defence,1,769.8
+2020,GF02,Defence,1,836.1
+2021,GF02,Defence,1,824.2
+2022,GF02,Defence,1,825.3
+2023,GF02,Defence,1,1108.5
+2024,GF02,Defence,1,840.7
+2025,GF02,Defence,1,
+1995,GF0201,Military defence,2,327.3
+1996,GF0201,Military defence,2,343.6
+1997,GF0201,Military defence,2,359.8
+1998,GF0201,Military defence,2,363.7
+1999,GF0201,Military defence,2,376.9
+2000,GF0201,Military defence,2,407.7
+2001,GF0201,Military defence,2,469.5
+2002,GF0201,Military defence,2,448.9
+2003,GF0201,Military defence,2,452.1
+2004,GF0201,Military defence,2,510.0
+2005,GF0201,Military defence,2,480.7
+2006,GF0201,Military defence,2,507.9
+2007,GF0201,Military defence,2,556.9
+2008,GF0201,Military defence,2,571.8
+2009,GF0201,Military defence,2,474.1
+2010,GF0201,Military defence,2,409.9
+2011,GF0201,Military defence,2,574.1
+2012,GF0201,Military defence,2,542.9
+2013,GF0201,Military defence,2,553.4
+2014,GF0201,Military defence,2,607.6
+2015,GF0201,Military defence,2,607.9
+2016,GF0201,Military defence,2,627.4
+2017,GF0201,Military defence,2,587.4
+2018,GF0201,Military defence,2,678.0
+2019,GF0201,Military defence,2,641.8
+2020,GF0201,Military defence,2,704.9
+2021,GF0201,Military defence,2,690.2
+2022,GF0201,Military defence,2,688.0
+2023,GF0201,Military defence,2,966.8
+2024,GF0201,Military defence,2,699.6
+2025,GF0201,Military defence,2,
+1995,GF0202,Civil defence,2,0.9
+1996,GF0202,Civil defence,2,1.0
+1997,GF0202,Civil defence,2,1.2
+1998,GF0202,Civil defence,2,1.2
+1999,GF0202,Civil defence,2,1.1
+2000,GF0202,Civil defence,2,1.4
+2001,GF0202,Civil defence,2,1.5
+2002,GF0202,Civil defence,2,1.6
+2003,GF0202,Civil defence,2,0.0
+2004,GF0202,Civil defence,2,0.0
+2005,GF0202,Civil defence,2,0.0
+2006,GF0202,Civil defence,2,0.0
+2007,GF0202,Civil defence,2,0.0
+2008,GF0202,Civil defence,2,0.8
+2009,GF0202,Civil defence,2,0.4
+2010,GF0202,Civil defence,2,0.7
+2011,GF0202,Civil defence,2,22.4
+2012,GF0202,Civil defence,2,21.4
+2013,GF0202,Civil defence,2,23.6
+2014,GF0202,Civil defence,2,21.6
+2015,GF0202,Civil defence,2,21.3
+2016,GF0202,Civil defence,2,22.1
+2017,GF0202,Civil defence,2,22.2
+2018,GF0202,Civil defence,2,22.8
+2019,GF0202,Civil defence,2,22.3
+2020,GF0202,Civil defence,2,23.1
+2021,GF0202,Civil defence,2,23.7
+2022,GF0202,Civil defence,2,24.1
+2023,GF0202,Civil defence,2,24.6
+2024,GF0202,Civil defence,2,25.3
+2025,GF0202,Civil defence,2,
+1995,GF0203,Foreign military aid,2,86.9
+1996,GF0203,Foreign military aid,2,91.8
+1997,GF0203,Foreign military aid,2,96.1
+1998,GF0203,Foreign military aid,2,97.7
+1999,GF0203,Foreign military aid,2,100.4
+2000,GF0203,Foreign military aid,2,110.4
+2001,GF0203,Foreign military aid,2,119.7
+2002,GF0203,Foreign military aid,2,114.6
+2003,GF0203,Foreign military aid,2,115.4
+2004,GF0203,Foreign military aid,2,130.4
+2005,GF0203,Foreign military aid,2,122.9
+2006,GF0203,Foreign military aid,2,131.0
+2007,GF0203,Foreign military aid,2,134.6
+2008,GF0203,Foreign military aid,2,201.1
+2009,GF0203,Foreign military aid,2,187.8
+2010,GF0203,Foreign military aid,2,142.7
+2011,GF0203,Foreign military aid,2,39.8
+2012,GF0203,Foreign military aid,2,38.1
+2013,GF0203,Foreign military aid,2,37.3
+2014,GF0203,Foreign military aid,2,40.5
+2015,GF0203,Foreign military aid,2,44.1
+2016,GF0203,Foreign military aid,2,46.4
+2017,GF0203,Foreign military aid,2,48.4
+2018,GF0203,Foreign military aid,2,52.6
+2019,GF0203,Foreign military aid,2,59.7
+2020,GF0203,Foreign military aid,2,60.6
+2021,GF0203,Foreign military aid,2,61.4
+2022,GF0203,Foreign military aid,2,63.4
+2023,GF0203,Foreign military aid,2,66.6
+2024,GF0203,Foreign military aid,2,64.9
+2025,GF0203,Foreign military aid,2,
+1995,GF0204,R&D Defence,2,0.0
+1996,GF0204,R&D Defence,2,0.0
+1997,GF0204,R&D Defence,2,0.0
+1998,GF0204,R&D Defence,2,0.0
+1999,GF0204,R&D Defence,2,0.0
+2000,GF0204,R&D Defence,2,0.0
+2001,GF0204,R&D Defence,2,0.0
+2002,GF0204,R&D Defence,2,0.0
+2003,GF0204,R&D Defence,2,0.0
+2004,GF0204,R&D Defence,2,0.0
+2005,GF0204,R&D Defence,2,0.0
+2006,GF0204,R&D Defence,2,0.0
+2007,GF0204,R&D Defence,2,0.0
+2008,GF0204,R&D Defence,2,0.0
+2009,GF0204,R&D Defence,2,0.0
+2010,GF0204,R&D Defence,2,0.0
+2011,GF0204,R&D Defence,2,0.0
+2012,GF0204,R&D Defence,2,0.0
+2013,GF0204,R&D Defence,2,0.0
+2014,GF0204,R&D Defence,2,0.0
+2015,GF0204,R&D Defence,2,0.0
+2016,GF0204,R&D Defence,2,0.0
+2017,GF0204,R&D Defence,2,0.0
+2018,GF0204,R&D Defence,2,0.6
+2019,GF0204,R&D Defence,2,0.7
+2020,GF0204,R&D Defence,2,0.7
+2021,GF0204,R&D Defence,2,1.0
+2022,GF0204,R&D Defence,2,0.0
+2023,GF0204,R&D Defence,2,0.0
+2024,GF0204,R&D Defence,2,0.0
+2025,GF0204,R&D Defence,2,
+1995,GF0205,Defence n.e.c.,2,29.2
+1996,GF0205,Defence n.e.c.,2,31.3
+1997,GF0205,Defence n.e.c.,2,34.2
+1998,GF0205,Defence n.e.c.,2,34.0
+1999,GF0205,Defence n.e.c.,2,35.5
+2000,GF0205,Defence n.e.c.,2,38.3
+2001,GF0205,Defence n.e.c.,2,44.4
+2002,GF0205,Defence n.e.c.,2,42.3
+2003,GF0205,Defence n.e.c.,2,42.4
+2004,GF0205,Defence n.e.c.,2,47.2
+2005,GF0205,Defence n.e.c.,2,44.6
+2006,GF0205,Defence n.e.c.,2,46.6
+2007,GF0205,Defence n.e.c.,2,53.6
+2008,GF0205,Defence n.e.c.,2,57.8
+2009,GF0205,Defence n.e.c.,2,44.6
+2010,GF0205,Defence n.e.c.,2,42.4
+2011,GF0205,Defence n.e.c.,2,43.1
+2012,GF0205,Defence n.e.c.,2,41.1
+2013,GF0205,Defence n.e.c.,2,41.2
+2014,GF0205,Defence n.e.c.,2,41.6
+2015,GF0205,Defence n.e.c.,2,45.4
+2016,GF0205,Defence n.e.c.,2,42.6
+2017,GF0205,Defence n.e.c.,2,42.1
+2018,GF0205,Defence n.e.c.,2,43.1
+2019,GF0205,Defence n.e.c.,2,45.4
+2020,GF0205,Defence n.e.c.,2,46.8
+2021,GF0205,Defence n.e.c.,2,47.9
+2022,GF0205,Defence n.e.c.,2,49.8
+2023,GF0205,Defence n.e.c.,2,50.5
+2024,GF0205,Defence n.e.c.,2,50.9
+2025,GF0205,Defence n.e.c.,2,
+1995,GF03,Public order and safety,1,953.4
+1996,GF03,Public order and safety,1,1063.3
+1997,GF03,Public order and safety,1,1250.7
+1998,GF03,Public order and safety,1,1402.1
+1999,GF03,Public order and safety,1,1450.8
+2000,GF03,Public order and safety,1,1626.9
+2001,GF03,Public order and safety,1,1876.0
+2002,GF03,Public order and safety,1,1985.6
+2003,GF03,Public order and safety,1,2092.8
+2004,GF03,Public order and safety,1,2262.2
+2005,GF03,Public order and safety,1,2374.7
+2006,GF03,Public order and safety,1,2660.1
+2007,GF03,Public order and safety,1,2988.2
+2008,GF03,Public order and safety,1,3254.8
+2009,GF03,Public order and safety,1,2963.4
+2010,GF03,Public order and safety,1,2803.6
+2011,GF03,Public order and safety,1,2779.9
+2012,GF03,Public order and safety,1,2569.7
+2013,GF03,Public order and safety,1,2522.4
+2014,GF03,Public order and safety,1,2542.8
+2015,GF03,Public order and safety,1,2672.2
+2016,GF03,Public order and safety,1,2778.1
+2017,GF03,Public order and safety,1,2939.4
+2018,GF03,Public order and safety,1,3108.9
+2019,GF03,Public order and safety,1,3139.6
+2020,GF03,Public order and safety,1,3281.7
+2021,GF03,Public order and safety,1,3432.6
+2022,GF03,Public order and safety,1,3663.5
+2023,GF03,Public order and safety,1,3905.9
+2024,GF03,Public order and safety,1,4162.4
+2025,GF03,Public order and safety,1,
+1995,GF0301,Police services,2,621.0
+1996,GF0301,Police services,2,683.4
+1997,GF0301,Police services,2,783.8
+1998,GF0301,Police services,2,868.6
+1999,GF0301,Police services,2,886.3
+2000,GF0301,Police services,2,974.8
+2001,GF0301,Police services,2,1103.4
+2002,GF0301,Police services,2,1125.4
+2003,GF0301,Police services,2,1166.4
+2004,GF0301,Police services,2,1292.9
+2005,GF0301,Police services,2,1360.6
+2006,GF0301,Police services,2,1556.7
+2007,GF0301,Police services,2,1752.1
+2008,GF0301,Police services,2,1926.6
+2009,GF0301,Police services,2,1764.1
+2010,GF0301,Police services,2,1707.2
+2011,GF0301,Police services,2,1473.4
+2012,GF0301,Police services,2,1338.3
+2013,GF0301,Police services,2,1332.5
+2014,GF0301,Police services,2,1314.7
+2015,GF0301,Police services,2,1404.7
+2016,GF0301,Police services,2,1472.4
+2017,GF0301,Police services,2,1588.3
+2018,GF0301,Police services,2,1691.0
+2019,GF0301,Police services,2,1717.1
+2020,GF0301,Police services,2,1791.9
+2021,GF0301,Police services,2,1843.6
+2022,GF0301,Police services,2,1973.7
+2023,GF0301,Police services,2,2116.0
+2024,GF0301,Police services,2,2254.2
+2025,GF0301,Police services,2,
+1995,GF0302,Fire-protection services,2,112.0
+1996,GF0302,Fire-protection services,2,123.8
+1997,GF0302,Fire-protection services,2,134.3
+1998,GF0302,Fire-protection services,2,144.5
+1999,GF0302,Fire-protection services,2,172.0
+2000,GF0302,Fire-protection services,2,186.6
+2001,GF0302,Fire-protection services,2,211.9
+2002,GF0302,Fire-protection services,2,240.6
+2003,GF0302,Fire-protection services,2,242.4
+2004,GF0302,Fire-protection services,2,264.7
+2005,GF0302,Fire-protection services,2,267.2
+2006,GF0302,Fire-protection services,2,277.0
+2007,GF0302,Fire-protection services,2,302.7
+2008,GF0302,Fire-protection services,2,334.2
+2009,GF0302,Fire-protection services,2,328.5
+2010,GF0302,Fire-protection services,2,271.2
+2011,GF0302,Fire-protection services,2,302.8
+2012,GF0302,Fire-protection services,2,277.5
+2013,GF0302,Fire-protection services,2,235.2
+2014,GF0302,Fire-protection services,2,269.0
+2015,GF0302,Fire-protection services,2,280.0
+2016,GF0302,Fire-protection services,2,299.6
+2017,GF0302,Fire-protection services,2,299.7
+2018,GF0302,Fire-protection services,2,309.5
+2019,GF0302,Fire-protection services,2,332.6
+2020,GF0302,Fire-protection services,2,358.1
+2021,GF0302,Fire-protection services,2,363.1
+2022,GF0302,Fire-protection services,2,368.1
+2023,GF0302,Fire-protection services,2,403.2
+2024,GF0302,Fire-protection services,2,417.0
+2025,GF0302,Fire-protection services,2,
+1995,GF0303,Law courts,2,84.9
+1996,GF0303,Law courts,2,101.2
+1997,GF0303,Law courts,2,118.8
+1998,GF0303,Law courts,2,147.9
+1999,GF0303,Law courts,2,170.8
+2000,GF0303,Law courts,2,200.7
+2001,GF0303,Law courts,2,254.8
+2002,GF0303,Law courts,2,289.5
+2003,GF0303,Law courts,2,330.1
+2004,GF0303,Law courts,2,352.7
+2005,GF0303,Law courts,2,366.1
+2006,GF0303,Law courts,2,401.2
+2007,GF0303,Law courts,2,469.7
+2008,GF0303,Law courts,2,510.9
+2009,GF0303,Law courts,2,446.3
+2010,GF0303,Law courts,2,445.2
+2011,GF0303,Law courts,2,498.8
+2012,GF0303,Law courts,2,463.1
+2013,GF0303,Law courts,2,470.2
+2014,GF0303,Law courts,2,464.3
+2015,GF0303,Law courts,2,482.5
+2016,GF0303,Law courts,2,502.3
+2017,GF0303,Law courts,2,532.6
+2018,GF0303,Law courts,2,573.6
+2019,GF0303,Law courts,2,518.6
+2020,GF0303,Law courts,2,531.5
+2021,GF0303,Law courts,2,627.4
+2022,GF0303,Law courts,2,682.8
+2023,GF0303,Law courts,2,729.3
+2024,GF0303,Law courts,2,764.6
+2025,GF0303,Law courts,2,
+1995,GF0304,Prisons,2,118.2
+1996,GF0304,Prisons,2,135.6
+1997,GF0304,Prisons,2,191.6
+1998,GF0304,Prisons,2,215.9
+1999,GF0304,Prisons,2,194.2
+2000,GF0304,Prisons,2,233.1
+2001,GF0304,Prisons,2,258.4
+2002,GF0304,Prisons,2,289.9
+2003,GF0304,Prisons,2,292.0
+2004,GF0304,Prisons,2,281.5
+2005,GF0304,Prisons,2,326.4
+2006,GF0304,Prisons,2,377.5
+2007,GF0304,Prisons,2,399.7
+2008,GF0304,Prisons,2,416.8
+2009,GF0304,Prisons,2,369.7
+2010,GF0304,Prisons,2,331.0
+2011,GF0304,Prisons,2,388.0
+2012,GF0304,Prisons,2,374.4
+2013,GF0304,Prisons,2,372.1
+2014,GF0304,Prisons,2,380.5
+2015,GF0304,Prisons,2,384.0
+2016,GF0304,Prisons,2,379.5
+2017,GF0304,Prisons,2,386.8
+2018,GF0304,Prisons,2,414.0
+2019,GF0304,Prisons,2,440.1
+2020,GF0304,Prisons,2,459.7
+2021,GF0304,Prisons,2,462.5
+2022,GF0304,Prisons,2,496.5
+2023,GF0304,Prisons,2,530.2
+2024,GF0304,Prisons,2,590.9
+2025,GF0304,Prisons,2,
+1995,GF0305,R&D Public order and safety,2,0.0
+1996,GF0305,R&D Public order and safety,2,0.0
+1997,GF0305,R&D Public order and safety,2,0.0
+1998,GF0305,R&D Public order and safety,2,0.0
+1999,GF0305,R&D Public order and safety,2,0.0
+2000,GF0305,R&D Public order and safety,2,0.0
+2001,GF0305,R&D Public order and safety,2,0.0
+2002,GF0305,R&D Public order and safety,2,0.0
+2003,GF0305,R&D Public order and safety,2,0.0
+2004,GF0305,R&D Public order and safety,2,0.0
+2005,GF0305,R&D Public order and safety,2,0.0
+2006,GF0305,R&D Public order and safety,2,0.0
+2007,GF0305,R&D Public order and safety,2,0.0
+2008,GF0305,R&D Public order and safety,2,0.0
+2009,GF0305,R&D Public order and safety,2,0.0
+2010,GF0305,R&D Public order and safety,2,0.0
+2011,GF0305,R&D Public order and safety,2,0.0
+2012,GF0305,R&D Public order and safety,2,0.0
+2013,GF0305,R&D Public order and safety,2,0.0
+2014,GF0305,R&D Public order and safety,2,0.0
+2015,GF0305,R&D Public order and safety,2,0.0
+2016,GF0305,R&D Public order and safety,2,0.0
+2017,GF0305,R&D Public order and safety,2,0.0
+2018,GF0305,R&D Public order and safety,2,0.1
+2019,GF0305,R&D Public order and safety,2,0.5
+2020,GF0305,R&D Public order and safety,2,0.2
+2021,GF0305,R&D Public order and safety,2,0.2
+2022,GF0305,R&D Public order and safety,2,0.1
+2023,GF0305,R&D Public order and safety,2,0.1
+2024,GF0305,R&D Public order and safety,2,0.1
+2025,GF0305,R&D Public order and safety,2,
+1995,GF0306,Public order and safety n.e.c.,2,17.3
+1996,GF0306,Public order and safety n.e.c.,2,19.3
+1997,GF0306,Public order and safety n.e.c.,2,22.1
+1998,GF0306,Public order and safety n.e.c.,2,25.1
+1999,GF0306,Public order and safety n.e.c.,2,27.5
+2000,GF0306,Public order and safety n.e.c.,2,31.6
+2001,GF0306,Public order and safety n.e.c.,2,47.5
+2002,GF0306,Public order and safety n.e.c.,2,40.1
+2003,GF0306,Public order and safety n.e.c.,2,61.9
+2004,GF0306,Public order and safety n.e.c.,2,70.4
+2005,GF0306,Public order and safety n.e.c.,2,54.4
+2006,GF0306,Public order and safety n.e.c.,2,47.6
+2007,GF0306,Public order and safety n.e.c.,2,63.9
+2008,GF0306,Public order and safety n.e.c.,2,66.2
+2009,GF0306,Public order and safety n.e.c.,2,54.9
+2010,GF0306,Public order and safety n.e.c.,2,49.0
+2011,GF0306,Public order and safety n.e.c.,2,116.9
+2012,GF0306,Public order and safety n.e.c.,2,116.4
+2013,GF0306,Public order and safety n.e.c.,2,112.5
+2014,GF0306,Public order and safety n.e.c.,2,114.4
+2015,GF0306,Public order and safety n.e.c.,2,121.0
+2016,GF0306,Public order and safety n.e.c.,2,124.3
+2017,GF0306,Public order and safety n.e.c.,2,132.0
+2018,GF0306,Public order and safety n.e.c.,2,120.7
+2019,GF0306,Public order and safety n.e.c.,2,130.8
+2020,GF0306,Public order and safety n.e.c.,2,140.3
+2021,GF0306,Public order and safety n.e.c.,2,135.8
+2022,GF0306,Public order and safety n.e.c.,2,142.4
+2023,GF0306,Public order and safety n.e.c.,2,127.0
+2024,GF0306,Public order and safety n.e.c.,2,135.5
+2025,GF0306,Public order and safety n.e.c.,2,
+1995,GF04,Economic affairs,1,2026.2
+1996,GF04,Economic affairs,1,2437.6
+1997,GF04,Economic affairs,1,2765.2
+1998,GF04,Economic affairs,1,2749.7
+1999,GF04,Economic affairs,1,3067.3
+2000,GF04,Economic affairs,1,3952.8
+2001,GF04,Economic affairs,1,4804.9
+2002,GF04,Economic affairs,1,5129.2
+2003,GF04,Economic affairs,1,5220.2
+2004,GF04,Economic affairs,1,5128.4
+2005,GF04,Economic affairs,1,5362.3
+2006,GF04,Economic affairs,1,6519.1
+2007,GF04,Economic affairs,1,7096.5
+2008,GF04,Economic affairs,1,9865.1
+2009,GF04,Economic affairs,1,10970.4
+2010,GF04,Economic affairs,1,41967.7
+2011,GF04,Economic affairs,1,13112.5
+2012,GF04,Economic affairs,1,5779.9
+2013,GF04,Economic affairs,1,5649.0
+2014,GF04,Economic affairs,1,5951.9
+2015,GF04,Economic affairs,1,8033.8
+2016,GF04,Economic affairs,1,6670.5
+2017,GF04,Economic affairs,1,6614.7
+2018,GF04,Economic affairs,1,7757.2
+2019,GF04,Economic affairs,1,8021.1
+2020,GF04,Economic affairs,1,12859.6
+2021,GF04,Economic affairs,1,13567.8
+2022,GF04,Economic affairs,1,10629.3
+2023,GF04,Economic affairs,1,10531.2
+2024,GF04,Economic affairs,1,11672.5
+2025,GF04,Economic affairs,1,
+1995,GF0401,"General economic, commercial and labour affairs",2,301.3
+1996,GF0401,"General economic, commercial and labour affairs",2,307.0
+1997,GF0401,"General economic, commercial and labour affairs",2,323.3
+1998,GF0401,"General economic, commercial and labour affairs",2,276.0
+1999,GF0401,"General economic, commercial and labour affairs",2,298.0
+2000,GF0401,"General economic, commercial and labour affairs",2,337.5
+2001,GF0401,"General economic, commercial and labour affairs",2,400.7
+2002,GF0401,"General economic, commercial and labour affairs",2,458.0
+2003,GF0401,"General economic, commercial and labour affairs",2,446.5
+2004,GF0401,"General economic, commercial and labour affairs",2,472.4
+2005,GF0401,"General economic, commercial and labour affairs",2,471.1
+2006,GF0401,"General economic, commercial and labour affairs",2,432.3
+2007,GF0401,"General economic, commercial and labour affairs",2,494.5
+2008,GF0401,"General economic, commercial and labour affairs",2,476.6
+2009,GF0401,"General economic, commercial and labour affairs",2,4419.3
+2010,GF0401,"General economic, commercial and labour affairs",2,32047.6
+2011,GF0401,"General economic, commercial and labour affairs",2,6857.8
+2012,GF0401,"General economic, commercial and labour affairs",2,630.2
+2013,GF0401,"General economic, commercial and labour affairs",2,581.6
+2014,GF0401,"General economic, commercial and labour affairs",2,755.0
+2015,GF0401,"General economic, commercial and labour affairs",2,3026.9
+2016,GF0401,"General economic, commercial and labour affairs",2,897.5
+2017,GF0401,"General economic, commercial and labour affairs",2,986.6
+2018,GF0401,"General economic, commercial and labour affairs",2,1152.0
+2019,GF0401,"General economic, commercial and labour affairs",2,1328.7
+2020,GF0401,"General economic, commercial and labour affairs",2,5937.1
+2021,GF0401,"General economic, commercial and labour affairs",2,6030.6
+2022,GF0401,"General economic, commercial and labour affairs",2,2086.2
+2023,GF0401,"General economic, commercial and labour affairs",2,1537.2
+2024,GF0401,"General economic, commercial and labour affairs",2,1579.4
+2025,GF0401,"General economic, commercial and labour affairs",2,
+1995,GF0402,"Agriculture, forestry, fishing and hunting",2,544.7
+1996,GF0402,"Agriculture, forestry, fishing and hunting",2,693.6
+1997,GF0402,"Agriculture, forestry, fishing and hunting",2,783.9
+1998,GF0402,"Agriculture, forestry, fishing and hunting",2,695.0
+1999,GF0402,"Agriculture, forestry, fishing and hunting",2,714.1
+2000,GF0402,"Agriculture, forestry, fishing and hunting",2,911.0
+2001,GF0402,"Agriculture, forestry, fishing and hunting",2,1071.2
+2002,GF0402,"Agriculture, forestry, fishing and hunting",2,955.9
+2003,GF0402,"Agriculture, forestry, fishing and hunting",2,848.9
+2004,GF0402,"Agriculture, forestry, fishing and hunting",2,805.9
+2005,GF0402,"Agriculture, forestry, fishing and hunting",2,834.3
+2006,GF0402,"Agriculture, forestry, fishing and hunting",2,815.3
+2007,GF0402,"Agriculture, forestry, fishing and hunting",2,985.1
+2008,GF0402,"Agriculture, forestry, fishing and hunting",2,2053.6
+2009,GF0402,"Agriculture, forestry, fishing and hunting",2,919.2
+2010,GF0402,"Agriculture, forestry, fishing and hunting",2,727.4
+2011,GF0402,"Agriculture, forestry, fishing and hunting",2,771.1
+2012,GF0402,"Agriculture, forestry, fishing and hunting",2,778.3
+2013,GF0402,"Agriculture, forestry, fishing and hunting",2,710.7
+2014,GF0402,"Agriculture, forestry, fishing and hunting",2,714.0
+2015,GF0402,"Agriculture, forestry, fishing and hunting",2,744.6
+2016,GF0402,"Agriculture, forestry, fishing and hunting",2,760.2
+2017,GF0402,"Agriculture, forestry, fishing and hunting",2,770.6
+2018,GF0402,"Agriculture, forestry, fishing and hunting",2,834.8
+2019,GF0402,"Agriculture, forestry, fishing and hunting",2,919.5
+2020,GF0402,"Agriculture, forestry, fishing and hunting",2,996.9
+2021,GF0402,"Agriculture, forestry, fishing and hunting",2,1173.1
+2022,GF0402,"Agriculture, forestry, fishing and hunting",2,1333.9
+2023,GF0402,"Agriculture, forestry, fishing and hunting",2,1218.0
+2024,GF0402,"Agriculture, forestry, fishing and hunting",2,1441.5
+2025,GF0402,"Agriculture, forestry, fishing and hunting",2,
+1995,GF0403,Fuel and energy,2,27.9
+1996,GF0403,Fuel and energy,2,91.7
+1997,GF0403,Fuel and energy,2,105.1
+1998,GF0403,Fuel and energy,2,22.3
+1999,GF0403,Fuel and energy,2,15.9
+2000,GF0403,Fuel and energy,2,15.0
+2001,GF0403,Fuel and energy,2,30.4
+2002,GF0403,Fuel and energy,2,64.8
+2003,GF0403,Fuel and energy,2,48.2
+2004,GF0403,Fuel and energy,2,168.6
+2005,GF0403,Fuel and energy,2,138.2
+2006,GF0403,Fuel and energy,2,145.5
+2007,GF0403,Fuel and energy,2,44.2
+2008,GF0403,Fuel and energy,2,365.5
+2009,GF0403,Fuel and energy,2,108.1
+2010,GF0403,Fuel and energy,2,112.4
+2011,GF0403,Fuel and energy,2,491.1
+2012,GF0403,Fuel and energy,2,457.6
+2013,GF0403,Fuel and energy,2,401.5
+2014,GF0403,Fuel and energy,2,504.2
+2015,GF0403,Fuel and energy,2,512.6
+2016,GF0403,Fuel and energy,2,539.4
+2017,GF0403,Fuel and energy,2,536.3
+2018,GF0403,Fuel and energy,2,602.8
+2019,GF0403,Fuel and energy,2,315.7
+2020,GF0403,Fuel and energy,2,330.0
+2021,GF0403,Fuel and energy,2,163.9
+2022,GF0403,Fuel and energy,2,236.8
+2023,GF0403,Fuel and energy,2,564.7
+2024,GF0403,Fuel and energy,2,363.5
+2025,GF0403,Fuel and energy,2,
+1995,GF0404,"Mining, manufacturing and construction",2,152.8
+1996,GF0404,"Mining, manufacturing and construction",2,221.8
+1997,GF0404,"Mining, manufacturing and construction",2,218.0
+1998,GF0404,"Mining, manufacturing and construction",2,190.1
+1999,GF0404,"Mining, manufacturing and construction",2,184.6
+2000,GF0404,"Mining, manufacturing and construction",2,194.3
+2001,GF0404,"Mining, manufacturing and construction",2,358.0
+2002,GF0404,"Mining, manufacturing and construction",2,148.5
+2003,GF0404,"Mining, manufacturing and construction",2,133.2
+2004,GF0404,"Mining, manufacturing and construction",2,104.0
+2005,GF0404,"Mining, manufacturing and construction",2,135.4
+2006,GF0404,"Mining, manufacturing and construction",2,160.3
+2007,GF0404,"Mining, manufacturing and construction",2,148.3
+2008,GF0404,"Mining, manufacturing and construction",2,194.3
+2009,GF0404,"Mining, manufacturing and construction",2,138.5
+2010,GF0404,"Mining, manufacturing and construction",2,174.0
+2011,GF0404,"Mining, manufacturing and construction",2,97.8
+2012,GF0404,"Mining, manufacturing and construction",2,101.7
+2013,GF0404,"Mining, manufacturing and construction",2,81.6
+2014,GF0404,"Mining, manufacturing and construction",2,98.4
+2015,GF0404,"Mining, manufacturing and construction",2,96.9
+2016,GF0404,"Mining, manufacturing and construction",2,126.8
+2017,GF0404,"Mining, manufacturing and construction",2,126.5
+2018,GF0404,"Mining, manufacturing and construction",2,160.0
+2019,GF0404,"Mining, manufacturing and construction",2,140.1
+2020,GF0404,"Mining, manufacturing and construction",2,172.1
+2021,GF0404,"Mining, manufacturing and construction",2,168.1
+2022,GF0404,"Mining, manufacturing and construction",2,170.3
+2023,GF0404,"Mining, manufacturing and construction",2,181.7
+2024,GF0404,"Mining, manufacturing and construction",2,213.2
+2025,GF0404,"Mining, manufacturing and construction",2,
+1995,GF0405,Transport,2,801.3
+1996,GF0405,Transport,2,898.4
+1997,GF0405,Transport,2,1082.8
+1998,GF0405,Transport,2,1276.6
+1999,GF0405,Transport,2,1410.0
+2000,GF0405,Transport,2,2026.1
+2001,GF0405,Transport,2,2335.8
+2002,GF0405,Transport,2,2944.1
+2003,GF0405,Transport,2,3064.3
+2004,GF0405,Transport,2,2802.9
+2005,GF0405,Transport,2,2894.2
+2006,GF0405,Transport,2,3949.9
+2007,GF0405,Transport,2,4340.4
+2008,GF0405,Transport,2,5365.8
+2009,GF0405,Transport,2,4151.7
+2010,GF0405,Transport,2,7699.1
+2011,GF0405,Transport,2,3685.4
+2012,GF0405,Transport,2,2882.0
+2013,GF0405,Transport,2,2914.6
+2014,GF0405,Transport,2,2856.2
+2015,GF0405,Transport,2,2555.0
+2016,GF0405,Transport,2,3209.4
+2017,GF0405,Transport,2,3136.7
+2018,GF0405,Transport,2,3690.3
+2019,GF0405,Transport,2,4018.2
+2020,GF0405,Transport,2,4111.5
+2021,GF0405,Transport,2,4817.6
+2022,GF0405,Transport,2,5488.5
+2023,GF0405,Transport,2,5618.8
+2024,GF0405,Transport,2,6399.9
+2025,GF0405,Transport,2,
+1995,GF0406,Communication,2,1.9
+1996,GF0406,Communication,2,7.1
+1997,GF0406,Communication,2,5.8
+1998,GF0406,Communication,2,4.4
+1999,GF0406,Communication,2,117.2
+2000,GF0406,Communication,2,43.6
+2001,GF0406,Communication,2,71.7
+2002,GF0406,Communication,2,69.4
+2003,GF0406,Communication,2,47.0
+2004,GF0406,Communication,2,35.3
+2005,GF0406,Communication,2,29.4
+2006,GF0406,Communication,2,41.6
+2007,GF0406,Communication,2,58.5
+2008,GF0406,Communication,2,67.2
+2009,GF0406,Communication,2,57.0
+2010,GF0406,Communication,2,66.6
+2011,GF0406,Communication,2,19.3
+2012,GF0406,Communication,2,19.5
+2013,GF0406,Communication,2,25.3
+2014,GF0406,Communication,2,28.8
+2015,GF0406,Communication,2,32.7
+2016,GF0406,Communication,2,33.8
+2017,GF0406,Communication,2,-70.2
+2018,GF0406,Communication,2,45.6
+2019,GF0406,Communication,2,37.1
+2020,GF0406,Communication,2,54.9
+2021,GF0406,Communication,2,63.5
+2022,GF0406,Communication,2,69.5
+2023,GF0406,Communication,2,74.6
+2024,GF0406,Communication,2,81.6
+2025,GF0406,Communication,2,
+1995,GF0407,Other industries,2,101.9
+1996,GF0407,Other industries,2,118.0
+1997,GF0407,Other industries,2,139.8
+1998,GF0407,Other industries,2,142.3
+1999,GF0407,Other industries,2,143.2
+2000,GF0407,Other industries,2,187.1
+2001,GF0407,Other industries,2,234.0
+2002,GF0407,Other industries,2,189.7
+2003,GF0407,Other industries,2,213.9
+2004,GF0407,Other industries,2,228.4
+2005,GF0407,Other industries,2,246.1
+2006,GF0407,Other industries,2,285.6
+2007,GF0407,Other industries,2,279.7
+2008,GF0407,Other industries,2,497.9
+2009,GF0407,Other industries,2,419.3
+2010,GF0407,Other industries,2,383.3
+2011,GF0407,Other industries,2,304.3
+2012,GF0407,Other industries,2,233.2
+2013,GF0407,Other industries,2,222.4
+2014,GF0407,Other industries,2,242.9
+2015,GF0407,Other industries,2,251.1
+2016,GF0407,Other industries,2,244.8
+2017,GF0407,Other industries,2,242.8
+2018,GF0407,Other industries,2,258.6
+2019,GF0407,Other industries,2,338.6
+2020,GF0407,Other industries,2,412.0
+2021,GF0407,Other industries,2,350.5
+2022,GF0407,Other industries,2,307.6
+2023,GF0407,Other industries,2,318.5
+2024,GF0407,Other industries,2,322.3
+2025,GF0407,Other industries,2,
+1995,GF0408,R&D Economic affairs,2,76.5
+1996,GF0408,R&D Economic affairs,2,77.5
+1997,GF0408,R&D Economic affairs,2,72.7
+1998,GF0408,R&D Economic affairs,2,107.1
+1999,GF0408,R&D Economic affairs,2,135.9
+2000,GF0408,R&D Economic affairs,2,174.3
+2001,GF0408,R&D Economic affairs,2,244.8
+2002,GF0408,R&D Economic affairs,2,224.6
+2003,GF0408,R&D Economic affairs,2,319.3
+2004,GF0408,R&D Economic affairs,2,376.5
+2005,GF0408,R&D Economic affairs,2,443.1
+2006,GF0408,R&D Economic affairs,2,501.8
+2007,GF0408,R&D Economic affairs,2,537.9
+2008,GF0408,R&D Economic affairs,2,602.1
+2009,GF0408,R&D Economic affairs,2,573.9
+2010,GF0408,R&D Economic affairs,2,556.1
+2011,GF0408,R&D Economic affairs,2,547.6
+2012,GF0408,R&D Economic affairs,2,336.0
+2013,GF0408,R&D Economic affairs,2,359.6
+2014,GF0408,R&D Economic affairs,2,365.1
+2015,GF0408,R&D Economic affairs,2,422.8
+2016,GF0408,R&D Economic affairs,2,474.9
+2017,GF0408,R&D Economic affairs,2,493.2
+2018,GF0408,R&D Economic affairs,2,570.2
+2019,GF0408,R&D Economic affairs,2,586.0
+2020,GF0408,R&D Economic affairs,2,502.3
+2021,GF0408,R&D Economic affairs,2,446.1
+2022,GF0408,R&D Economic affairs,2,567.6
+2023,GF0408,R&D Economic affairs,2,604.4
+2024,GF0408,R&D Economic affairs,2,801.4
+2025,GF0408,R&D Economic affairs,2,
+1995,GF0409,Economic affairs n.e.c.,2,17.9
+1996,GF0409,Economic affairs n.e.c.,2,22.5
+1997,GF0409,Economic affairs n.e.c.,2,34.0
+1998,GF0409,Economic affairs n.e.c.,2,35.9
+1999,GF0409,Economic affairs n.e.c.,2,48.4
+2000,GF0409,Economic affairs n.e.c.,2,63.8
+2001,GF0409,Economic affairs n.e.c.,2,58.3
+2002,GF0409,Economic affairs n.e.c.,2,74.2
+2003,GF0409,Economic affairs n.e.c.,2,98.8
+2004,GF0409,Economic affairs n.e.c.,2,134.4
+2005,GF0409,Economic affairs n.e.c.,2,170.5
+2006,GF0409,Economic affairs n.e.c.,2,186.7
+2007,GF0409,Economic affairs n.e.c.,2,207.8
+2008,GF0409,Economic affairs n.e.c.,2,242.1
+2009,GF0409,Economic affairs n.e.c.,2,183.4
+2010,GF0409,Economic affairs n.e.c.,2,201.1
+2011,GF0409,Economic affairs n.e.c.,2,338.2
+2012,GF0409,Economic affairs n.e.c.,2,341.6
+2013,GF0409,Economic affairs n.e.c.,2,351.8
+2014,GF0409,Economic affairs n.e.c.,2,387.2
+2015,GF0409,Economic affairs n.e.c.,2,391.2
+2016,GF0409,Economic affairs n.e.c.,2,383.7
+2017,GF0409,Economic affairs n.e.c.,2,392.3
+2018,GF0409,Economic affairs n.e.c.,2,442.8
+2019,GF0409,Economic affairs n.e.c.,2,337.3
+2020,GF0409,Economic affairs n.e.c.,2,342.9
+2021,GF0409,Economic affairs n.e.c.,2,354.4
+2022,GF0409,Economic affairs n.e.c.,2,368.7
+2023,GF0409,Economic affairs n.e.c.,2,413.3
+2024,GF0409,Economic affairs n.e.c.,2,469.7
+2025,GF0409,Economic affairs n.e.c.,2,
+1995,GF05,Environmental protection,1,287.0
+1996,GF05,Environmental protection,1,327.0
+1997,GF05,Environmental protection,1,438.1
+1998,GF05,Environmental protection,1,494.1
+1999,GF05,Environmental protection,1,591.0
+2000,GF05,Environmental protection,1,805.6
+2001,GF05,Environmental protection,1,995.3
+2002,GF05,Environmental protection,1,1084.0
+2003,GF05,Environmental protection,1,1174.3
+2004,GF05,Environmental protection,1,1380.3
+2005,GF05,Environmental protection,1,1493.6
+2006,GF05,Environmental protection,1,1739.4
+2007,GF05,Environmental protection,1,1995.8
+2008,GF05,Environmental protection,1,2004.2
+2009,GF05,Environmental protection,1,1785.5
+2010,GF05,Environmental protection,1,1601.1
+2011,GF05,Environmental protection,1,1110.4
+2012,GF05,Environmental protection,1,1067.0
+2013,GF05,Environmental protection,1,876.1
+2014,GF05,Environmental protection,1,940.6
+2015,GF05,Environmental protection,1,1001.0
+2016,GF05,Environmental protection,1,1018.7
+2017,GF05,Environmental protection,1,1004.5
+2018,GF05,Environmental protection,1,1071.9
+2019,GF05,Environmental protection,1,1329.2
+2020,GF05,Environmental protection,1,1352.9
+2021,GF05,Environmental protection,1,1451.2
+2022,GF05,Environmental protection,1,1665.6
+2023,GF05,Environmental protection,1,2084.8
+2024,GF05,Environmental protection,1,2348.3
+2025,GF05,Environmental protection,1,
+1995,GF0501,Waste management,2,0.7
+1996,GF0501,Waste management,2,1.7
+1997,GF0501,Waste management,2,3.8
+1998,GF0501,Waste management,2,3.2
+1999,GF0501,Waste management,2,5.4
+2000,GF0501,Waste management,2,4.4
+2001,GF0501,Waste management,2,2.8
+2002,GF0501,Waste management,2,4.4
+2003,GF0501,Waste management,2,6.2
+2004,GF0501,Waste management,2,20.2
+2005,GF0501,Waste management,2,7.2
+2006,GF0501,Waste management,2,4.7
+2007,GF0501,Waste management,2,18.1
+2008,GF0501,Waste management,2,15.3
+2009,GF0501,Waste management,2,3.8
+2010,GF0501,Waste management,2,5.8
+2011,GF0501,Waste management,2,124.1
+2012,GF0501,Waste management,2,103.3
+2013,GF0501,Waste management,2,88.2
+2014,GF0501,Waste management,2,86.4
+2015,GF0501,Waste management,2,97.3
+2016,GF0501,Waste management,2,103.8
+2017,GF0501,Waste management,2,125.2
+2018,GF0501,Waste management,2,129.8
+2019,GF0501,Waste management,2,136.7
+2020,GF0501,Waste management,2,138.5
+2021,GF0501,Waste management,2,142.0
+2022,GF0501,Waste management,2,150.0
+2023,GF0501,Waste management,2,167.7
+2024,GF0501,Waste management,2,184.5
+2025,GF0501,Waste management,2,
+1995,GF0502,Waste water management,2,258.5
+1996,GF0502,Waste water management,2,286.2
+1997,GF0502,Waste water management,2,382.5
+1998,GF0502,Waste water management,2,421.9
+1999,GF0502,Waste water management,2,509.8
+2000,GF0502,Waste water management,2,659.8
+2001,GF0502,Waste water management,2,845.8
+2002,GF0502,Waste water management,2,930.1
+2003,GF0502,Waste water management,2,952.6
+2004,GF0502,Waste water management,2,1008.4
+2005,GF0502,Waste water management,2,1039.8
+2006,GF0502,Waste water management,2,1200.0
+2007,GF0502,Waste water management,2,1399.4
+2008,GF0502,Waste water management,2,1475.8
+2009,GF0502,Waste water management,2,1232.2
+2010,GF0502,Waste water management,2,1029.9
+2011,GF0502,Waste water management,2,429.4
+2012,GF0502,Waste water management,2,405.3
+2013,GF0502,Waste water management,2,333.1
+2014,GF0502,Waste water management,2,400.7
+2015,GF0502,Waste water management,2,417.3
+2016,GF0502,Waste water management,2,438.1
+2017,GF0502,Waste water management,2,399.7
+2018,GF0502,Waste water management,2,417.8
+2019,GF0502,Waste water management,2,711.5
+2020,GF0502,Waste water management,2,722.5
+2021,GF0502,Waste water management,2,743.6
+2022,GF0502,Waste water management,2,863.4
+2023,GF0502,Waste water management,2,984.9
+2024,GF0502,Waste water management,2,1058.1
+2025,GF0502,Waste water management,2,
+1995,GF0503,Pollution abatement,2,20.4
+1996,GF0503,Pollution abatement,2,21.2
+1997,GF0503,Pollution abatement,2,29.2
+1998,GF0503,Pollution abatement,2,33.9
+1999,GF0503,Pollution abatement,2,36.2
+2000,GF0503,Pollution abatement,2,41.9
+2001,GF0503,Pollution abatement,2,53.8
+2002,GF0503,Pollution abatement,2,81.7
+2003,GF0503,Pollution abatement,2,88.8
+2004,GF0503,Pollution abatement,2,99.7
+2005,GF0503,Pollution abatement,2,113.6
+2006,GF0503,Pollution abatement,2,148.2
+2007,GF0503,Pollution abatement,2,168.2
+2008,GF0503,Pollution abatement,2,93.4
+2009,GF0503,Pollution abatement,2,102.0
+2010,GF0503,Pollution abatement,2,100.5
+2011,GF0503,Pollution abatement,2,98.8
+2012,GF0503,Pollution abatement,2,89.1
+2013,GF0503,Pollution abatement,2,64.4
+2014,GF0503,Pollution abatement,2,71.4
+2015,GF0503,Pollution abatement,2,84.2
+2016,GF0503,Pollution abatement,2,79.9
+2017,GF0503,Pollution abatement,2,73.7
+2018,GF0503,Pollution abatement,2,79.9
+2019,GF0503,Pollution abatement,2,212.2
+2020,GF0503,Pollution abatement,2,218.5
+2021,GF0503,Pollution abatement,2,289.4
+2022,GF0503,Pollution abatement,2,343.5
+2023,GF0503,Pollution abatement,2,590.8
+2024,GF0503,Pollution abatement,2,711.5
+2025,GF0503,Pollution abatement,2,
+1995,GF0504,Protection of biodiversity and landscape,2,0.0
+1996,GF0504,Protection of biodiversity and landscape,2,7.7
+1997,GF0504,Protection of biodiversity and landscape,2,10.9
+1998,GF0504,Protection of biodiversity and landscape,2,14.7
+1999,GF0504,Protection of biodiversity and landscape,2,23.0
+2000,GF0504,Protection of biodiversity and landscape,2,79.3
+2001,GF0504,Protection of biodiversity and landscape,2,62.1
+2002,GF0504,Protection of biodiversity and landscape,2,40.8
+2003,GF0504,Protection of biodiversity and landscape,2,99.1
+2004,GF0504,Protection of biodiversity and landscape,2,221.7
+2005,GF0504,Protection of biodiversity and landscape,2,300.2
+2006,GF0504,Protection of biodiversity and landscape,2,349.2
+2007,GF0504,Protection of biodiversity and landscape,2,357.9
+2008,GF0504,Protection of biodiversity and landscape,2,356.1
+2009,GF0504,Protection of biodiversity and landscape,2,384.2
+2010,GF0504,Protection of biodiversity and landscape,2,410.3
+2011,GF0504,Protection of biodiversity and landscape,2,346.9
+2012,GF0504,Protection of biodiversity and landscape,2,362.4
+2013,GF0504,Protection of biodiversity and landscape,2,287.9
+2014,GF0504,Protection of biodiversity and landscape,2,275.8
+2015,GF0504,Protection of biodiversity and landscape,2,291.6
+2016,GF0504,Protection of biodiversity and landscape,2,278.2
+2017,GF0504,Protection of biodiversity and landscape,2,270.1
+2018,GF0504,Protection of biodiversity and landscape,2,296.7
+2019,GF0504,Protection of biodiversity and landscape,2,107.9
+2020,GF0504,Protection of biodiversity and landscape,2,107.4
+2021,GF0504,Protection of biodiversity and landscape,2,104.1
+2022,GF0504,Protection of biodiversity and landscape,2,114.5
+2023,GF0504,Protection of biodiversity and landscape,2,121.3
+2024,GF0504,Protection of biodiversity and landscape,2,148.0
+2025,GF0504,Protection of biodiversity and landscape,2,
+1995,GF0505,R&D Environmental protection,2,0.9
+1996,GF0505,R&D Environmental protection,2,0.6
+1997,GF0505,R&D Environmental protection,2,0.7
+1998,GF0505,R&D Environmental protection,2,1.9
+1999,GF0505,R&D Environmental protection,2,1.6
+2000,GF0505,R&D Environmental protection,2,2.6
+2001,GF0505,R&D Environmental protection,2,3.9
+2002,GF0505,R&D Environmental protection,2,5.0
+2003,GF0505,R&D Environmental protection,2,6.6
+2004,GF0505,R&D Environmental protection,2,7.3
+2005,GF0505,R&D Environmental protection,2,7.0
+2006,GF0505,R&D Environmental protection,2,7.0
+2007,GF0505,R&D Environmental protection,2,11.3
+2008,GF0505,R&D Environmental protection,2,11.7
+2009,GF0505,R&D Environmental protection,2,14.8
+2010,GF0505,R&D Environmental protection,2,13.6
+2011,GF0505,R&D Environmental protection,2,14.2
+2012,GF0505,R&D Environmental protection,2,13.5
+2013,GF0505,R&D Environmental protection,2,13.1
+2014,GF0505,R&D Environmental protection,2,14.2
+2015,GF0505,R&D Environmental protection,2,15.5
+2016,GF0505,R&D Environmental protection,2,16.7
+2017,GF0505,R&D Environmental protection,2,19.1
+2018,GF0505,R&D Environmental protection,2,20.9
+2019,GF0505,R&D Environmental protection,2,23.5
+2020,GF0505,R&D Environmental protection,2,23.8
+2021,GF0505,R&D Environmental protection,2,24.0
+2022,GF0505,R&D Environmental protection,2,26.4
+2023,GF0505,R&D Environmental protection,2,27.7
+2024,GF0505,R&D Environmental protection,2,27.9
+2025,GF0505,R&D Environmental protection,2,
+1995,GF0506,Environmental protection n.e.c.,2,6.5
+1996,GF0506,Environmental protection n.e.c.,2,9.6
+1997,GF0506,Environmental protection n.e.c.,2,10.9
+1998,GF0506,Environmental protection n.e.c.,2,18.5
+1999,GF0506,Environmental protection n.e.c.,2,15.0
+2000,GF0506,Environmental protection n.e.c.,2,17.6
+2001,GF0506,Environmental protection n.e.c.,2,27.0
+2002,GF0506,Environmental protection n.e.c.,2,22.0
+2003,GF0506,Environmental protection n.e.c.,2,21.1
+2004,GF0506,Environmental protection n.e.c.,2,23.0
+2005,GF0506,Environmental protection n.e.c.,2,25.7
+2006,GF0506,Environmental protection n.e.c.,2,30.4
+2007,GF0506,Environmental protection n.e.c.,2,41.0
+2008,GF0506,Environmental protection n.e.c.,2,51.9
+2009,GF0506,Environmental protection n.e.c.,2,48.5
+2010,GF0506,Environmental protection n.e.c.,2,41.0
+2011,GF0506,Environmental protection n.e.c.,2,97.1
+2012,GF0506,Environmental protection n.e.c.,2,93.3
+2013,GF0506,Environmental protection n.e.c.,2,89.5
+2014,GF0506,Environmental protection n.e.c.,2,92.0
+2015,GF0506,Environmental protection n.e.c.,2,95.2
+2016,GF0506,Environmental protection n.e.c.,2,102.0
+2017,GF0506,Environmental protection n.e.c.,2,116.6
+2018,GF0506,Environmental protection n.e.c.,2,126.7
+2019,GF0506,Environmental protection n.e.c.,2,137.3
+2020,GF0506,Environmental protection n.e.c.,2,142.2
+2021,GF0506,Environmental protection n.e.c.,2,148.2
+2022,GF0506,Environmental protection n.e.c.,2,167.8
+2023,GF0506,Environmental protection n.e.c.,2,192.3
+2024,GF0506,Environmental protection n.e.c.,2,218.2
+2025,GF0506,Environmental protection n.e.c.,2,
+1995,GF06,Housing and community amenities,1,491.5
+1996,GF06,Housing and community amenities,1,578.0
+1997,GF06,Housing and community amenities,1,735.2
+1998,GF06,Housing and community amenities,1,762.3
+1999,GF06,Housing and community amenities,1,865.1
+2000,GF06,Housing and community amenities,1,1171.8
+2001,GF06,Housing and community amenities,1,1589.6
+2002,GF06,Housing and community amenities,1,1758.6
+2003,GF06,Housing and community amenities,1,1564.4
+2004,GF06,Housing and community amenities,1,1605.9
+2005,GF06,Housing and community amenities,1,1878.3
+2006,GF06,Housing and community amenities,1,2353.6
+2007,GF06,Housing and community amenities,1,3375.2
+2008,GF06,Housing and community amenities,1,3080.3
+2009,GF06,Housing and community amenities,1,2179.3
+2010,GF06,Housing and community amenities,1,2006.9
+2011,GF06,Housing and community amenities,1,1572.5
+2012,GF06,Housing and community amenities,1,1385.4
+2013,GF06,Housing and community amenities,1,1331.4
+2014,GF06,Housing and community amenities,1,1521.7
+2015,GF06,Housing and community amenities,1,1563.6
+2016,GF06,Housing and community amenities,1,1529.7
+2017,GF06,Housing and community amenities,1,1502.5
+2018,GF06,Housing and community amenities,1,1911.2
+2019,GF06,Housing and community amenities,1,2047.9
+2020,GF06,Housing and community amenities,1,2316.6
+2021,GF06,Housing and community amenities,1,2195.8
+2022,GF06,Housing and community amenities,1,2677.8
+2023,GF06,Housing and community amenities,1,3083.2
+2024,GF06,Housing and community amenities,1,3388.6
+2025,GF06,Housing and community amenities,1,
+1995,GF0601,Housing development,2,251.2
+1996,GF0601,Housing development,2,308.5
+1997,GF0601,Housing development,2,380.1
+1998,GF0601,Housing development,2,397.8
+1999,GF0601,Housing development,2,403.7
+2000,GF0601,Housing development,2,586.4
+2001,GF0601,Housing development,2,943.5
+2002,GF0601,Housing development,2,1106.3
+2003,GF0601,Housing development,2,886.1
+2004,GF0601,Housing development,2,926.3
+2005,GF0601,Housing development,2,1150.4
+2006,GF0601,Housing development,2,1485.1
+2007,GF0601,Housing development,2,2273.9
+2008,GF0601,Housing development,2,1905.7
+2009,GF0601,Housing development,2,1245.1
+2010,GF0601,Housing development,2,1188.4
+2011,GF0601,Housing development,2,436.4
+2012,GF0601,Housing development,2,511.2
+2013,GF0601,Housing development,2,377.1
+2014,GF0601,Housing development,2,297.2
+2015,GF0601,Housing development,2,321.4
+2016,GF0601,Housing development,2,318.3
+2017,GF0601,Housing development,2,353.2
+2018,GF0601,Housing development,2,484.4
+2019,GF0601,Housing development,2,480.0
+2020,GF0601,Housing development,2,719.7
+2021,GF0601,Housing development,2,745.9
+2022,GF0601,Housing development,2,778.0
+2023,GF0601,Housing development,2,775.1
+2024,GF0601,Housing development,2,903.0
+2025,GF0601,Housing development,2,
+1995,GF0602,Community development,2,57.4
+1996,GF0602,Community development,2,67.8
+1997,GF0602,Community development,2,108.0
+1998,GF0602,Community development,2,106.6
+1999,GF0602,Community development,2,148.8
+2000,GF0602,Community development,2,212.1
+2001,GF0602,Community development,2,187.7
+2002,GF0602,Community development,2,198.4
+2003,GF0602,Community development,2,242.8
+2004,GF0602,Community development,2,242.8
+2005,GF0602,Community development,2,260.8
+2006,GF0602,Community development,2,302.7
+2007,GF0602,Community development,2,379.7
+2008,GF0602,Community development,2,401.0
+2009,GF0602,Community development,2,232.8
+2010,GF0602,Community development,2,219.8
+2011,GF0602,Community development,2,313.1
+2012,GF0602,Community development,2,175.6
+2013,GF0602,Community development,2,165.6
+2014,GF0602,Community development,2,139.9
+2015,GF0602,Community development,2,172.3
+2016,GF0602,Community development,2,270.1
+2017,GF0602,Community development,2,267.6
+2018,GF0602,Community development,2,415.9
+2019,GF0602,Community development,2,426.1
+2020,GF0602,Community development,2,422.7
+2021,GF0602,Community development,2,410.5
+2022,GF0602,Community development,2,493.4
+2023,GF0602,Community development,2,622.6
+2024,GF0602,Community development,2,668.7
+2025,GF0602,Community development,2,
+1995,GF0603,Water supply,2,182.9
+1996,GF0603,Water supply,2,201.8
+1997,GF0603,Water supply,2,247.2
+1998,GF0603,Water supply,2,257.9
+1999,GF0603,Water supply,2,312.6
+2000,GF0603,Water supply,2,373.3
+2001,GF0603,Water supply,2,452.6
+2002,GF0603,Water supply,2,446.5
+2003,GF0603,Water supply,2,424.2
+2004,GF0603,Water supply,2,424.1
+2005,GF0603,Water supply,2,455.0
+2006,GF0603,Water supply,2,542.5
+2007,GF0603,Water supply,2,690.1
+2008,GF0603,Water supply,2,738.9
+2009,GF0603,Water supply,2,651.7
+2010,GF0603,Water supply,2,568.1
+2011,GF0603,Water supply,2,726.7
+2012,GF0603,Water supply,2,617.5
+2013,GF0603,Water supply,2,699.6
+2014,GF0603,Water supply,2,995.0
+2015,GF0603,Water supply,2,979.2
+2016,GF0603,Water supply,2,850.4
+2017,GF0603,Water supply,2,789.7
+2018,GF0603,Water supply,2,911.9
+2019,GF0603,Water supply,2,1031.1
+2020,GF0603,Water supply,2,1048.6
+2021,GF0603,Water supply,2,899.3
+2022,GF0603,Water supply,2,1247.9
+2023,GF0603,Water supply,2,1505.2
+2024,GF0603,Water supply,2,1614.7
+2025,GF0603,Water supply,2,
+1995,GF0604,Street lighting,2,0.0
+1996,GF0604,Street lighting,2,0.0
+1997,GF0604,Street lighting,2,0.0
+1998,GF0604,Street lighting,2,0.0
+1999,GF0604,Street lighting,2,0.0
+2000,GF0604,Street lighting,2,0.0
+2001,GF0604,Street lighting,2,0.0
+2002,GF0604,Street lighting,2,0.0
+2003,GF0604,Street lighting,2,0.0
+2004,GF0604,Street lighting,2,0.0
+2005,GF0604,Street lighting,2,0.0
+2006,GF0604,Street lighting,2,0.0
+2007,GF0604,Street lighting,2,0.0
+2008,GF0604,Street lighting,2,0.0
+2009,GF0604,Street lighting,2,0.0
+2010,GF0604,Street lighting,2,0.0
+2011,GF0604,Street lighting,2,20.0
+2012,GF0604,Street lighting,2,19.4
+2013,GF0604,Street lighting,2,18.6
+2014,GF0604,Street lighting,2,20.2
+2015,GF0604,Street lighting,2,21.2
+2016,GF0604,Street lighting,2,21.6
+2017,GF0604,Street lighting,2,21.8
+2018,GF0604,Street lighting,2,22.6
+2019,GF0604,Street lighting,2,24.3
+2020,GF0604,Street lighting,2,25.5
+2021,GF0604,Street lighting,2,26.3
+2022,GF0604,Street lighting,2,27.7
+2023,GF0604,Street lighting,2,29.4
+2024,GF0604,Street lighting,2,31.0
+2025,GF0604,Street lighting,2,
+1995,GF0605,R&D Housing and community amenities,2,0.0
+1996,GF0605,R&D Housing and community amenities,2,0.0
+1997,GF0605,R&D Housing and community amenities,2,0.0
+1998,GF0605,R&D Housing and community amenities,2,0.0
+1999,GF0605,R&D Housing and community amenities,2,0.0
+2000,GF0605,R&D Housing and community amenities,2,0.0
+2001,GF0605,R&D Housing and community amenities,2,0.0
+2002,GF0605,R&D Housing and community amenities,2,0.0
+2003,GF0605,R&D Housing and community amenities,2,0.0
+2004,GF0605,R&D Housing and community amenities,2,0.0
+2005,GF0605,R&D Housing and community amenities,2,0.0
+2006,GF0605,R&D Housing and community amenities,2,0.0
+2007,GF0605,R&D Housing and community amenities,2,0.0
+2008,GF0605,R&D Housing and community amenities,2,0.0
+2009,GF0605,R&D Housing and community amenities,2,0.0
+2010,GF0605,R&D Housing and community amenities,2,0.0
+2011,GF0605,R&D Housing and community amenities,2,0.3
+2012,GF0605,R&D Housing and community amenities,2,0.2
+2013,GF0605,R&D Housing and community amenities,2,0.2
+2014,GF0605,R&D Housing and community amenities,2,0.4
+2015,GF0605,R&D Housing and community amenities,2,0.0
+2016,GF0605,R&D Housing and community amenities,2,0.0
+2017,GF0605,R&D Housing and community amenities,2,0.0
+2018,GF0605,R&D Housing and community amenities,2,0.1
+2019,GF0605,R&D Housing and community amenities,2,0.3
+2020,GF0605,R&D Housing and community amenities,2,1.7
+2021,GF0605,R&D Housing and community amenities,2,0.9
+2022,GF0605,R&D Housing and community amenities,2,0.0
+2023,GF0605,R&D Housing and community amenities,2,0.0
+2024,GF0605,R&D Housing and community amenities,2,0.0
+2025,GF0605,R&D Housing and community amenities,2,
+1995,GF0606,Housing and community amenities n.e.c.,2,0.0
+1996,GF0606,Housing and community amenities n.e.c.,2,0.0
+1997,GF0606,Housing and community amenities n.e.c.,2,0.0
+1998,GF0606,Housing and community amenities n.e.c.,2,0.0
+1999,GF0606,Housing and community amenities n.e.c.,2,0.0
+2000,GF0606,Housing and community amenities n.e.c.,2,0.0
+2001,GF0606,Housing and community amenities n.e.c.,2,5.9
+2002,GF0606,Housing and community amenities n.e.c.,2,7.4
+2003,GF0606,Housing and community amenities n.e.c.,2,11.2
+2004,GF0606,Housing and community amenities n.e.c.,2,12.7
+2005,GF0606,Housing and community amenities n.e.c.,2,12.1
+2006,GF0606,Housing and community amenities n.e.c.,2,23.3
+2007,GF0606,Housing and community amenities n.e.c.,2,31.5
+2008,GF0606,Housing and community amenities n.e.c.,2,34.6
+2009,GF0606,Housing and community amenities n.e.c.,2,49.7
+2010,GF0606,Housing and community amenities n.e.c.,2,30.7
+2011,GF0606,Housing and community amenities n.e.c.,2,76.1
+2012,GF0606,Housing and community amenities n.e.c.,2,61.3
+2013,GF0606,Housing and community amenities n.e.c.,2,70.3
+2014,GF0606,Housing and community amenities n.e.c.,2,69.0
+2015,GF0606,Housing and community amenities n.e.c.,2,69.6
+2016,GF0606,Housing and community amenities n.e.c.,2,69.2
+2017,GF0606,Housing and community amenities n.e.c.,2,70.2
+2018,GF0606,Housing and community amenities n.e.c.,2,76.3
+2019,GF0606,Housing and community amenities n.e.c.,2,86.1
+2020,GF0606,Housing and community amenities n.e.c.,2,98.4
+2021,GF0606,Housing and community amenities n.e.c.,2,112.8
+2022,GF0606,Housing and community amenities n.e.c.,2,130.7
+2023,GF0606,Housing and community amenities n.e.c.,2,150.8
+2024,GF0606,Housing and community amenities n.e.c.,2,171.3
+2025,GF0606,Housing and community amenities n.e.c.,2,
+1995,GF07,Health,1,2899.8
+1996,GF07,Health,1,3108.9
+1997,GF07,Health,1,3781.1
+1998,GF07,Health,1,4070.8
+1999,GF07,Health,1,4636.0
+2000,GF07,Health,1,5287.2
+2001,GF07,Health,1,6412.7
+2002,GF07,Health,1,7997.7
+2003,GF07,Health,1,8879.9
+2004,GF07,Health,1,10005.1
+2005,GF07,Health,1,10214.2
+2006,GF07,Health,1,10970.6
+2007,GF07,Health,1,12279.9
+2008,GF07,Health,1,12950.3
+2009,GF07,Health,1,13355.2
+2010,GF07,Health,1,12504.8
+2011,GF07,Health,1,13426.1
+2012,GF07,Health,1,13119.0
+2013,GF07,Health,1,12709.4
+2014,GF07,Health,1,12933.4
+2015,GF07,Health,1,13493.2
+2016,GF07,Health,1,14106.8
+2017,GF07,Health,1,14760.3
+2018,GF07,Health,1,15737.3
+2019,GF07,Health,1,16944.9
+2020,GF07,Health,1,20745.5
+2021,GF07,Health,1,22365.8
+2022,GF07,Health,1,24180.8
+2023,GF07,Health,1,26670.8
+2024,GF07,Health,1,29243.4
+2025,GF07,Health,1,
+1995,GF0701,"Medical products, appliances and equipment",2,134.4
+1996,GF0701,"Medical products, appliances and equipment",2,167.7
+1997,GF0701,"Medical products, appliances and equipment",2,167.4
+1998,GF0701,"Medical products, appliances and equipment",2,177.2
+1999,GF0701,"Medical products, appliances and equipment",2,152.4
+2000,GF0701,"Medical products, appliances and equipment",2,287.8
+2001,GF0701,"Medical products, appliances and equipment",2,341.4
+2002,GF0701,"Medical products, appliances and equipment",2,431.2
+2003,GF0701,"Medical products, appliances and equipment",2,507.6
+2004,GF0701,"Medical products, appliances and equipment",2,836.9
+2005,GF0701,"Medical products, appliances and equipment",2,516.7
+2006,GF0701,"Medical products, appliances and equipment",2,663.6
+2007,GF0701,"Medical products, appliances and equipment",2,754.7
+2008,GF0701,"Medical products, appliances and equipment",2,854.2
+2009,GF0701,"Medical products, appliances and equipment",2,1398.5
+2010,GF0701,"Medical products, appliances and equipment",2,1535.6
+2011,GF0701,"Medical products, appliances and equipment",2,2078.1
+2012,GF0701,"Medical products, appliances and equipment",2,2174.8
+2013,GF0701,"Medical products, appliances and equipment",2,2034.1
+2014,GF0701,"Medical products, appliances and equipment",2,2026.4
+2015,GF0701,"Medical products, appliances and equipment",2,2060.7
+2016,GF0701,"Medical products, appliances and equipment",2,2159.7
+2017,GF0701,"Medical products, appliances and equipment",2,2258.7
+2018,GF0701,"Medical products, appliances and equipment",2,2313.6
+2019,GF0701,"Medical products, appliances and equipment",2,2339.9
+2020,GF0701,"Medical products, appliances and equipment",2,2565.4
+2021,GF0701,"Medical products, appliances and equipment",2,2595.5
+2022,GF0701,"Medical products, appliances and equipment",2,2735.1
+2023,GF0701,"Medical products, appliances and equipment",2,3014.1
+2024,GF0701,"Medical products, appliances and equipment",2,3288.3
+2025,GF0701,"Medical products, appliances and equipment",2,
+1995,GF0702,Outpatient services,2,995.0
+1996,GF0702,Outpatient services,2,1117.8
+1997,GF0702,Outpatient services,2,1355.6
+1998,GF0702,Outpatient services,2,1575.8
+1999,GF0702,Outpatient services,2,1915.8
+2000,GF0702,Outpatient services,2,2215.2
+2001,GF0702,Outpatient services,2,2654.5
+2002,GF0702,Outpatient services,2,3426.6
+2003,GF0702,Outpatient services,2,3720.4
+2004,GF0702,Outpatient services,2,4090.7
+2005,GF0702,Outpatient services,2,5277.0
+2006,GF0702,Outpatient services,2,5746.4
+2007,GF0702,Outpatient services,2,6423.2
+2008,GF0702,Outpatient services,2,7278.8
+2009,GF0702,Outpatient services,2,6791.4
+2010,GF0702,Outpatient services,2,6685.9
+2011,GF0702,Outpatient services,2,4129.8
+2012,GF0702,Outpatient services,2,4231.7
+2013,GF0702,Outpatient services,2,4208.0
+2014,GF0702,Outpatient services,2,4351.0
+2015,GF0702,Outpatient services,2,4655.9
+2016,GF0702,Outpatient services,2,4943.5
+2017,GF0702,Outpatient services,2,5184.8
+2018,GF0702,Outpatient services,2,5558.1
+2019,GF0702,Outpatient services,2,6078.3
+2020,GF0702,Outpatient services,2,7110.1
+2021,GF0702,Outpatient services,2,7248.1
+2022,GF0702,Outpatient services,2,7955.9
+2023,GF0702,Outpatient services,2,8424.9
+2024,GF0702,Outpatient services,2,9147.3
+2025,GF0702,Outpatient services,2,
+1995,GF0703,Hospital services,2,1539.1
+1996,GF0703,Hospital services,2,1557.7
+1997,GF0703,Hospital services,2,1942.2
+1998,GF0703,Hospital services,2,1980.3
+1999,GF0703,Hospital services,2,2164.9
+2000,GF0703,Hospital services,2,2213.2
+2001,GF0703,Hospital services,2,2677.8
+2002,GF0703,Hospital services,2,3246.9
+2003,GF0703,Hospital services,2,3601.4
+2004,GF0703,Hospital services,2,3931.2
+2005,GF0703,Hospital services,2,3933.4
+2006,GF0703,Hospital services,2,4019.4
+2007,GF0703,Hospital services,2,4417.3
+2008,GF0703,Hospital services,2,4084.8
+2009,GF0703,Hospital services,2,3940.6
+2010,GF0703,Hospital services,2,3218.9
+2011,GF0703,Hospital services,2,6499.2
+2012,GF0703,Hospital services,2,6008.1
+2013,GF0703,Hospital services,2,5758.5
+2014,GF0703,Hospital services,2,5828.4
+2015,GF0703,Hospital services,2,6023.7
+2016,GF0703,Hospital services,2,6250.7
+2017,GF0703,Hospital services,2,6524.6
+2018,GF0703,Hospital services,2,7024.5
+2019,GF0703,Hospital services,2,7610.2
+2020,GF0703,Hospital services,2,9374.7
+2021,GF0703,Hospital services,2,10326.6
+2022,GF0703,Hospital services,2,11486.8
+2023,GF0703,Hospital services,2,13746.0
+2024,GF0703,Hospital services,2,15209.8
+2025,GF0703,Hospital services,2,
+1995,GF0704,Public health services,2,94.8
+1996,GF0704,Public health services,2,114.7
+1997,GF0704,Public health services,2,127.4
+1998,GF0704,Public health services,2,129.1
+1999,GF0704,Public health services,2,171.3
+2000,GF0704,Public health services,2,301.2
+2001,GF0704,Public health services,2,404.5
+2002,GF0704,Public health services,2,510.7
+2003,GF0704,Public health services,2,572.4
+2004,GF0704,Public health services,2,639.4
+2005,GF0704,Public health services,2,251.6
+2006,GF0704,Public health services,2,288.6
+2007,GF0704,Public health services,2,359.7
+2008,GF0704,Public health services,2,379.6
+2009,GF0704,Public health services,2,438.3
+2010,GF0704,Public health services,2,447.7
+2011,GF0704,Public health services,2,352.8
+2012,GF0704,Public health services,2,339.0
+2013,GF0704,Public health services,2,336.4
+2014,GF0704,Public health services,2,335.6
+2015,GF0704,Public health services,2,344.6
+2016,GF0704,Public health services,2,343.9
+2017,GF0704,Public health services,2,372.5
+2018,GF0704,Public health services,2,384.6
+2019,GF0704,Public health services,2,415.5
+2020,GF0704,Public health services,2,1140.6
+2021,GF0704,Public health services,2,1592.6
+2022,GF0704,Public health services,2,1344.1
+2023,GF0704,Public health services,2,775.3
+2024,GF0704,Public health services,2,818.9
+2025,GF0704,Public health services,2,
+1995,GF0705,R&D Health,2,4.4
+1996,GF0705,R&D Health,2,5.3
+1997,GF0705,R&D Health,2,11.9
+1998,GF0705,R&D Health,2,13.6
+1999,GF0705,R&D Health,2,15.6
+2000,GF0705,R&D Health,2,30.1
+2001,GF0705,R&D Health,2,41.6
+2002,GF0705,R&D Health,2,54.1
+2003,GF0705,R&D Health,2,61.8
+2004,GF0705,R&D Health,2,64.9
+2005,GF0705,R&D Health,2,29.1
+2006,GF0705,R&D Health,2,32.0
+2007,GF0705,R&D Health,2,29.9
+2008,GF0705,R&D Health,2,39.4
+2009,GF0705,R&D Health,2,41.8
+2010,GF0705,R&D Health,2,33.4
+2011,GF0705,R&D Health,2,63.4
+2012,GF0705,R&D Health,2,56.3
+2013,GF0705,R&D Health,2,57.4
+2014,GF0705,R&D Health,2,56.2
+2015,GF0705,R&D Health,2,58.3
+2016,GF0705,R&D Health,2,41.0
+2017,GF0705,R&D Health,2,43.9
+2018,GF0705,R&D Health,2,52.1
+2019,GF0705,R&D Health,2,39.0
+2020,GF0705,R&D Health,2,53.3
+2021,GF0705,R&D Health,2,72.3
+2022,GF0705,R&D Health,2,81.3
+2023,GF0705,R&D Health,2,90.4
+2024,GF0705,R&D Health,2,94.4
+2025,GF0705,R&D Health,2,
+1995,GF0706,Health n.e.c.,2,132.2
+1996,GF0706,Health n.e.c.,2,145.6
+1997,GF0706,Health n.e.c.,2,176.6
+1998,GF0706,Health n.e.c.,2,194.8
+1999,GF0706,Health n.e.c.,2,216.0
+2000,GF0706,Health n.e.c.,2,239.7
+2001,GF0706,Health n.e.c.,2,292.9
+2002,GF0706,Health n.e.c.,2,328.3
+2003,GF0706,Health n.e.c.,2,416.4
+2004,GF0706,Health n.e.c.,2,442.0
+2005,GF0706,Health n.e.c.,2,206.4
+2006,GF0706,Health n.e.c.,2,220.5
+2007,GF0706,Health n.e.c.,2,295.1
+2008,GF0706,Health n.e.c.,2,313.5
+2009,GF0706,Health n.e.c.,2,744.5
+2010,GF0706,Health n.e.c.,2,583.3
+2011,GF0706,Health n.e.c.,2,302.8
+2012,GF0706,Health n.e.c.,2,309.0
+2013,GF0706,Health n.e.c.,2,315.1
+2014,GF0706,Health n.e.c.,2,335.8
+2015,GF0706,Health n.e.c.,2,350.0
+2016,GF0706,Health n.e.c.,2,368.1
+2017,GF0706,Health n.e.c.,2,375.8
+2018,GF0706,Health n.e.c.,2,404.5
+2019,GF0706,Health n.e.c.,2,462.1
+2020,GF0706,Health n.e.c.,2,501.3
+2021,GF0706,Health n.e.c.,2,530.6
+2022,GF0706,Health n.e.c.,2,577.6
+2023,GF0706,Health n.e.c.,2,620.0
+2024,GF0706,Health n.e.c.,2,684.7
+2025,GF0706,Health n.e.c.,2,
+1995,GF08,"Recreation, culture and religion",1,295.7
+1996,GF08,"Recreation, culture and religion",1,324.7
+1997,GF08,"Recreation, culture and religion",1,375.1
+1998,GF08,"Recreation, culture and religion",1,417.3
+1999,GF08,"Recreation, culture and religion",1,461.9
+2000,GF08,"Recreation, culture and religion",1,608.0
+2001,GF08,"Recreation, culture and religion",1,769.1
+2002,GF08,"Recreation, culture and religion",1,889.2
+2003,GF08,"Recreation, culture and religion",1,813.8
+2004,GF08,"Recreation, culture and religion",1,894.4
+2005,GF08,"Recreation, culture and religion",1,974.2
+2006,GF08,"Recreation, culture and religion",1,1122.8
+2007,GF08,"Recreation, culture and religion",1,1335.0
+2008,GF08,"Recreation, culture and religion",1,1535.9
+2009,GF08,"Recreation, culture and religion",1,1600.2
+2010,GF08,"Recreation, culture and religion",1,1449.4
+2011,GF08,"Recreation, culture and religion",1,1425.5
+2012,GF08,"Recreation, culture and religion",1,1408.7
+2013,GF08,"Recreation, culture and religion",1,1332.5
+2014,GF08,"Recreation, culture and religion",1,1395.1
+2015,GF08,"Recreation, culture and religion",1,1454.8
+2016,GF08,"Recreation, culture and religion",1,1551.7
+2017,GF08,"Recreation, culture and religion",1,1521.1
+2018,GF08,"Recreation, culture and religion",1,1692.1
+2019,GF08,"Recreation, culture and religion",1,1776.9
+2020,GF08,"Recreation, culture and religion",1,1797.2
+2021,GF08,"Recreation, culture and religion",1,1932.6
+2022,GF08,"Recreation, culture and religion",1,2072.6
+2023,GF08,"Recreation, culture and religion",1,2241.8
+2024,GF08,"Recreation, culture and religion",1,2309.5
+2025,GF08,"Recreation, culture and religion",1,
+1995,GF0801,Recreational and sporting services,2,32.2
+1996,GF0801,Recreational and sporting services,2,40.9
+1997,GF0801,Recreational and sporting services,2,45.7
+1998,GF0801,Recreational and sporting services,2,70.8
+1999,GF0801,Recreational and sporting services,2,92.0
+2000,GF0801,Recreational and sporting services,2,136.0
+2001,GF0801,Recreational and sporting services,2,205.2
+2002,GF0801,Recreational and sporting services,2,291.4
+2003,GF0801,Recreational and sporting services,2,230.8
+2004,GF0801,Recreational and sporting services,2,267.9
+2005,GF0801,Recreational and sporting services,2,303.6
+2006,GF0801,Recreational and sporting services,2,375.4
+2007,GF0801,Recreational and sporting services,2,476.1
+2008,GF0801,Recreational and sporting services,2,581.2
+2009,GF0801,Recreational and sporting services,2,325.0
+2010,GF0801,Recreational and sporting services,2,280.5
+2011,GF0801,Recreational and sporting services,2,311.6
+2012,GF0801,Recreational and sporting services,2,312.3
+2013,GF0801,Recreational and sporting services,2,329.2
+2014,GF0801,Recreational and sporting services,2,325.2
+2015,GF0801,Recreational and sporting services,2,342.2
+2016,GF0801,Recreational and sporting services,2,381.3
+2017,GF0801,Recreational and sporting services,2,353.4
+2018,GF0801,Recreational and sporting services,2,434.9
+2019,GF0801,Recreational and sporting services,2,469.2
+2020,GF0801,Recreational and sporting services,2,462.1
+2021,GF0801,Recreational and sporting services,2,487.0
+2022,GF0801,Recreational and sporting services,2,500.3
+2023,GF0801,Recreational and sporting services,2,561.0
+2024,GF0801,Recreational and sporting services,2,611.8
+2025,GF0801,Recreational and sporting services,2,
+1995,GF0802,Cultural services,2,234.1
+1996,GF0802,Cultural services,2,245.8
+1997,GF0802,Cultural services,2,291.2
+1998,GF0802,Cultural services,2,305.5
+1999,GF0802,Cultural services,2,315.1
+2000,GF0802,Cultural services,2,376.0
+2001,GF0802,Cultural services,2,451.9
+2002,GF0802,Cultural services,2,481.2
+2003,GF0802,Cultural services,2,485.0
+2004,GF0802,Cultural services,2,521.6
+2005,GF0802,Cultural services,2,556.7
+2006,GF0802,Cultural services,2,615.6
+2007,GF0802,Cultural services,2,698.6
+2008,GF0802,Cultural services,2,762.7
+2009,GF0802,Cultural services,2,669.3
+2010,GF0802,Cultural services,2,605.4
+2011,GF0802,Cultural services,2,583.4
+2012,GF0802,Cultural services,2,572.2
+2013,GF0802,Cultural services,2,505.7
+2014,GF0802,Cultural services,2,550.0
+2015,GF0802,Cultural services,2,565.2
+2016,GF0802,Cultural services,2,603.1
+2017,GF0802,Cultural services,2,582.1
+2018,GF0802,Cultural services,2,639.9
+2019,GF0802,Cultural services,2,674.1
+2020,GF0802,Cultural services,2,681.5
+2021,GF0802,Cultural services,2,778.1
+2022,GF0802,Cultural services,2,862.6
+2023,GF0802,Cultural services,2,931.8
+2024,GF0802,Cultural services,2,949.2
+2025,GF0802,Cultural services,2,
+1995,GF0803,Broadcasting and publishing services,2,18.0
+1996,GF0803,Broadcasting and publishing services,2,19.5
+1997,GF0803,Broadcasting and publishing services,2,13.9
+1998,GF0803,Broadcasting and publishing services,2,15.3
+1999,GF0803,Broadcasting and publishing services,2,18.2
+2000,GF0803,Broadcasting and publishing services,2,20.1
+2001,GF0803,Broadcasting and publishing services,2,27.4
+2002,GF0803,Broadcasting and publishing services,2,30.9
+2003,GF0803,Broadcasting and publishing services,2,40.7
+2004,GF0803,Broadcasting and publishing services,2,41.4
+2005,GF0803,Broadcasting and publishing services,2,43.5
+2006,GF0803,Broadcasting and publishing services,2,54.7
+2007,GF0803,Broadcasting and publishing services,2,84.3
+2008,GF0803,Broadcasting and publishing services,2,98.3
+2009,GF0803,Broadcasting and publishing services,2,478.8
+2010,GF0803,Broadcasting and publishing services,2,480.2
+2011,GF0803,Broadcasting and publishing services,2,501.6
+2012,GF0803,Broadcasting and publishing services,2,498.2
+2013,GF0803,Broadcasting and publishing services,2,456.8
+2014,GF0803,Broadcasting and publishing services,2,479.6
+2015,GF0803,Broadcasting and publishing services,2,504.8
+2016,GF0803,Broadcasting and publishing services,2,531.6
+2017,GF0803,Broadcasting and publishing services,2,548.2
+2018,GF0803,Broadcasting and publishing services,2,576.5
+2019,GF0803,Broadcasting and publishing services,2,592.9
+2020,GF0803,Broadcasting and publishing services,2,601.3
+2021,GF0803,Broadcasting and publishing services,2,613.9
+2022,GF0803,Broadcasting and publishing services,2,651.4
+2023,GF0803,Broadcasting and publishing services,2,686.3
+2024,GF0803,Broadcasting and publishing services,2,685.9
+2025,GF0803,Broadcasting and publishing services,2,
+1995,GF0804,Religious and other community services,2,1.2
+1996,GF0804,Religious and other community services,2,1.2
+1997,GF0804,Religious and other community services,2,1.3
+1998,GF0804,Religious and other community services,2,1.6
+1999,GF0804,Religious and other community services,2,9.8
+2000,GF0804,Religious and other community services,2,44.0
+2001,GF0804,Religious and other community services,2,46.0
+2002,GF0804,Religious and other community services,2,57.6
+2003,GF0804,Religious and other community services,2,40.1
+2004,GF0804,Religious and other community services,2,44.6
+2005,GF0804,Religious and other community services,2,53.3
+2006,GF0804,Religious and other community services,2,58.9
+2007,GF0804,Religious and other community services,2,57.1
+2008,GF0804,Religious and other community services,2,72.4
+2009,GF0804,Religious and other community services,2,109.8
+2010,GF0804,Religious and other community services,2,65.5
+2011,GF0804,Religious and other community services,2,23.4
+2012,GF0804,Religious and other community services,2,20.4
+2013,GF0804,Religious and other community services,2,34.3
+2014,GF0804,Religious and other community services,2,34.1
+2015,GF0804,Religious and other community services,2,36.1
+2016,GF0804,Religious and other community services,2,28.2
+2017,GF0804,Religious and other community services,2,29.9
+2018,GF0804,Religious and other community services,2,31.5
+2019,GF0804,Religious and other community services,2,30.1
+2020,GF0804,Religious and other community services,2,40.4
+2021,GF0804,Religious and other community services,2,40.9
+2022,GF0804,Religious and other community services,2,44.4
+2023,GF0804,Religious and other community services,2,47.6
+2024,GF0804,Religious and other community services,2,46.9
+2025,GF0804,Religious and other community services,2,
+1995,GF0805,"R&D Recreation, culture and religion",2,0.0
+1996,GF0805,"R&D Recreation, culture and religion",2,0.0
+1997,GF0805,"R&D Recreation, culture and religion",2,0.0
+1998,GF0805,"R&D Recreation, culture and religion",2,0.0
+1999,GF0805,"R&D Recreation, culture and religion",2,0.0
+2000,GF0805,"R&D Recreation, culture and religion",2,0.0
+2001,GF0805,"R&D Recreation, culture and religion",2,0.0
+2002,GF0805,"R&D Recreation, culture and religion",2,0.0
+2003,GF0805,"R&D Recreation, culture and religion",2,0.0
+2004,GF0805,"R&D Recreation, culture and religion",2,0.0
+2005,GF0805,"R&D Recreation, culture and religion",2,0.0
+2006,GF0805,"R&D Recreation, culture and religion",2,0.0
+2007,GF0805,"R&D Recreation, culture and religion",2,0.0
+2008,GF0805,"R&D Recreation, culture and religion",2,0.0
+2009,GF0805,"R&D Recreation, culture and religion",2,0.0
+2010,GF0805,"R&D Recreation, culture and religion",2,0.0
+2011,GF0805,"R&D Recreation, culture and religion",2,0.6
+2012,GF0805,"R&D Recreation, culture and religion",2,0.7
+2013,GF0805,"R&D Recreation, culture and religion",2,0.7
+2014,GF0805,"R&D Recreation, culture and religion",2,0.8
+2015,GF0805,"R&D Recreation, culture and religion",2,0.6
+2016,GF0805,"R&D Recreation, culture and religion",2,0.7
+2017,GF0805,"R&D Recreation, culture and religion",2,0.8
+2018,GF0805,"R&D Recreation, culture and religion",2,2.3
+2019,GF0805,"R&D Recreation, culture and religion",2,3.2
+2020,GF0805,"R&D Recreation, culture and religion",2,4.1
+2021,GF0805,"R&D Recreation, culture and religion",2,4.7
+2022,GF0805,"R&D Recreation, culture and religion",2,5.0
+2023,GF0805,"R&D Recreation, culture and religion",2,5.6
+2024,GF0805,"R&D Recreation, culture and religion",2,5.8
+2025,GF0805,"R&D Recreation, culture and religion",2,
+1995,GF0806,"Recreation, culture and religion n.e.c.",2,10.2
+1996,GF0806,"Recreation, culture and religion n.e.c.",2,17.3
+1997,GF0806,"Recreation, culture and religion n.e.c.",2,23.1
+1998,GF0806,"Recreation, culture and religion n.e.c.",2,24.1
+1999,GF0806,"Recreation, culture and religion n.e.c.",2,26.7
+2000,GF0806,"Recreation, culture and religion n.e.c.",2,31.7
+2001,GF0806,"Recreation, culture and religion n.e.c.",2,38.7
+2002,GF0806,"Recreation, culture and religion n.e.c.",2,28.1
+2003,GF0806,"Recreation, culture and religion n.e.c.",2,17.2
+2004,GF0806,"Recreation, culture and religion n.e.c.",2,18.8
+2005,GF0806,"Recreation, culture and religion n.e.c.",2,17.1
+2006,GF0806,"Recreation, culture and religion n.e.c.",2,18.2
+2007,GF0806,"Recreation, culture and religion n.e.c.",2,18.9
+2008,GF0806,"Recreation, culture and religion n.e.c.",2,21.3
+2009,GF0806,"Recreation, culture and religion n.e.c.",2,17.3
+2010,GF0806,"Recreation, culture and religion n.e.c.",2,17.8
+2011,GF0806,"Recreation, culture and religion n.e.c.",2,4.9
+2012,GF0806,"Recreation, culture and religion n.e.c.",2,4.9
+2013,GF0806,"Recreation, culture and religion n.e.c.",2,5.7
+2014,GF0806,"Recreation, culture and religion n.e.c.",2,5.5
+2015,GF0806,"Recreation, culture and religion n.e.c.",2,5.9
+2016,GF0806,"Recreation, culture and religion n.e.c.",2,6.8
+2017,GF0806,"Recreation, culture and religion n.e.c.",2,6.7
+2018,GF0806,"Recreation, culture and religion n.e.c.",2,7.0
+2019,GF0806,"Recreation, culture and religion n.e.c.",2,7.5
+2020,GF0806,"Recreation, culture and religion n.e.c.",2,7.8
+2021,GF0806,"Recreation, culture and religion n.e.c.",2,8.0
+2022,GF0806,"Recreation, culture and religion n.e.c.",2,8.7
+2023,GF0806,"Recreation, culture and religion n.e.c.",2,9.7
+2024,GF0806,"Recreation, culture and religion n.e.c.",2,10.0
+2025,GF0806,"Recreation, culture and religion n.e.c.",2,
+1995,GF09,Education,1,3020.4
+1996,GF09,Education,1,3358.3
+1997,GF09,Education,1,3218.8
+1998,GF09,Education,1,3401.0
+1999,GF09,Education,1,3765.3
+2000,GF09,Education,1,4291.3
+2001,GF09,Education,1,5000.7
+2002,GF09,Education,1,5430.3
+2003,GF09,Education,1,5977.4
+2004,GF09,Education,1,6414.4
+2005,GF09,Education,1,6993.3
+2006,GF09,Education,1,7418.6
+2007,GF09,Education,1,8525.5
+2008,GF09,Education,1,8815.0
+2009,GF09,Education,1,8099.2
+2010,GF09,Education,1,7739.1
+2011,GF09,Education,1,8841.8
+2012,GF09,Education,1,8630.8
+2013,GF09,Education,1,8093.5
+2014,GF09,Education,1,8438.6
+2015,GF09,Education,1,8579.5
+2016,GF09,Education,1,9004.0
+2017,GF09,Education,1,9549.6
+2018,GF09,Education,1,10088.3
+2019,GF09,Education,1,10793.4
+2020,GF09,Education,1,11524.0
+2021,GF09,Education,1,11813.6
+2022,GF09,Education,1,12928.3
+2023,GF09,Education,1,13966.1
+2024,GF09,Education,1,15073.4
+2025,GF09,Education,1,
+1995,GF0901,Pre-primary and primary education,2,841.8
+1996,GF0901,Pre-primary and primary education,2,908.8
+1997,GF0901,Pre-primary and primary education,2,1039.5
+1998,GF0901,Pre-primary and primary education,2,1059.8
+1999,GF0901,Pre-primary and primary education,2,1150.3
+2000,GF0901,Pre-primary and primary education,2,1327.2
+2001,GF0901,Pre-primary and primary education,2,1503.3
+2002,GF0901,Pre-primary and primary education,2,1762.6
+2003,GF0901,Pre-primary and primary education,2,2045.1
+2004,GF0901,Pre-primary and primary education,2,2296.0
+2005,GF0901,Pre-primary and primary education,2,2482.9
+2006,GF0901,Pre-primary and primary education,2,2699.5
+2007,GF0901,Pre-primary and primary education,2,3107.9
+2008,GF0901,Pre-primary and primary education,2,3442.2
+2009,GF0901,Pre-primary and primary education,2,3270.1
+2010,GF0901,Pre-primary and primary education,2,3311.5
+2011,GF0901,Pre-primary and primary education,2,3507.8
+2012,GF0901,Pre-primary and primary education,2,3338.0
+2013,GF0901,Pre-primary and primary education,2,3268.1
+2014,GF0901,Pre-primary and primary education,2,3381.9
+2015,GF0901,Pre-primary and primary education,2,3535.8
+2016,GF0901,Pre-primary and primary education,2,3672.0
+2017,GF0901,Pre-primary and primary education,2,3947.7
+2018,GF0901,Pre-primary and primary education,2,4141.3
+2019,GF0901,Pre-primary and primary education,2,4512.8
+2020,GF0901,Pre-primary and primary education,2,4458.3
+2021,GF0901,Pre-primary and primary education,2,4916.0
+2022,GF0901,Pre-primary and primary education,2,5286.7
+2023,GF0901,Pre-primary and primary education,2,5778.1
+2024,GF0901,Pre-primary and primary education,2,6271.4
+2025,GF0901,Pre-primary and primary education,2,
+1995,GF0902,Secondary education,2,1660.6
+1996,GF0902,Secondary education,2,1878.5
+1997,GF0902,Secondary education,2,1298.2
+1998,GF0902,Secondary education,2,1392.4
+1999,GF0902,Secondary education,2,1565.9
+2000,GF0902,Secondary education,2,1646.0
+2001,GF0902,Secondary education,2,1931.9
+2002,GF0902,Secondary education,2,2073.6
+2003,GF0902,Secondary education,2,2345.5
+2004,GF0902,Secondary education,2,2584.7
+2005,GF0902,Secondary education,2,2684.4
+2006,GF0902,Secondary education,2,2730.1
+2007,GF0902,Secondary education,2,2954.3
+2008,GF0902,Secondary education,2,3206.0
+2009,GF0902,Secondary education,2,2994.1
+2010,GF0902,Secondary education,2,2866.3
+2011,GF0902,Secondary education,2,2796.3
+2012,GF0902,Secondary education,2,2693.5
+2013,GF0902,Secondary education,2,2566.6
+2014,GF0902,Secondary education,2,2626.6
+2015,GF0902,Secondary education,2,2570.3
+2016,GF0902,Secondary education,2,2843.7
+2017,GF0902,Secondary education,2,3015.5
+2018,GF0902,Secondary education,2,3213.2
+2019,GF0902,Secondary education,2,3425.3
+2020,GF0902,Secondary education,2,3771.6
+2021,GF0902,Secondary education,2,3602.1
+2022,GF0902,Secondary education,2,3948.4
+2023,GF0902,Secondary education,2,4234.4
+2024,GF0902,Secondary education,2,4535.7
+2025,GF0902,Secondary education,2,
+1995,GF0903,Post-secondary non-tertiary education,2,34.8
+1996,GF0903,Post-secondary non-tertiary education,2,39.1
+1997,GF0903,Post-secondary non-tertiary education,2,43.3
+1998,GF0903,Post-secondary non-tertiary education,2,50.5
+1999,GF0903,Post-secondary non-tertiary education,2,57.5
+2000,GF0903,Post-secondary non-tertiary education,2,75.9
+2001,GF0903,Post-secondary non-tertiary education,2,98.6
+2002,GF0903,Post-secondary non-tertiary education,2,122.5
+2003,GF0903,Post-secondary non-tertiary education,2,128.4
+2004,GF0903,Post-secondary non-tertiary education,2,132.0
+2005,GF0903,Post-secondary non-tertiary education,2,166.3
+2006,GF0903,Post-secondary non-tertiary education,2,184.5
+2007,GF0903,Post-secondary non-tertiary education,2,195.8
+2008,GF0903,Post-secondary non-tertiary education,2,193.8
+2009,GF0903,Post-secondary non-tertiary education,2,147.3
+2010,GF0903,Post-secondary non-tertiary education,2,119.3
+2011,GF0903,Post-secondary non-tertiary education,2,541.2
+2012,GF0903,Post-secondary non-tertiary education,2,501.9
+2013,GF0903,Post-secondary non-tertiary education,2,483.5
+2014,GF0903,Post-secondary non-tertiary education,2,500.3
+2015,GF0903,Post-secondary non-tertiary education,2,478.8
+2016,GF0903,Post-secondary non-tertiary education,2,501.0
+2017,GF0903,Post-secondary non-tertiary education,2,526.3
+2018,GF0903,Post-secondary non-tertiary education,2,558.4
+2019,GF0903,Post-secondary non-tertiary education,2,601.7
+2020,GF0903,Post-secondary non-tertiary education,2,619.8
+2021,GF0903,Post-secondary non-tertiary education,2,656.2
+2022,GF0903,Post-secondary non-tertiary education,2,714.7
+2023,GF0903,Post-secondary non-tertiary education,2,766.2
+2024,GF0903,Post-secondary non-tertiary education,2,812.7
+2025,GF0903,Post-secondary non-tertiary education,2,
+1995,GF0904,Tertiary education,2,402.6
+1996,GF0904,Tertiary education,2,444.9
+1997,GF0904,Tertiary education,2,738.5
+1998,GF0904,Tertiary education,2,783.1
+1999,GF0904,Tertiary education,2,869.3
+2000,GF0904,Tertiary education,2,1081.5
+2001,GF0904,Tertiary education,2,1210.0
+2002,GF0904,Tertiary education,2,1195.1
+2003,GF0904,Tertiary education,2,1183.5
+2004,GF0904,Tertiary education,2,1145.2
+2005,GF0904,Tertiary education,2,1365.9
+2006,GF0904,Tertiary education,2,1476.7
+2007,GF0904,Tertiary education,2,1904.6
+2008,GF0904,Tertiary education,2,1628.8
+2009,GF0904,Tertiary education,2,1363.8
+2010,GF0904,Tertiary education,2,1121.9
+2011,GF0904,Tertiary education,2,1569.4
+2012,GF0904,Tertiary education,2,1684.1
+2013,GF0904,Tertiary education,2,1347.9
+2014,GF0904,Tertiary education,2,1501.0
+2015,GF0904,Tertiary education,2,1553.8
+2016,GF0904,Tertiary education,2,1527.2
+2017,GF0904,Tertiary education,2,1580.7
+2018,GF0904,Tertiary education,2,1661.9
+2019,GF0904,Tertiary education,2,1691.1
+2020,GF0904,Tertiary education,2,2043.2
+2021,GF0904,Tertiary education,2,1918.5
+2022,GF0904,Tertiary education,2,2137.1
+2023,GF0904,Tertiary education,2,2257.8
+2024,GF0904,Tertiary education,2,2464.9
+2025,GF0904,Tertiary education,2,
+1995,GF0905,Education not definable by level,2,44.1
+1996,GF0905,Education not definable by level,2,48.2
+1997,GF0905,Education not definable by level,2,54.8
+1998,GF0905,Education not definable by level,2,61.9
+1999,GF0905,Education not definable by level,2,64.2
+2000,GF0905,Education not definable by level,2,70.9
+2001,GF0905,Education not definable by level,2,80.0
+2002,GF0905,Education not definable by level,2,140.6
+2003,GF0905,Education not definable by level,2,132.6
+2004,GF0905,Education not definable by level,2,130.7
+2005,GF0905,Education not definable by level,2,140.8
+2006,GF0905,Education not definable by level,2,157.7
+2007,GF0905,Education not definable by level,2,177.1
+2008,GF0905,Education not definable by level,2,171.1
+2009,GF0905,Education not definable by level,2,173.8
+2010,GF0905,Education not definable by level,2,182.0
+2011,GF0905,Education not definable by level,2,110.2
+2012,GF0905,Education not definable by level,2,101.7
+2013,GF0905,Education not definable by level,2,109.0
+2014,GF0905,Education not definable by level,2,115.0
+2015,GF0905,Education not definable by level,2,123.0
+2016,GF0905,Education not definable by level,2,129.1
+2017,GF0905,Education not definable by level,2,134.2
+2018,GF0905,Education not definable by level,2,146.3
+2019,GF0905,Education not definable by level,2,162.7
+2020,GF0905,Education not definable by level,2,165.2
+2021,GF0905,Education not definable by level,2,167.4
+2022,GF0905,Education not definable by level,2,183.8
+2023,GF0905,Education not definable by level,2,193.3
+2024,GF0905,Education not definable by level,2,189.6
+2025,GF0905,Education not definable by level,2,
+1995,GF0906,Subsidiary services to education,2,4.3
+1996,GF0906,Subsidiary services to education,2,4.7
+1997,GF0906,Subsidiary services to education,2,4.4
+1998,GF0906,Subsidiary services to education,2,3.9
+1999,GF0906,Subsidiary services to education,2,6.0
+2000,GF0906,Subsidiary services to education,2,10.0
+2001,GF0906,Subsidiary services to education,2,71.2
+2002,GF0906,Subsidiary services to education,2,24.3
+2003,GF0906,Subsidiary services to education,2,30.7
+2004,GF0906,Subsidiary services to education,2,29.9
+2005,GF0906,Subsidiary services to education,2,44.1
+2006,GF0906,Subsidiary services to education,2,54.1
+2007,GF0906,Subsidiary services to education,2,60.6
+2008,GF0906,Subsidiary services to education,2,46.8
+2009,GF0906,Subsidiary services to education,2,45.1
+2010,GF0906,Subsidiary services to education,2,46.6
+2011,GF0906,Subsidiary services to education,2,183.8
+2012,GF0906,Subsidiary services to education,2,180.7
+2013,GF0906,Subsidiary services to education,2,183.8
+2014,GF0906,Subsidiary services to education,2,185.1
+2015,GF0906,Subsidiary services to education,2,186.1
+2016,GF0906,Subsidiary services to education,2,195.6
+2017,GF0906,Subsidiary services to education,2,202.8
+2018,GF0906,Subsidiary services to education,2,215.1
+2019,GF0906,Subsidiary services to education,2,235.2
+2020,GF0906,Subsidiary services to education,2,246.6
+2021,GF0906,Subsidiary services to education,2,311.8
+2022,GF0906,Subsidiary services to education,2,360.6
+2023,GF0906,Subsidiary services to education,2,401.4
+2024,GF0906,Subsidiary services to education,2,423.2
+2025,GF0906,Subsidiary services to education,2,
+1995,GF0907,R&D Education,2,0.2
+1996,GF0907,R&D Education,2,0.4
+1997,GF0907,R&D Education,2,0.3
+1998,GF0907,R&D Education,2,1.7
+1999,GF0907,R&D Education,2,3.2
+2000,GF0907,R&D Education,2,16.0
+2001,GF0907,R&D Education,2,30.1
+2002,GF0907,R&D Education,2,26.1
+2003,GF0907,R&D Education,2,23.8
+2004,GF0907,R&D Education,2,8.0
+2005,GF0907,R&D Education,2,9.2
+2006,GF0907,R&D Education,2,11.5
+2007,GF0907,R&D Education,2,8.3
+2008,GF0907,R&D Education,2,6.4
+2009,GF0907,R&D Education,2,5.8
+2010,GF0907,R&D Education,2,5.8
+2011,GF0907,R&D Education,2,2.6
+2012,GF0907,R&D Education,2,2.5
+2013,GF0907,R&D Education,2,3.7
+2014,GF0907,R&D Education,2,3.6
+2015,GF0907,R&D Education,2,4.1
+2016,GF0907,R&D Education,2,5.9
+2017,GF0907,R&D Education,2,6.2
+2018,GF0907,R&D Education,2,7.0
+2019,GF0907,R&D Education,2,7.2
+2020,GF0907,R&D Education,2,7.9
+2021,GF0907,R&D Education,2,8.2
+2022,GF0907,R&D Education,2,8.7
+2023,GF0907,R&D Education,2,9.6
+2024,GF0907,R&D Education,2,10.0
+2025,GF0907,R&D Education,2,
+1995,GF0908,Education n.e.c.,2,31.9
+1996,GF0908,Education n.e.c.,2,33.8
+1997,GF0908,Education n.e.c.,2,39.8
+1998,GF0908,Education n.e.c.,2,47.7
+1999,GF0908,Education n.e.c.,2,48.9
+2000,GF0908,Education n.e.c.,2,63.7
+2001,GF0908,Education n.e.c.,2,75.6
+2002,GF0908,Education n.e.c.,2,85.5
+2003,GF0908,Education n.e.c.,2,87.6
+2004,GF0908,Education n.e.c.,2,87.9
+2005,GF0908,Education n.e.c.,2,99.6
+2006,GF0908,Education n.e.c.,2,104.6
+2007,GF0908,Education n.e.c.,2,116.9
+2008,GF0908,Education n.e.c.,2,119.8
+2009,GF0908,Education n.e.c.,2,99.2
+2010,GF0908,Education n.e.c.,2,85.8
+2011,GF0908,Education n.e.c.,2,130.5
+2012,GF0908,Education n.e.c.,2,128.5
+2013,GF0908,Education n.e.c.,2,130.8
+2014,GF0908,Education n.e.c.,2,125.1
+2015,GF0908,Education n.e.c.,2,127.6
+2016,GF0908,Education n.e.c.,2,129.4
+2017,GF0908,Education n.e.c.,2,136.3
+2018,GF0908,Education n.e.c.,2,145.3
+2019,GF0908,Education n.e.c.,2,157.4
+2020,GF0908,Education n.e.c.,2,211.5
+2021,GF0908,Education n.e.c.,2,233.4
+2022,GF0908,Education n.e.c.,2,288.5
+2023,GF0908,Education n.e.c.,2,325.2
+2024,GF0908,Education n.e.c.,2,365.9
+2025,GF0908,Education n.e.c.,2,
+1995,GF10,Social protection,1,6947.7
+1996,GF10,Social protection,1,7317.4
+1997,GF10,Social protection,1,9063.2
+1998,GF10,Social protection,1,9115.0
+1999,GF10,Social protection,1,10516.9
+2000,GF10,Social protection,1,10345.5
+2001,GF10,Social protection,1,12567.8
+2002,GF10,Social protection,1,14788.7
+2003,GF10,Social protection,1,15913.2
+2004,GF10,Social protection,1,17110.2
+2005,GF10,Social protection,1,20073.7
+2006,GF10,Social protection,1,22216.0
+2007,GF10,Social protection,1,25230.3
+2008,GF10,Social protection,1,28338.9
+2009,GF10,Social protection,1,29949.1
+2010,GF10,Social protection,1,29272.2
+2011,GF10,Social protection,1,28021.0
+2012,GF10,Social protection,1,28531.2
+2013,GF10,Social protection,1,27514.3
+2014,GF10,Social protection,1,27116.1
+2015,GF10,Social protection,1,27485.5
+2016,GF10,Social protection,1,27622.1
+2017,GF10,Social protection,1,28766.5
+2018,GF10,Social protection,1,29858.6
+2019,GF10,Social protection,1,31936.4
+2020,GF10,Social protection,1,37378.7
+2021,GF10,Social protection,1,37793.6
+2022,GF10,Social protection,1,38906.5
+2023,GF10,Social protection,1,42329.6
+2024,GF10,Social protection,1,45799.2
+2025,GF10,Social protection,1,
+1995,GF1001,Sickness and disability,2,983.4
+1996,GF1001,Sickness and disability,2,1093.2
+1997,GF1001,Sickness and disability,2,1351.8
+1998,GF1001,Sickness and disability,2,1319.5
+1999,GF1001,Sickness and disability,2,1341.6
+2000,GF1001,Sickness and disability,2,1425.6
+2001,GF1001,Sickness and disability,2,1669.9
+2002,GF1001,Sickness and disability,2,1991.9
+2003,GF1001,Sickness and disability,2,2107.6
+2004,GF1001,Sickness and disability,2,2286.5
+2005,GF1001,Sickness and disability,2,4775.5
+2006,GF1001,Sickness and disability,2,5339.8
+2007,GF1001,Sickness and disability,2,6055.5
+2008,GF1001,Sickness and disability,2,6484.1
+2009,GF1001,Sickness and disability,2,6376.7
+2010,GF1001,Sickness and disability,2,6525.8
+2011,GF1001,Sickness and disability,2,3337.8
+2012,GF1001,Sickness and disability,2,3003.5
+2013,GF1001,Sickness and disability,2,2999.7
+2014,GF1001,Sickness and disability,2,2994.9
+2015,GF1001,Sickness and disability,2,3155.7
+2016,GF1001,Sickness and disability,2,3206.5
+2017,GF1001,Sickness and disability,2,3748.7
+2018,GF1001,Sickness and disability,2,3985.3
+2019,GF1001,Sickness and disability,2,4494.0
+2020,GF1001,Sickness and disability,2,4265.4
+2021,GF1001,Sickness and disability,2,5159.8
+2022,GF1001,Sickness and disability,2,5672.5
+2023,GF1001,Sickness and disability,2,5350.0
+2024,GF1001,Sickness and disability,2,6044.2
+2025,GF1001,Sickness and disability,2,
+1995,GF1002,Old age,2,2835.5
+1996,GF1002,Old age,2,3146.1
+1997,GF1002,Old age,2,3900.8
+1998,GF1002,Old age,2,3970.7
+1999,GF1002,Old age,2,5047.6
+2000,GF1002,Old age,2,4320.8
+2001,GF1002,Old age,2,5375.3
+2002,GF1002,Old age,2,6243.5
+2003,GF1002,Old age,2,6933.5
+2004,GF1002,Old age,2,7769.0
+2005,GF1002,Old age,2,6764.4
+2006,GF1002,Old age,2,7537.2
+2007,GF1002,Old age,2,8582.9
+2008,GF1002,Old age,2,9788.2
+2009,GF1002,Old age,2,10475.9
+2010,GF1002,Old age,2,10444.6
+2011,GF1002,Old age,2,9041.5
+2012,GF1002,Old age,2,9511.2
+2013,GF1002,Old age,2,9274.9
+2014,GF1002,Old age,2,9429.5
+2015,GF1002,Old age,2,9655.8
+2016,GF1002,Old age,2,9904.0
+2017,GF1002,Old age,2,10640.2
+2018,GF1002,Old age,2,11275.2
+2019,GF1002,Old age,2,12067.7
+2020,GF1002,Old age,2,12461.5
+2021,GF1002,Old age,2,13110.4
+2022,GF1002,Old age,2,14269.8
+2023,GF1002,Old age,2,15495.4
+2024,GF1002,Old age,2,16827.0
+2025,GF1002,Old age,2,
+1995,GF1003,Survivors,2,670.9
+1996,GF1003,Survivors,2,743.9
+1997,GF1003,Survivors,2,883.5
+1998,GF1003,Survivors,2,880.6
+1999,GF1003,Survivors,2,918.3
+2000,GF1003,Survivors,2,990.7
+2001,GF1003,Survivors,2,1140.4
+2002,GF1003,Survivors,2,1296.0
+2003,GF1003,Survivors,2,1398.8
+2004,GF1003,Survivors,2,1517.7
+2005,GF1003,Survivors,2,1792.6
+2006,GF1003,Survivors,2,1970.8
+2007,GF1003,Survivors,2,2190.4
+2008,GF1003,Survivors,2,2389.4
+2009,GF1003,Survivors,2,2511.2
+2010,GF1003,Survivors,2,2492.8
+2011,GF1003,Survivors,2,1102.2
+2012,GF1003,Survivors,2,1174.3
+2013,GF1003,Survivors,2,1117.5
+2014,GF1003,Survivors,2,1165.1
+2015,GF1003,Survivors,2,1172.0
+2016,GF1003,Survivors,2,1197.1
+2017,GF1003,Survivors,2,1278.0
+2018,GF1003,Survivors,2,1345.1
+2019,GF1003,Survivors,2,1426.5
+2020,GF1003,Survivors,2,1485.7
+2021,GF1003,Survivors,2,1541.0
+2022,GF1003,Survivors,2,1688.5
+2023,GF1003,Survivors,2,1820.9
+2024,GF1003,Survivors,2,1963.6
+2025,GF1003,Survivors,2,
+1995,GF1004,Family and children,2,793.5
+1996,GF1004,Family and children,2,614.7
+1997,GF1004,Family and children,2,820.4
+1998,GF1004,Family and children,2,809.7
+1999,GF1004,Family and children,2,807.8
+2000,GF1004,Family and children,2,848.3
+2001,GF1004,Family and children,2,1025.2
+2002,GF1004,Family and children,2,1264.5
+2003,GF1004,Family and children,2,1355.3
+2004,GF1004,Family and children,2,1465.0
+2005,GF1004,Family and children,2,1708.8
+2006,GF1004,Family and children,2,1953.2
+2007,GF1004,Family and children,2,2344.9
+2008,GF1004,Family and children,2,2600.2
+2009,GF1004,Family and children,2,2720.9
+2010,GF1004,Family and children,2,2635.2
+2011,GF1004,Family and children,2,5849.6
+2012,GF1004,Family and children,2,6070.1
+2013,GF1004,Family and children,2,5791.4
+2014,GF1004,Family and children,2,5813.0
+2015,GF1004,Family and children,2,5841.4
+2016,GF1004,Family and children,2,5897.6
+2017,GF1004,Family and children,2,6073.1
+2018,GF1004,Family and children,2,6408.2
+2019,GF1004,Family and children,2,6644.0
+2020,GF1004,Family and children,2,6377.2
+2021,GF1004,Family and children,2,6561.5
+2022,GF1004,Family and children,2,7262.1
+2023,GF1004,Family and children,2,7950.8
+2024,GF1004,Family and children,2,8486.3
+2025,GF1004,Family and children,2,
+1995,GF1005,Unemployment,2,775.5
+1996,GF1005,Unemployment,2,873.0
+1997,GF1005,Unemployment,2,1167.9
+1998,GF1005,Unemployment,2,1152.8
+1999,GF1005,Unemployment,2,1162.7
+2000,GF1005,Unemployment,2,1214.4
+2001,GF1005,Unemployment,2,1352.3
+2002,GF1005,Unemployment,2,1533.2
+2003,GF1005,Unemployment,2,1641.0
+2004,GF1005,Unemployment,2,1740.6
+2005,GF1005,Unemployment,2,2178.5
+2006,GF1005,Unemployment,2,2393.5
+2007,GF1005,Unemployment,2,2718.6
+2008,GF1005,Unemployment,2,3357.2
+2009,GF1005,Unemployment,2,4535.6
+2010,GF1005,Unemployment,2,4204.1
+2011,GF1005,Unemployment,2,5751.8
+2012,GF1005,Unemployment,2,5671.2
+2013,GF1005,Unemployment,2,5514.1
+2014,GF1005,Unemployment,2,5063.1
+2015,GF1005,Unemployment,2,4796.1
+2016,GF1005,Unemployment,2,4286.8
+2017,GF1005,Unemployment,2,3735.1
+2018,GF1005,Unemployment,2,3272.0
+2019,GF1005,Unemployment,2,3015.5
+2020,GF1005,Unemployment,2,8593.3
+2021,GF1005,Unemployment,2,6868.3
+2022,GF1005,Unemployment,2,3312.4
+2023,GF1005,Unemployment,2,3380.5
+2024,GF1005,Unemployment,2,3573.7
+2025,GF1005,Unemployment,2,
+1995,GF1006,Housing,2,191.3
+1996,GF1006,Housing,2,246.0
+1997,GF1006,Housing,2,264.6
+1998,GF1006,Housing,2,302.6
+1999,GF1006,Housing,2,564.4
+2000,GF1006,Housing,2,794.7
+2001,GF1006,Housing,2,1145.6
+2002,GF1006,Housing,2,1418.0
+2003,GF1006,Housing,2,1396.2
+2004,GF1006,Housing,2,1254.4
+2005,GF1006,Housing,2,1589.3
+2006,GF1006,Housing,2,1620.4
+2007,GF1006,Housing,2,1775.0
+2008,GF1006,Housing,2,2028.7
+2009,GF1006,Housing,2,1553.7
+2010,GF1006,Housing,2,1179.6
+2011,GF1006,Housing,2,1822.1
+2012,GF1006,Housing,2,1690.9
+2013,GF1006,Housing,2,1547.7
+2014,GF1006,Housing,2,1446.8
+2015,GF1006,Housing,2,1631.6
+2016,GF1006,Housing,2,1878.2
+2017,GF1006,Housing,2,2231.5
+2018,GF1006,Housing,2,2517.6
+2019,GF1006,Housing,2,3181.6
+2020,GF1006,Housing,2,3135.4
+2021,GF1006,Housing,2,3558.9
+2022,GF1006,Housing,2,4302.8
+2023,GF1006,Housing,2,4897.7
+2024,GF1006,Housing,2,5444.0
+2025,GF1006,Housing,2,
+1995,GF1007,Social exclusion n.e.c.,2,583.2
+1996,GF1007,Social exclusion n.e.c.,2,478.6
+1997,GF1007,Social exclusion n.e.c.,2,540.8
+1998,GF1007,Social exclusion n.e.c.,2,539.8
+1999,GF1007,Social exclusion n.e.c.,2,528.5
+2000,GF1007,Social exclusion n.e.c.,2,598.5
+2001,GF1007,Social exclusion n.e.c.,2,686.5
+2002,GF1007,Social exclusion n.e.c.,2,841.1
+2003,GF1007,Social exclusion n.e.c.,2,871.5
+2004,GF1007,Social exclusion n.e.c.,2,877.2
+2005,GF1007,Social exclusion n.e.c.,2,900.5
+2006,GF1007,Social exclusion n.e.c.,2,998.3
+2007,GF1007,Social exclusion n.e.c.,2,1131.3
+2008,GF1007,Social exclusion n.e.c.,2,1244.8
+2009,GF1007,Social exclusion n.e.c.,2,1299.1
+2010,GF1007,Social exclusion n.e.c.,2,1337.6
+2011,GF1007,Social exclusion n.e.c.,2,746.9
+2012,GF1007,Social exclusion n.e.c.,2,1041.6
+2013,GF1007,Social exclusion n.e.c.,2,901.0
+2014,GF1007,Social exclusion n.e.c.,2,826.5
+2015,GF1007,Social exclusion n.e.c.,2,849.7
+2016,GF1007,Social exclusion n.e.c.,2,861.9
+2017,GF1007,Social exclusion n.e.c.,2,663.4
+2018,GF1007,Social exclusion n.e.c.,2,716.6
+2019,GF1007,Social exclusion n.e.c.,2,751.5
+2020,GF1007,Social exclusion n.e.c.,2,726.9
+2021,GF1007,Social exclusion n.e.c.,2,687.5
+2022,GF1007,Social exclusion n.e.c.,2,2058.6
+2023,GF1007,Social exclusion n.e.c.,2,3075.3
+2024,GF1007,Social exclusion n.e.c.,2,3090.0
+2025,GF1007,Social exclusion n.e.c.,2,
+1995,GF1008,R&D Social protection,2,0.0
+1996,GF1008,R&D Social protection,2,0.2
+1997,GF1008,R&D Social protection,2,0.2
+1998,GF1008,R&D Social protection,2,0.2
+1999,GF1008,R&D Social protection,2,0.2
+2000,GF1008,R&D Social protection,2,0.3
+2001,GF1008,R&D Social protection,2,0.3
+2002,GF1008,R&D Social protection,2,0.3
+2003,GF1008,R&D Social protection,2,0.3
+2004,GF1008,R&D Social protection,2,0.3
+2005,GF1008,R&D Social protection,2,0.3
+2006,GF1008,R&D Social protection,2,3.1
+2007,GF1008,R&D Social protection,2,7.6
+2008,GF1008,R&D Social protection,2,8.3
+2009,GF1008,R&D Social protection,2,28.0
+2010,GF1008,R&D Social protection,2,23.8
+2011,GF1008,R&D Social protection,2,2.4
+2012,GF1008,R&D Social protection,2,1.7
+2013,GF1008,R&D Social protection,2,8.6
+2014,GF1008,R&D Social protection,2,10.2
+2015,GF1008,R&D Social protection,2,9.7
+2016,GF1008,R&D Social protection,2,9.9
+2017,GF1008,R&D Social protection,2,10.2
+2018,GF1008,R&D Social protection,2,13.1
+2019,GF1008,R&D Social protection,2,13.0
+2020,GF1008,R&D Social protection,2,14.0
+2021,GF1008,R&D Social protection,2,16.3
+2022,GF1008,R&D Social protection,2,20.6
+2023,GF1008,R&D Social protection,2,20.6
+2024,GF1008,R&D Social protection,2,20.8
+2025,GF1008,R&D Social protection,2,
+1995,GF1009,Social protection n.e.c.,2,114.3
+1996,GF1009,Social protection n.e.c.,2,121.7
+1997,GF1009,Social protection n.e.c.,2,133.2
+1998,GF1009,Social protection n.e.c.,2,139.2
+1999,GF1009,Social protection n.e.c.,2,145.9
+2000,GF1009,Social protection n.e.c.,2,152.1
+2001,GF1009,Social protection n.e.c.,2,172.4
+2002,GF1009,Social protection n.e.c.,2,200.2
+2003,GF1009,Social protection n.e.c.,2,209.0
+2004,GF1009,Social protection n.e.c.,2,199.6
+2005,GF1009,Social protection n.e.c.,2,363.8
+2006,GF1009,Social protection n.e.c.,2,399.7
+2007,GF1009,Social protection n.e.c.,2,424.0
+2008,GF1009,Social protection n.e.c.,2,438.1
+2009,GF1009,Social protection n.e.c.,2,448.1
+2010,GF1009,Social protection n.e.c.,2,428.8
+2011,GF1009,Social protection n.e.c.,2,366.7
+2012,GF1009,Social protection n.e.c.,2,366.7
+2013,GF1009,Social protection n.e.c.,2,359.4
+2014,GF1009,Social protection n.e.c.,2,366.9
+2015,GF1009,Social protection n.e.c.,2,373.6
+2016,GF1009,Social protection n.e.c.,2,380.1
+2017,GF1009,Social protection n.e.c.,2,386.3
+2018,GF1009,Social protection n.e.c.,2,325.4
+2019,GF1009,Social protection n.e.c.,2,342.6
+2020,GF1009,Social protection n.e.c.,2,319.2
+2021,GF1009,Social protection n.e.c.,2,289.6
+2022,GF1009,Social protection n.e.c.,2,319.2
+2023,GF1009,Social protection n.e.c.,2,338.4
+2024,GF1009,Social protection n.e.c.,2,349.5
+2025,GF1009,Social protection n.e.c.,2,
+1995,TOTAL,Total,0,21338.3
+1996,TOTAL,Total,0,23020.5
+1997,TOTAL,Total,0,26390.6
+1998,TOTAL,Total,0,27534.6
+1999,TOTAL,Total,0,30164.6
+2000,TOTAL,Total,0,33164.7
+2001,TOTAL,Total,0,39279.7
+2002,TOTAL,Total,0,44715.8
+2003,TOTAL,Total,0,47552.2
+2004,TOTAL,Total,0,51287.1
+2005,TOTAL,Total,0,56238.3
+2006,TOTAL,Total,0,62062.8
+2007,TOTAL,Total,0,70236.2
+2008,TOTAL,Total,0,77829.8
+2009,TOTAL,Total,0,79460.5
+2010,TOTAL,Total,0,108627.8
+2011,TOTAL,Total,0,81113.7
+2012,TOTAL,Total,0,74665.9
+2013,TOTAL,Total,0,72875.4
+2014,TOTAL,Total,0,73321.9
+2015,TOTAL,Total,0,76430.0
+2016,TOTAL,Total,0,75924.1
+2017,TOTAL,Total,0,77952.4
+2018,TOTAL,Total,0,82935.6
+2019,TOTAL,Total,0,86821.4
+2020,TOTAL,Total,0,101932.0
+2021,TOTAL,Total,0,105530.8
+2022,TOTAL,Total,0,107603.3
+2023,TOTAL,Total,0,116620.3
+2024,TOTAL,Total,0,125998.2
+2025,TOTAL,Total,0,

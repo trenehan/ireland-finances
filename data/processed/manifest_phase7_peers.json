@@ -1,0 +1,65 @@
+{
+  "peers": {
+    "rows": 439,
+    "years": [
+      1975,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "nama_10_pc",
+        "title": "Gross domestic product (GDP) and main components per capita - annual data",
+        "updated": "2026-12-10T23:00:00+0100",
+        "retrieved": "2026-12-15T00:11:24.818509+00:00"
+      },
+      {
+        "code": "ilc_di03",
+        "title": "Mean and median income by age and sex",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-15T00:11:25.632072+00:00"
+      },
+      {
+        "code": "ilc_li02",
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-15T00:11:26.549902+00:00"
+      },
+      {
+        "code": "ilc_di12",
+        "title": "Gini coefficient of equivalised disposable income by age",
+        "updated": "2026-11-12T23:00:00+0100",
+        "retrieved": "2026-12-15T00:11:27.438160+00:00"
+      },
+      {
+        "code": "ilc_lvho07a",
+        "title": "Housing cost overburden rate by age, sex and poverty status",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-15T00:11:28.334571+00:00"
+      },
+      {
+        "code": "gov_10a_main",
+        "title": "Government revenue, expenditure and main aggregates",
+        "updated": "2026-10-21T11:00:00+0200",
+        "retrieved": "2026-12-15T00:11:29.219933+00:00"
+      },
+      {
+        "code": "prc_ppp_ind",
+        "title": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 1999",
+        "updated": "2025-07-10T11:00:00+0200",
+        "retrieved": "2026-12-15T00:11:30.166639+00:00"
+      }
+    ]
+  },
+  "level_comparison": {
+    "household_consumption_pps_per_head": {
+      "latest_year": 2025,
+      "ireland_1995": 8331.5,
+      "countries": 38
+    },
+    "median_equiv_income_pps": {
+      "latest_year": 2025,
+      "ireland_1995": 8886.0,
+      "countries": 34
+    }
+  }
+}

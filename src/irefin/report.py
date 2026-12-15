@@ -1,0 +1,347 @@
+"""Build report/index.html: a self-contained static page generated from data/processed/*.csv.
+
+No numbers are typed into the page: every figure comes from the processed tables (and the verdicts
+from scorecard.csv). Charts use Chart.js from cdnjs (pinned).
+"""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from .phase1 import PROCESSED
+
+REPORT = Path(__file__).resolve().parents[2] / "docs"
+
+
+def _r(n: str) -> pd.DataFrame:
+    return pd.read_csv(PROCESSED / f"{n}.csv")
+
+
+def _series(df: pd.DataFrame, x: str, y: str) -> list:
+    d = df[[x, y]].dropna()
+    return [[int(a), round(float(b), 3)] for a, b in zip(d[x], d[y])]
+
+
+def build_data() -> dict:
+    na, pop, cpi = _r("national_accounts").set_index("year"), _r("population_migration").set_index("year"), _r("cpi").set_index("year")["cpi_avg"]
+    hh, gov, taxc = _r("household_income").set_index("year"), _r("gov_summary").set_index("year"), _r("tax_composition").set_index("year")
+    acc = _r("gov_accounts").set_index("year")
+    pa = _r("poverty_by_age"); pa = pa[pa["age"] == "Total"].set_index("year")
+    k = cpi.loc[2025] / cpi
+    idx = lambda s: (s / s.loc[1995] * 100).dropna()  # noqa: E731
+    gdp_pc = na["gdp"] / pop["population_thousands"] * k
+    gni_pc = na["gni_star"] / pop["population_thousands"] * k
+    cons = hh["personal_consumption_per_head_real_2025"]
+    med = pa["median_equiv_income_real_2025"]
+    series_1 = {
+        "GDP per head": idx(gdp_pc), "GNI* per head": idx(gni_pc), "Personal consumption per head": idx(cons), "Median equivalised income": idx(med),
+    }
+    d = {"index_1995": {n: [[int(y), round(float(v), 1)] for y, v in s.items()] for n, s in series_1.items()}}
+    d["gov"] = {
+        "Revenue per head": _series(gov.reset_index(), "year", "revenue_total_real_per_head"),
+        "Spending per head": _series(gov.reset_index(), "year", "expenditure_total_real_per_head"),
+        "Interest per head": _series(gov.reset_index(), "year", "exp_interest_real_per_head"),
+    }
+    ct = (taxc["corporation_tax"] / taxc["taxes_total"] * 100).reset_index().rename(columns={0: "ct"})
+    d["ct_share"] = _series(ct, "year", "ct")
+    cd = _r("cpi_detail").set_index("year")
+    earn = _r("earnings").set_index("year")["avg_weekly_earnings"]
+    wm = earn.loc[2025] / earn.loc[2008]
+    items = [c for c in cd.columns if not c.endswith("_rel") and c != "all_items"]
+    rel = sorted(((c.replace("_", " "), float(cd.loc[2025, c] / cd.loc[2008, c] / wm)) for c in items), key=lambda t: -t[1])
+    d["costs_vs_wages"] = [[n, round(v, 2)] for n, v in rel]
+    d["earnings_multiple"] = round(float(wm), 2)
+    aff, ho = _r("affordability").set_index("year"), _r("housing").set_index("year")
+    d["house_price_to_earnings"] = _series(aff.reset_index(), "year", "house_price_to_avg_earnings")
+    al = _r("affordability_long")
+    d["afford_long"] = {
+        "Price / average weekly earnings x 52 (survey break 2006-2008)": _series(al, "year", "price_to_avg_earnings"),
+        "Price / compensation per employee (1998 on, consistent)": _series(al, "year", "price_to_compensation_per_employee"),
+    }
+    d["mortgage_payment"] = {
+        "% of average weekly earnings x 52": _series(al, "year", "payment_pct_of_avg_gross_earnings"),
+        "% of compensation per employee": _series(al, "year", "payment_pct_of_compensation"),
+    }
+    wl = _r("waiting_lists_annual")
+    d["wait_ipdc"] = {"Inpatient / day case, per 1,000 people": _series(wl[wl["list"] == "IPDC"], "year", "per_1000_population"),
+                      "Waiting over 12 months (% of list)": _series(wl[wl["list"] == "IPDC"], "year", "pct_over_12m")}
+    d["wait_op"] = {"Outpatient, per 1,000 people": _series(wl[wl["list"] == "OP"], "year", "per_1000_population"),
+                    "Waiting over 12 months (% of list)": _series(wl[wl["list"] == "OP"], "year", "pct_over_12m")}
+    d["wait_latest"] = {"year": int(wl["year"].max()), "ipdc_total": int(wl[(wl["list"] == "IPDC") & (wl["year"] == wl["year"].max())]["total"].iloc[0]),
+                        "op_total": int(wl[(wl["list"] == "OP") & (wl["year"] == wl["year"].max())]["total"].iloc[0])}
+    wf = _r("welfare_rates").set_index("year")
+    comp = _r("earnings").set_index("year")["compensation_per_employee_eur"].loc[1998:2023]
+    d["welfare"] = {
+        "State Pension (Contributory)": _series(wf.reset_index(), "year", "state_pension_contributory_index_1998"),
+        "Jobseeker's Allowance (26+)": _series(wf.reset_index(), "year", "jobseekers_allowance_lt_index_1998"),
+        "Consumer prices (CPI)": _series(wf.reset_index(), "year", "cpi_index_1998"),
+        "Pay per employee (national accounts)": [[int(y), round(float(v / comp.loc[1998] * 100), 1)] for y, v in comp.items()],
+    }
+    d["welfare_share"] = {
+        "Jobseeker's Allowance as % of average weekly pay": _series(wf.reset_index(), "year", "jobseekers_allowance_lt_pct_of_avg_weekly_compensation"),
+        "State Pension as % of average weekly pay": _series(wf.reset_index(), "year", "state_pension_contributory_pct_of_avg_weekly_compensation"),
+    }
+    xc = _r("engine_crosscheck")
+    ex = xc.groupby("year")["deduction_diff_pct_of_gross"].agg(lambda v: float(v.abs().max()))
+    d["crosscheck"] = {"exact_years": [int(y) for y in ex.index if ex.loc[y] < 0.001], "gap_2024": round(float(ex.loc[2024]), 1), "gap_2025": round(float(ex.loc[2025]), 1)}
+    d["rent_dublin_pct_earnings"] = _series(aff.reset_index(), "year", "rent_dublin_pct_avg_gross_earnings")
+    d["rent_other_pct_earnings"] = _series(aff.reset_index(), "year", "rent_other_pct_avg_gross_earnings")
+    pn = _r("poverty_national")
+    d["poverty"] = {
+        "At risk of poverty (Eurostat, ECHP/SILC)": _series(pa.reset_index(), "year", "arop_rate"),
+        "Consistent poverty (CSO)": _series(pn, "year", "consistent_poverty_rate"),
+        "Enforced deprivation (CSO)": _series(pn, "year", "enforced_deprivation_rate"),
+    }
+    pt = _r("poverty_by_tenure")
+    d["arop_tenure"] = {t: _series(pt[pt["tenure"] == t], "year", "arop_rate") for t in pt["tenure"].unique()}
+    ine = _r("inequality")
+    d["gini"] = _series(ine, "year", "gini_disposable_eurostat")
+    peers = _r("peers")
+    short = {"Ireland": "Ireland", "Denmark": "Denmark", "Netherlands": "Netherlands", "Finland": "Finland", "Austria": "Austria", "Germany": "Germany", "Sweden": "Sweden", "United Kingdom": "United Kingdom", "European Union - 27 countries (from 2020)": "EU27"}
+    d["peers"] = {}
+    for col in ["household_consumption_pps_per_head", "median_equiv_income_pps", "price_level_household_consumption_eu27_100", "arop_rate_pct", "gini_disposable", "housing_cost_overburden_pct"]:
+        d["peers"][col] = {short[c]: _series(peers[peers["country"] == c], "year", col) for c in short if c in set(peers["country"])}
+    lvl = _r("peers_level_household_consumption_pps_per_head")
+    eu = lvl[lvl["is_eu27_member"]]
+    d["level_note"] = {"year": int(lvl["reference_year"].iloc[0]), "ireland_1995": float(lvl["ireland_1995_value"].iloc[0]),
+                       "lowest_eu": [[r["country"], round(float(r.iloc[2]), 0)] for _, r in eu.head(2).iterrows()],
+                       "lowest_eu_ratio": round(float(eu["ratio_to_ireland_1995"].iloc[0]), 2)}
+    j = _r("tax_journey")
+    c = j[(j["scenario"] == "real_100000") & (j["coverage"] == "complete")].copy()
+    c["k"] = k.reindex(c["year"]).values
+    c["usc"] = c["usc"] + c["levies"].fillna(0)  # USC from 2011; health and income levies 2001-2010
+    for col in ["income_tax", "usc", "prsi", "vat_estimate", "net_pay"]:
+        c[col + "_real"] = c[col] * c["k"]
+    d["journey"] = {"years": [int(y) for y in c["year"]]}
+    d["journey"].update({col: [round(float(v), 0) for v in c[col + "_real"]] for col in ["net_pay", "income_tax", "usc", "prsi", "vat_estimate"]})
+    d["journey"]["left_after_vat"] = [round(float(a - b), 0) for a, b in zip(c["net_pay_real"], c["vat_estimate_real"])]
+    d["journey"]["direct_pct"] = [round(float(v), 1) for v in c["direct_tax_pct_gross"]]
+    a = _r("tax_allocation")
+    a = a[(a["scenario"] == "real_100000") & (a["year"] == 2025)].sort_values("euro", ascending=False)
+    d["allocation_2025"] = [[r["function"], round(float(r["euro"]), 0), round(float(r["share_of_spending_pct"]), 1)] for _, r in a.iterrows()]
+    d["allocation_shares_year"] = int(a["shares_year_used"].iloc[0])
+    row25 = c[c["year"] == 2025].iloc[0]
+    d["tax2025"] = {k_: round(float(row25[k_]), 0) for k_ in ["income_tax", "usc", "prsi", "vat_estimate", "net_pay"]}
+    s = _r("scorecard")
+    d["scorecard"] = s.fillna("").to_dict("records")
+    d["tiles"] = {
+        "gdp": round(float(gdp_pc.loc[2025] / gdp_pc.loc[1995]), 2), "gni": round(float(gni_pc.loc[2025] / gni_pc.loc[1995]), 2),
+        "cons": round(float(cons.loc[2025] / cons.loc[1995]), 2), "med": round(float(med.loc[2025] / med.loc[1995]), 2),
+        "spend": round(float(((acc["expenditure_total"] - acc["exp_capital_transfers"]) * k / pop["population_thousands"]).loc[2024] / ((acc["expenditure_total"] - acc["exp_capital_transfers"]) * k / pop["population_thousands"]).loc[1995]), 2),
+        "p2e": round(float(aff.loc[2025, "house_price_to_avg_earnings"]), 1), "p2e_2015": round(float(aff.loc[2015, "house_price_to_avg_earnings"]), 1),
+    }
+    return d
+
+
+TEMPLATE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ireland: rich country, struggling people?</title>
+<meta name="description" content="A data-first look at Irish public finances and living standards since 1995, built from CSO, Eurostat, Revenue and other public data. Hypotheses are tested against criteria fixed in advance.">
+<style>
+:root{--bg:#fbfaf7;--card:#ffffff;--ink:#1d2330;--mute:#5d6678;--line:#e3e0d8;--accent:#1f5fbf;--ok:#1b7f5c;--no:#b3402a;--mix:#a86a00;--inc:#6b6f7b}
+@media (prefers-color-scheme: dark){:root{--bg:#12151c;--card:#1a1f29;--ink:#e8eaf0;--mute:#9aa3b5;--line:#2c3342;--accent:#6aa3ff;--ok:#4fc79b;--no:#ff8a72;--mix:#f2b34d;--inc:#a1a6b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:40px 0 8px}
+h2{font-size:1.4rem;margin:48px 0 6px}
+h3{font-size:1.05rem;margin:22px 0 4px}
+p.lede{color:var(--mute);max-width:70ch;margin:0 0 8px}
+p,li{max-width:75ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tile b{display:block;font-size:1.8rem;line-height:1.1}
+.tile span{color:var(--mute);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.chart{position:relative;height:320px}
+.chart.tall{height:420px}
+.note{color:var(--mute);font-size:.88rem;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap}
+.v-supported{background:var(--ok)}.v-not-supported{background:var(--no)}.v-mixed{background:var(--mix)}.v-inconclusive{background:var(--inc)}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--accent)}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.sc h3{margin:0 0 6px;font-size:1.02rem}
+.sc p{margin:6px 0}
+.small{font-size:.86rem;color:var(--mute)}
+.warn{border-left:4px solid var(--mix);padding:6px 12px;background:var(--card);margin:12px 0}
+a{color:var(--accent)}
+@media print{.chart{height:260px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ireland: a rich country with struggling people?</h1>
+<p class="lede">A data-first look at public finances and living standards, 1995 to 2025. Every number and verdict on this page is computed from public data (CSO, Eurostat, Revenue, Department of Finance). The test for each idea was written down before the result was calculated, and verdicts come out as supported, not supported, mixed or inconclusive. The page reports what moved, not why.</p>
+
+<p><a href="tool.html"><b>Try it with your own salary</b></a>: see your tax in any year since 1995, what it buys today, and where you sit among employees.</p>
+
+<div class="tiles" id="tiles"></div>
+
+<h2>1. "Rich on paper"</h2>
+<p>Real (2025 prices) per-head measures, 1995 = 100. GDP per head is inflated by multinational activity; the household-side measures are what people actually have to spend.</p>
+<div class="card"><div class="chart"><canvas id="c_index"></canvas></div>
+<p class="note">Sources: CSO national accounts, population and CPI; CSO household accounts; Eurostat EU-SILC/ECHP for median income (1995 to 2001 is a different survey, 2002 is missing).</p></div>
+
+<h2>2. Government income and spending</h2>
+<div class="grid2">
+<div class="card"><h3>Per head, real (EUR, 2025 prices)</h3><div class="chart"><canvas id="c_gov"></canvas></div>
+<p class="note">2009 and 2010 include one-off bank-rescue transfers. Source: CSO general government accounts.</p></div>
+<div class="card"><h3>Corporation tax as % of all taxes</h3><div class="chart"><canvas id="c_ct"></canvas></div>
+<p class="note">Source: CSO government revenue breakdown, 2000 onward.</p></div>
+</div>
+
+<h2>3. Costs against pay</h2>
+<div class="card"><h3>Price rise 2008 to 2025 relative to average earnings (1.0 = same as earnings)</h3><div class="chart tall"><canvas id="c_costs"></canvas></div>
+<p class="note" id="costs_note"></p></div>
+
+<h2>4. Housing</h2>
+<div class="grid2">
+<div class="card"><h3>Median house price / annual pay</h3><div class="chart"><canvas id="c_p2e"></canvas></div>
+<p class="note">Prices before 2005 are ESTIMATED (CSO average-price growth anchored to 2005); 2005 to 2009 are back-cast from the price index. The earnings survey changes in 2006/2008, so the compensation series is the consistent one.</p></div>
+<div class="card"><h3>Rent as % of one average earner's gross pay</h3><div class="chart"><canvas id="c_rent"></canvas></div>
+<p class="note">RTB average rent from 2008. "Other counties" is an unweighted mean of 25 counties.</p></div>
+<div class="card"><h3>Mortgage payment as % of annual pay</h3><div class="chart"><canvas id="c_mort"></canvas></div>
+<p class="note">Repayment on a mortgage of 90% of the median price over 30 years at the prevailing variable rate (building societies to 2007, Central Bank after). Illustrative: ignores deposits, fixed rates and lending rules. Rate data end in 2023.</p></div>
+</div>
+
+<h2>4b. Hospital waiting lists</h2>
+<div class="grid2">
+<div class="card"><h3>Inpatient and day-case list</h3><div class="chart"><canvas id="c_wip"></canvas></div>
+<p class="note">NTPF open data, last snapshot of each year (2026: latest, November). Per 1,000 residents (CSO population).</p></div>
+<div class="card"><h3>Outpatient list</h3><div class="chart"><canvas id="c_wop"></canvas></div>
+<p class="note">Outpatient data start in 2018 in the files available. Waiting over 12 months is shown on the same axis as a percentage.</p></div>
+</div>
+
+<h2>5. Poverty and inequality</h2>
+<div class="grid2">
+<div class="card"><h3>Poverty and deprivation (% of people)</h3><div class="chart"><canvas id="c_pov"></canvas></div>
+<p class="note">At-risk-of-poverty is relative to median income; consistent poverty and enforced deprivation are about lacking essentials. 1995 to 2001 is Eurostat ECHP.</p></div>
+<div class="card"><h3>At risk of poverty, by housing tenure</h3><div class="chart"><canvas id="c_ten"></canvas></div>
+<p class="note">CSO SILC; 2004 to 2019 and 2020 onward are separate publications.</p></div>
+</div>
+
+<h2>5b. Welfare payments against prices and pay</h2>
+<p>Weekly personal rates of the State Pension (Contributory) and Jobseeker's Allowance (long-term unemployment payment), 1998 = 100, against consumer prices and average pay per employee. This is descriptive: no test or verdict is attached.</p>
+<div class="grid2">
+<div class="card"><h3>Rates, prices and pay (1998 = 100)</h3><div class="chart"><canvas id="c_welf"></canvas></div>
+<p class="note">Source: Department of Social Protection annual statistical reports; CSO CPI and national accounts. Rates are those in force on 1 January (mid-year for 1998 to 2001).</p></div>
+<div class="card"><h3>Payment as % of average weekly pay</h3><div class="chart"><canvas id="c_wshare"></canvas></div>
+<p class="note">Average weekly pay = compensation per employee / 52 (includes employer social contributions, so shares are understated).</p></div>
+</div>
+
+<h2>6. How Ireland compares</h2>
+<p id="peers_text"></p>
+<div class="grid2">
+<div class="card"><h3>Household consumption per head (PPS)</h3><div class="chart"><canvas id="p_cons"></canvas></div></div>
+<div class="card"><h3>Price level of household consumption (EU27 = 100)</h3><div class="chart"><canvas id="p_price"></canvas></div></div>
+<div class="card"><h3>At risk of poverty (%)</h3><div class="chart"><canvas id="p_arop"></canvas></div></div>
+<div class="card"><h3>Median equivalised income (PPS)</h3><div class="chart"><canvas id="p_inc"></canvas></div></div>
+</div>
+<p class="note">Source: Eurostat. PPS adjusts for national price levels. Ireland's GDP-based ratios (tax take as % of GDP) are distorted and are not charted. The UK stops reporting around 2019/2020.</p>
+
+<h2>7. Where one person's tax goes</h2>
+<p>A single PAYE employee on a salary with the same buying power as EUR100,000 in 2025, with standard credits only. Complete figures run from 2001: income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (flagged medium confidence). Years before 2001 are income tax only. VAT is an estimate that assumes all net pay is spent, so it is an upper bound.</p>
+<div class="card"><div class="chart tall"><canvas id="c_journey"></canvas></div>
+<p class="note" id="journey_note"></p></div>
+<div class="card"><h3>Where those euro go (2025)</h3><div id="alloc"></div>
+<p class="note" id="alloc_note"></p></div>
+
+<h2>8. Scorecard</h2>
+<p>Each idea was tested against a criterion fixed in advance (shown in full). Verdicts follow mechanically from the data. They describe what moved together, not what caused what.</p>
+<div id="scorecard"></div>
+
+<h2>9. How this was made, and what is missing</h2>
+<div class="warn"><b>Read these limits before drawing conclusions.</b></div>
+<ul>
+<li><b>No housing cost series before 2005</b> (house prices) or 2008 (rents), so whether housing absorbed gains since 1995 cannot be tested directly; the 2012 to 2025 window is used.</li>
+<li><b>Survey breaks.</b> Earnings surveys change in 2006/2008; poverty surveys change in 2002/2003 (ECHP to EU-SILC) and 2020. Marked wherever they occur.</li>
+<li><b>Tax rules</b> are assembled from Revenue, Department of Finance and other official sources with a source and confidence flag per year. Net pay is complete from 2001; for 2001 to 2010 the health levy, income levy and PRSI are derived from Eurostat data (a fit, not an independent check). 1995 to 2000 are income tax only (PRSI and levy rules not found). Some 2022 to 2025 PRSI values are inferred and flagged.</li>
+<li><b>Age-by-tenure cohorts</b> (for example a 30-year-old in 1995 vs 2025) cannot be built from open aggregates; they need the CSO's microdata.</li>
+<li><b>Allocation of tax across spending</b> is proportional to each function's share of total spending, not a statement that a person's tax paid for a particular service.</li>
+<li><b>Wealth</b> data exist only for 2018, 2020 and 2023.</li>
+</ul>
+<p class="small">Everything here is generated by <code>python -m irefin.report</code> from <code>data/processed</code>. Full source list, caveats per dataset and the tax rule sources are in <code>PLAN.md</code>, <code>data/processed/manifest*.json</code> and <code>data/rules/tax_rules.csv</code>.</p>
+<p class="small"><b>About this page.</b> Built from public data: CSO (PxStat), Eurostat, the Revenue Commissioners, the Department of Finance, the Department of Social Protection, the Department of Housing, the National Treatment Purchase Fund and the Central Bank of Ireland. Each dataset stays subject to its publisher's terms of reuse (CSO data is published under CC BY 4.0 and Eurostat data is reused with attribution). This is analysis for information only, not tax, legal or financial advice, and figures can be wrong or incomplete. Every known limit is listed on the page and in the project notes. Code, rules and processed data: <a href="https://github.com/trenehan/ireland-finances">github.com/trenehan/ireland-finances</a>.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D = __DATA__;
+const css = getComputedStyle(document.documentElement);
+const INK = css.getPropertyValue('--ink').trim(), MUTE = css.getPropertyValue('--mute').trim(), LINE = css.getPropertyValue('--line').trim();
+const PAL = ['#2a6fdb','#e07b00','#1b9e77','#c0397f','#7d8597','#8c5bd1','#b5a000','#2aa9c8','#d1493f'];
+Chart.defaults.color = MUTE; Chart.defaults.borderColor = LINE; Chart.defaults.font.family = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+const opts = (extra={}) => Object.assign({responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false,axis:'x'},plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{type:'linear',ticks:{callback:v=>String(v)},grid:{display:false}},y:{beginAtZero:false}}},extra);
+const line = (id, series, o={}) => new Chart(document.getElementById(id), {type:'line',data:{datasets:Object.entries(series).map(([n,pts],i)=>({label:n,data:pts.map(p=>({x:p[0],y:p[1]})),borderColor:PAL[i%PAL.length],backgroundColor:PAL[i%PAL.length],borderWidth:n==='Ireland'?3:2,pointRadius:0,tension:.15,spanGaps:false}))},options:opts(o)});
+const fmt = n => n.toLocaleString('en-IE',{maximumFractionDigits:0});
+
+// tiles
+const T = D.tiles;
+document.getElementById('tiles').innerHTML = [
+ [T.gdp+'x','Real GDP per head, 1995 to 2025'],[T.cons+'x','Real consumption per head'],[T.med+'x','Real median income (equivalised)'],
+ [T.spend+'x','Real government spending per head (excl. capital transfers), 1995 to 2024'],[T.p2e+' vs '+T.p2e_2015,'House price / earnings, 2025 vs 2015']
+].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+line('c_index', D.index_1995, {scales:{x:{type:'linear',grid:{display:false}},y:{title:{display:true,text:'1995 = 100'}}}});
+line('c_gov', D.gov);
+line('c_ct', {'Corporation tax share':D.ct_share}, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of taxes'}}}});
+new Chart(document.getElementById('c_costs'),{type:'bar',data:{labels:D.costs_vs_wages.map(r=>r[0]),datasets:[{label:'Price rise / earnings rise',data:D.costs_vs_wages.map(r=>r[1]),backgroundColor:D.costs_vs_wages.map(r=>r[1]>=1.2?PAL[8]:(r[1]<=0.8?PAL[2]:PAL[4]))}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true},y:{grid:{display:false}}}}});
+document.getElementById('costs_note').textContent = `Average weekly earnings rose ${D.earnings_multiple}x over the same period. Red: at least 20% faster than earnings; green: at least 20% slower. CPI prices are after subsidies.`;
+line('c_p2e', D.afford_long, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'years of pay'}}}});
+line('c_mort', D.mortgage_payment, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of pay'}}}});
+line('c_wip', D.wait_ipdc, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}});
+line('c_wop', D.wait_op, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}});
+line('c_rent', {'Dublin':D.rent_dublin_pct_earnings,'Other counties (mean)':D.rent_other_pct_earnings}, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of gross earnings'}}}});
+line('c_welf', D.welfare, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:false,title:{display:true,text:'1998 = 100'}}}});
+line('c_wshare', D.welfare_share, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of average weekly pay'}}}});
+line('c_pov', D.poverty, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of people'}}}});
+line('c_ten', D.arop_tenure, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}});
+const P = D.peers;
+line('p_cons', P.household_consumption_pps_per_head); line('p_price', P.price_level_household_consumption_eu27_100);
+line('p_arop', P.arop_rate_pct,{scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}}); line('p_inc', P.median_equiv_income_pps);
+document.getElementById('peers_text').textContent = `In ${D.level_note.year}, Ireland's household consumption per head (PPS) is ${fmt(P.household_consumption_pps_per_head.Ireland.slice(-1)[0][1])}, against ${fmt(D.level_note.ireland_1995)} in 1995 when it was at the EU average. No EU member state is now as low as Ireland was in 1995: the lowest are ${D.level_note.lowest_eu.map(c=>c[0]+' ('+fmt(c[1])+')').join(' and ')}, about ${D.level_note.lowest_eu_ratio}x Ireland's 1995 level. Ireland's price level for household consumption rose from ${P.price_level_household_consumption_eu27_100.Ireland[0][1]} (EU27 = 100) to ${P.price_level_household_consumption_eu27_100.Ireland.slice(-1)[0][1]}.`;
+
+const J = D.journey;
+new Chart(document.getElementById('c_journey'),{type:'bar',data:{labels:J.years,datasets:[
+ {label:'Left after tax and estimated VAT',data:J.left_after_vat,backgroundColor:PAL[2]},{label:'Income tax',data:J.income_tax,backgroundColor:PAL[0]},{label:'USC (2011 on) / health and income levies (2001-2010)',data:J.usc,backgroundColor:PAL[1]},{label:'PRSI',data:J.prsi,backgroundColor:PAL[5]},{label:'Estimated VAT, paid from net pay (upper bound)',data:J.vat_estimate,backgroundColor:PAL[3]}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,title:{display:true,text:'EUR, 2025 prices'}}}}});
+const t=D.tax2025;
+document.getElementById('journey_note').textContent = `2025: EUR 100,000 gross becomes EUR ${fmt(t.net_pay)} net after EUR ${fmt(t.income_tax)} income tax, EUR ${fmt(t.usc)} USC and EUR ${fmt(t.prsi)} PRSI. Direct tax was ${J.direct_pct[0]}% of gross in ${J.years[0]} and ${J.direct_pct.slice(-1)[0]}% in ${J.years.slice(-1)[0]}. Each bar adds up to the salary: income tax, USC and PRSI come out first, then estimated VAT is paid from what is left (assuming all of it is spent), and the rest is what remains. VAT is an upper-bound estimate.`;
+document.getElementById('journey_note').textContent += ` Cross-check: the tax calculator matches Eurostat's published net earnings for a single person exactly for ${D.crosscheck.exact_years[0]} to ${D.crosscheck.exact_years.slice(-1)[0]} at every earnings level from 50% to 167% of the average wage. For 2024 and 2025 Eurostat's deductions are lower by up to ${D.crosscheck.gap_2024}% and ${D.crosscheck.gap_2025}% of gross, which matches the renters' tax credit (EUR750 and EUR1,000) not modelled here, plus a PRSI rate difference.`;
+document.getElementById('alloc').innerHTML = '<table><tr><th>Function</th><th>EUR</th><th>Share of spending</th></tr>'+D.allocation_2025.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${r[2]}%</td></tr>`).join('')+'</table>';
+document.getElementById('alloc_note').textContent = `Total direct tax plus estimated VAT, spread in proportion to each function's share of government spending (${D.allocation_shares_year} shares, latest available). This is an illustration, not earmarking.`;
+
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('scorecard').innerHTML = D.scorecard.map(r=>`<div class="sc"><h3><span class="badge v-${r.verdict.replace(' ','-')}">${r.verdict.toUpperCase()}</span> &nbsp;${esc(r.id)}: ${esc(r.hypothesis)}</h3>
+<p>${esc(r.evidence)}</p>
+${r.also_note?`<p class="small">${esc(r.also_note)}</p>`:''}
+<details><summary>Criterion set in advance, and what would change the verdict</summary><p class="small"><b>Criterion:</b> ${esc(r.criterion)}</p><p class="small"><b>Would change it:</b> ${esc(r.would_change)}</p><p class="small"><b>Data:</b> ${esc(r.data)}</p></details></div>`).join('');
+</script>
+</body>
+</html>
+"""
+
+
+def build() -> Path:
+    REPORT.mkdir(exist_ok=True)
+    data = build_data()
+    page = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    out = REPORT / "index.html"
+    out.write_text(page, encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    p = build()
+    print(p, p.stat().st_size, "bytes")

@@ -1,0 +1,172 @@
+{
+  "cpi_groups": {
+    "rows": 29,
+    "years": [
+      1997,
+      2025
+    ],
+    "columns": [
+      "year",
+      "alcoholic_beverages_tobacco_and_narcotics",
+      "all_items",
+      "clothing_and_footwear",
+      "education_services",
+      "food_and_non-alcoholic_beverages",
+      "furnishings_household_equipment_and_routine_household_maintenance",
+      "health",
+      "housing_water_electricity_gas_and_other_fuels",
+      "information_and_communication",
+      "insurance_and_financial_services",
+      "personal_care_social_protection_and_miscellaneous_goods_and_services",
+      "recreation_sport_and_culture",
+      "restaurants_and_accommodation_services",
+      "transport"
+    ],
+    "sources": [
+      {
+        "code": "CPM20",
+        "title": "Consumer Price Index",
+        "updated": "2026-12-10T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:20.104806+00:00"
+      }
+    ]
+  },
+  "cpi_detail": {
+    "rows": 23,
+    "years": [
+      2003,
+      2025
+    ],
+    "columns": [
+      "year",
+      "all_items",
+      "food",
+      "food_rel",
+      "rent_private",
+      "rent_private_rel",
+      "rent_local_authority",
+      "rent_local_authority_rel",
+      "mortgage_interest",
+      "mortgage_interest_rel",
+      "electricity",
+      "electricity_rel",
+      "gas",
+      "gas_rel",
+      "heating_oil",
+      "heating_oil_rel",
+      "doctors_fees",
+      "doctors_fees_rel",
+      "hospital_services",
+      "hospital_services_rel",
+      "health_insurance",
+      "health_insurance_rel",
+      "motor_insurance",
+      "motor_insurance_rel",
+      "motor_fuel",
+      "motor_fuel_rel",
+      "bus_fares",
+      "bus_fares_rel",
+      "tertiary_education",
+      "tertiary_education_rel",
+      "childcare",
+      "childcare_rel"
+    ],
+    "sources": [
+      {
+        "code": "CPM18",
+        "title": "Consumer Price Index",
+        "updated": "2026-01-15T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:19.123660+00:00"
+      }
+    ]
+  },
+  "household_income": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "gndi_eur_m",
+      "personal_consumption_eur_m",
+      "population_thousands",
+      "arop60_threshold",
+      "silc_series",
+      "median_equiv_disp_income",
+      "silc_break",
+      "gndi_per_head",
+      "gndi_per_head_real_2025",
+      "personal_consumption_per_head_real_2025",
+      "median_equiv_disp_income_real_2025"
+    ],
+    "sources": [
+      {
+        "code": "SIA22",
+        "title": "Nominal at Risk of Poverty Thresholds",
+        "updated": "2020-10-27T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:25.369638+00:00"
+      },
+      {
+        "code": "SIA76",
+        "title": "Nominal at Risk of Poverty Thresholds",
+        "updated": "2026-03-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:25.940068+00:00"
+      },
+      {
+        "code": "NA009",
+        "title": "Gross National Disposable Income and its Use",
+        "updated": "2026-07-02T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:27.261963+00:00"
+      }
+    ]
+  },
+  "housing": {
+    "rows": 21,
+    "years": [
+      2005,
+      2025
+    ],
+    "columns": [
+      "year",
+      "rppi_national",
+      "median_price_all",
+      "median_price_ftb",
+      "price_estimated",
+      "rent_dublin_monthly",
+      "rent_other_counties_mean_monthly"
+    ],
+    "sources": [
+      {
+        "code": "HPA06",
+        "title": "Residential Property Price Index",
+        "updated": "2026-05-13T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:23.041030+00:00"
+      },
+      {
+        "code": "HPM03",
+        "title": "Market-based Household Purchases of Residential Dwellings",
+        "updated": "2026-11-18T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:48:07.901322+00:00"
+      },
+      {
+        "code": "RIA02",
+        "title": "RTB Average Monthly Rent Report",
+        "updated": "2026-05-14T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:47:24.085540+00:00"
+      }
+    ]
+  },
+  "affordability": {
+    "rows": 30,
+    "years": [
+      1996,
+      2025
+    ],
+    "derived_from": [
+      "earnings",
+      "housing",
+      "household_income"
+    ]
+  }
+}

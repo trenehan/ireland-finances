@@ -1,0 +1,41 @@
+{
+  "welfare_rates": {
+    "rows": 26,
+    "years": [
+      1998,
+      2023
+    ],
+    "sources": [
+      {
+        "code": "DSP annual statistical report 1998",
+        "title": "data/raw/dsp/1998.pdf",
+        "updated": null,
+        "retrieved": null
+      },
+      {
+        "code": "DSP annual statistical report 2008",
+        "title": "data/raw/dsp/2008.pdf",
+        "updated": null,
+        "retrieved": null
+      },
+      {
+        "code": "DSP annual statistical report 2016",
+        "title": "data/raw/dsp/2016.pdf",
+        "updated": null,
+        "retrieved": null
+      },
+      {
+        "code": "DSP annual statistical report 2021",
+        "title": "data/raw/dsp/2021.pdf",
+        "updated": null,
+        "retrieved": null
+      },
+      {
+        "code": "DSP annual statistical report 2023",
+        "title": "data/raw/dsp/2023.pdf",
+        "updated": null,
+        "retrieved": null
+      }
+    ]
+  }
+}

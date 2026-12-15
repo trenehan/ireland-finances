@@ -1,0 +1,66 @@
+{
+  "gov_accounts": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "GFA01",
+        "title": "General Government Transactions ESA 2010: Revenue, Expenditure, Financing and Deficit",
+        "updated": "2026-10-20T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:28.513722+00:00"
+      },
+      {
+        "code": "gov_10dd_edpt1",
+        "title": "Government deficit/surplus, debt and associated data",
+        "updated": "2026-10-21T11:00:00+0200",
+        "retrieved": null
+      }
+    ]
+  },
+  "tax_composition": {
+    "rows": 26,
+    "years": [
+      2000,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "GFA03",
+        "title": "General Government: Detailed classification of revenue and output",
+        "updated": "2026-10-20T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:29.362549+00:00"
+      }
+    ]
+  },
+  "cofog": {
+    "rows": 2480,
+    "years": [
+      1995,
+      2025
+    ],
+    "sources": [
+      {
+        "code": "gov_10a_exp",
+        "title": "General government expenditure by function (COFOG)",
+        "updated": "2026-10-21T23:00:00+0200",
+        "retrieved": null
+      }
+    ]
+  },
+  "gov_summary": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "derived_from": [
+      "gov_accounts",
+      "national_accounts",
+      "population_migration",
+      "cpi"
+    ]
+  }
+}

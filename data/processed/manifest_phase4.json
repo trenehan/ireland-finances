@@ -1,0 +1,253 @@
+{
+  "poverty_by_tenure": {
+    "rows": 44,
+    "years": [
+      2004,
+      2025
+    ],
+    "columns": [
+      "year",
+      "tenure",
+      "arop_rate",
+      "consistent_poverty_rate",
+      "enforced_deprivation_rate",
+      "median_equiv_income_nominal",
+      "median_household_income_nominal",
+      "silc_series",
+      "median_equiv_income_real_2025",
+      "median_household_income_real_2025"
+    ],
+    "sources": [
+      {
+        "code": "SIA52",
+        "title": "Income and Poverty Rates",
+        "updated": "2024-07-31T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:45.230413+00:00"
+      },
+      {
+        "code": "SIA66",
+        "title": "Income, Poverty and Deprivation Rates",
+        "updated": "2026-03-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:51:02.554610+00:00"
+      }
+    ]
+  },
+  "poverty_national": {
+    "rows": 20,
+    "years": [
+      2006,
+      2025
+    ],
+    "columns": [
+      "year",
+      "arop_rate",
+      "consistent_poverty_rate",
+      "enforced_deprivation_rate",
+      "method"
+    ],
+    "sources": [
+      {
+        "code": "SIA60",
+        "title": "Income, Poverty and Deprivation Rates",
+        "updated": "2026-03-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:51:00.042731+00:00"
+      },
+      {
+        "code": "SIA53",
+        "title": "Profile of the Population at Risk of Poverty, Experiencing Deprivation and in Consistent Poverty",
+        "updated": "2024-07-31T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:51:03.410772+00:00"
+      },
+      {
+        "code": "ilc_li02",
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:05.464809+00:00"
+      }
+    ]
+  },
+  "poverty_by_age": {
+    "rows": 1023,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "age",
+      "arop_rate",
+      "median_equiv_income_eur",
+      "median_equiv_income_real_2025"
+    ],
+    "sources": [
+      {
+        "code": "ilc_li02",
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:05.464809+00:00"
+      },
+      {
+        "code": "ilc_di03",
+        "title": "Mean and median income by age and sex",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:06.795999+00:00"
+      }
+    ]
+  },
+  "inequality": {
+    "rows": 23,
+    "years": [
+      2003,
+      2025
+    ],
+    "columns": [
+      "year",
+      "gini_disposable_eurostat",
+      "s80_s20_eurostat",
+      "gini_disposable_income_cso_2020plus",
+      "gini_gross_income_cso_2020plus",
+      "gini_market_income_cso_2020plus"
+    ],
+    "sources": [
+      {
+        "code": "ilc_di12",
+        "title": "Gini coefficient of equivalised disposable income by age",
+        "updated": "2026-11-12T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:07.817708+00:00"
+      },
+      {
+        "code": "ilc_di11",
+        "title": "Income quintile share ratio S80/S20 for disposable income by sex and age group",
+        "updated": "2026-12-08T23:00:00+0100",
+        "retrieved": "2026-12-14T23:56:08.739446+00:00"
+      },
+      {
+        "code": "SIA75",
+        "title": "Income Inequality Rates",
+        "updated": "2026-03-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:47.823332+00:00"
+      }
+    ]
+  },
+  "earnings_distribution": {
+    "rows": 15,
+    "years": [
+      2011,
+      2025
+    ],
+    "columns": [
+      "year",
+      "p10",
+      "p25",
+      "p50",
+      "p75",
+      "p90",
+      "p95",
+      "p90_p10",
+      "p90_p50",
+      "p50_p10",
+      "p10_real_2025",
+      "p25_real_2025",
+      "p50_real_2025",
+      "p75_real_2025",
+      "p90_real_2025",
+      "p95_real_2025"
+    ],
+    "sources": [
+      {
+        "code": "DEA03",
+        "title": "Distribution of Annual Earnings",
+        "updated": "2026-11-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:48.689298+00:00"
+      }
+    ]
+  },
+  "tax_concentration": {
+    "rows": 15,
+    "years": [
+      2004,
+      2018
+    ],
+    "columns": [
+      "year",
+      "income_tax_share_paid_by_100k_plus_pct",
+      "income_tax_cases_share_100k_plus_pct",
+      "income_tax_total_eur_m",
+      "corp_tax_total_eur_m_sum_of_bands",
+      "corp_tax_share_from_net_income_over_1m_pct",
+      "corp_tax_share_from_net_income_over_10m_pct"
+    ],
+    "sources": [
+      {
+        "code": "RVA01",
+        "title": "Distribution of Income Tax",
+        "updated": "2020-11-23T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:50.315173+00:00"
+      },
+      {
+        "code": "RVA06",
+        "title": "Distribution of Corporation Tax",
+        "updated": "2020-11-23T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:49.472024+00:00"
+      }
+    ]
+  },
+  "factor_shares": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "nnp_factor_cost_eur_m",
+      "employee_compensation_eur_m",
+      "independent_traders_eur_m",
+      "household_property_income_net_eur_m",
+      "undistributed_company_profits_eur_m",
+      "government_income_eur_m",
+      "statistical_discrepancy_eur_m",
+      "employee_compensation_share_pct",
+      "independent_traders_share_pct",
+      "household_property_income_net_share_pct",
+      "undistributed_company_profits_share_pct",
+      "government_income_share_pct"
+    ],
+    "sources": [
+      {
+        "code": "NA014",
+        "title": "Distribution of Household Income and its relationship to Net National Product at Factor Cost",
+        "updated": "2026-10-28T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:50:50.884165+00:00"
+      }
+    ]
+  },
+  "wealth": {
+    "rows": 228,
+    "years": [
+      2018,
+      2023
+    ],
+    "columns": [
+      "year",
+      "kind",
+      "group",
+      "stat",
+      "value"
+    ],
+    "sources": [
+      {
+        "code": "HFC2037",
+        "title": "Household Gross, Net Wealth and Share of Households",
+        "updated": "2025-06-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:51:04.703275+00:00"
+      },
+      {
+        "code": "HFC2050",
+        "title": "Household Net Wealth and Boundaries",
+        "updated": "2025-06-11T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:51:05.652478+00:00"
+      }
+    ]
+  }
+}

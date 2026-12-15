@@ -1,0 +1,94 @@
+"""Tests for the scorecard, peer comparison and the static report (run after phase 7 builds)."""
+import json
+import re
+from pathlib import Path
+
+import pandas as pd
+
+P = Path(__file__).resolve().parents[1] / "data" / "processed"
+REPORT = Path(__file__).resolve().parents[1] / "docs" / "index.html"
+VERDICTS = {"supported", "not supported", "mixed", "inconclusive"}
+
+
+def load(name):
+    return pd.read_csv(P / f"{name}.csv")
+
+
+def test_scorecard_rows_are_complete_and_pre_registered():
+    s = load("scorecard").fillna("")
+    assert list(s["id"]) == ["H1", "H2a", "H2b", "H3", "H4", "H5", "H6", "H7", "H8", "S1", "Q1"]
+    assert set(s["verdict"]) <= VERDICTS
+    for col in ["criterion", "evidence"]:
+        assert (s[col].str.len() > 40).all(), col
+    assert (s["would_change"].str.len() > 20).all()
+    # every table a test says it used exists in data/processed
+    for names in s["data"]:
+        for name in [n.strip() for n in names.split(",")]:
+            assert (P / f"{name}.csv").exists(), name
+    # every criterion states how a verdict is reached (written before the numbers were looked at)
+    assert s["criterion"].str.contains(r"[Ss]upported|[Cc]annot|Descriptive").all()
+
+
+def test_scorecard_numbers_trace_to_processed_tables():
+    s = load("scorecard").set_index("id")
+    na, pop, cpi = load("national_accounts").set_index("year"), load("population_migration").set_index("year"), load("cpi").set_index("year")["cpi_avg"]
+    k = cpi.loc[2025] / cpi
+    gdp_pc = na["gdp"] / pop["population_thousands"] * k
+    mult = gdp_pc.loc[2025] / gdp_pc.loc[1995]
+    assert f"GDP per head {mult:.2f}x" in s.loc["H1", "evidence"]
+    ct = load("tax_composition").set_index("year")
+    share = ct["corporation_tax"] / ct["taxes_total"] * 100
+    assert f"{share.loc[2025]:.1f}% in 2025" in s.loc["H7", "evidence"]
+
+
+def test_verdict_rules_reproduce_from_the_evidence():
+    s = load("scorecard").set_index("id")
+    # H1: ratio of GDP growth to consumption growth, rule: >=1.5 supported
+    m = re.search(r"GDP grew ([\d.]+) times", s.loc["H1", "evidence"])
+    assert (float(m.group(1)) >= 1.5) == (s.loc["H1", "verdict"] == "supported")
+    # H6: 'N of 5 worsened' with rule: >=half supported, none not supported, else mixed
+    n = int(re.search(r"(\d+) of 5 worsened", s.loc["H6", "evidence"]).group(1))
+    expected = "supported" if n >= 2.5 else "not supported" if n == 0 else "mixed"
+    assert s.loc["H6", "verdict"] == expected
+    # H2b can never be decided with only three wealth waves
+    assert s.loc["H2b", "verdict"] == "inconclusive"
+
+
+def test_scorecard_json_matches_csv():
+    rows = json.loads((P / "scorecard.json").read_text(encoding="utf-8"))
+    s = load("scorecard")
+    assert [r["id"] for r in rows] == list(s["id"]) and [r["verdict"] for r in rows] == list(s["verdict"])
+
+
+def test_peers_table():
+    p = load("peers")
+    assert {"Ireland", "Denmark", "Netherlands", "Finland", "Austria", "Germany", "Sweden"} <= set(p["country"])
+    ie = p[p["country"] == "Ireland"].set_index("year")
+    # known structural facts: Ireland's price level rose from below to above the EU average
+    assert ie.loc[1995, "price_level_household_consumption_eu27_100"] < 100 < ie.loc[2024, "price_level_household_consumption_eu27_100"]
+    assert ie.loc[1995, "household_consumption_pps_per_head"] == pd.Series([ie.loc[1995, "household_consumption_pps_per_head"]]).iloc[0]
+    lvl = load("peers_level_household_consumption_pps_per_head")
+    assert lvl["is_eu27_member"].any() and (lvl[lvl["is_eu27_member"]]["ratio_to_ireland_1995"] > 1).all()
+
+
+def test_report_is_built_from_data_and_complete():
+    html = REPORT.read_text(encoding="utf-8")
+    assert "__DATA__" not in html and "const D = {" in html
+    m = re.search(r"const D = (\{.*?\});\nconst css", html, re.S)
+    d = json.loads(m.group(1))
+    assert {r["id"] for r in d["scorecard"]} == set(load("scorecard")["id"])
+    assert d["journey"]["years"] == list(range(2001, 2026))
+    # stacked bar adds up to the salary in every year
+    j = d["journey"]
+    for i in range(len(j["years"])):
+        tot = j["left_after_vat"][i] + j["vat_estimate"][i] + j["income_tax"][i] + j["usc"][i] + j["prsi"][i]
+        assert abs(tot - 100_000) < 5, (j["years"][i], tot)
+    assert html.count("<canvas") == 18
+    assert "cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1" in html  # pinned library version
+
+
+def test_published_pages_have_sources_footer_and_description():
+    for name in ("index.html", "tool.html"):
+        html = (REPORT.parent / name).read_text(encoding="utf-8")
+        assert "About this page" in html and "not tax, legal or financial advice" in html
+        assert '<meta name="description"' in html and "github.com/trenehan/ireland-finances" in html

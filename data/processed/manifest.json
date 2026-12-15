@@ -1,0 +1,121 @@
+{
+  "national_accounts": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "gdp",
+      "gni",
+      "gni_star",
+      "gnp",
+      "gni_star_constant",
+      "gdp_to_gni_star"
+    ],
+    "sources": [
+      {
+        "code": "NA001",
+        "title": "Modified Gross National Income at Current Market Prices",
+        "updated": "2026-07-02T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:25.922613+00:00"
+      },
+      {
+        "code": "NA002",
+        "title": "Modified Gross National Income at Constant Market Prices",
+        "updated": "2026-07-02T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:42.748069+00:00"
+      }
+    ]
+  },
+  "population_migration": {
+    "rows": 32,
+    "years": [
+      1995,
+      2026
+    ],
+    "columns": [
+      "year",
+      "population_thousands",
+      "emigrants_thousands",
+      "immigrants_thousands",
+      "net_migration_thousands"
+    ],
+    "sources": [
+      {
+        "code": "PEA01",
+        "title": "Population Estimates (Persons in April)",
+        "updated": "2026-08-24T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:26.767231+00:00"
+      },
+      {
+        "code": "PEA18",
+        "title": "Estimated Migration (Persons in April)",
+        "updated": "2026-08-24T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:43.167198+00:00"
+      }
+    ]
+  },
+  "cpi": {
+    "rows": 31,
+    "years": [
+      1995,
+      2025
+    ],
+    "columns": [
+      "year",
+      "cpi_avg",
+      "inflation_pct"
+    ],
+    "sources": [
+      {
+        "code": "CPM01",
+        "title": "Consumer Price Index",
+        "updated": "2026-01-15T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:27.470807+00:00"
+      }
+    ]
+  },
+  "earnings": {
+    "rows": 30,
+    "years": [
+      1996,
+      2025
+    ],
+    "columns": [
+      "year",
+      "avg_weekly_earnings",
+      "survey",
+      "compensation_eur_m",
+      "employees_thousands",
+      "compensation_per_employee_eur"
+    ],
+    "sources": [
+      {
+        "code": "QIMA1",
+        "title": "Table 8: Average Weekly Earnings-All Industries",
+        "updated": "2020-06-03T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:57.460860+00:00"
+      },
+      {
+        "code": "EHA05",
+        "title": "Average Annual Earnings and Other Labour Costs",
+        "updated": "2026-09-09T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:28.009298+00:00"
+      },
+      {
+        "code": "NAQ08",
+        "title": "Compensation of Employees at Current Prices",
+        "updated": "2026-12-04T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:58.366235+00:00"
+      },
+      {
+        "code": "NAQ09",
+        "title": "Persons in Employment",
+        "updated": "2026-12-04T11:00:00.000Z",
+        "retrieved": "2026-12-14T23:41:59.267090+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# downloaded source files (about 200 MB, re-created by the pipeline modules)
+data/raw/
+# local tooling and caches
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
