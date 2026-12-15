@@ -38,14 +38,15 @@ Standing analysis: "Is the typical person better or worse off than in 1995?" Rea
 | Prices, wages, population, migration, housing | CSO PxStat (CPI, EHECS, PEA, RPPI), JSON-stat API |
 | Govt spending by function | Eurostat COFOG, expenditure.gov.ie |
 | Tax revenue | Revenue statistics, Dept of Finance |
-| Tax rules by year | Budget documents, Revenue, Citizens Information (manual, versioned table) |
-| Rents | RTB Rent Index, Daft.ie |
+| Tax rules by year | Revenue statistical reports (1996-2011), Dept of Finance and IZA tables, Chartered Accountants Ireland and Revenue pages (2008+); Eurostat net earnings for 2001-2010 levies and PRSI (manual, versioned table with sources) |
+| Rents and house prices | RTB Rent Index (2008+), CSO RPPI and average prices, Dept of Housing |
 | Household spending | CSO Household Budget Survey |
-| Poverty and inequality | CSO SILC, ECHP (pre-2003), Eurostat |
+| Poverty and inequality | CSO SILC, Eurostat (ECHP 1995-2001, EU-SILC 2003+) |
 | Energy | SEAI, CRU |
 | International | Eurostat, OECD Taxing Wages |
 | Migration and asylum | CSO, Dept of Justice / IPAS spend lines |
 | Fiscal context | Fiscal Council, Central Bank, NTMA |
+| Welfare and health access | Dept of Social Protection annual reports (rates 1998-2023), NTPF waiting lists |
 
 ## Architecture
 fetch scripts (Python) -> raw/ -> clean + transform -> DuckDB/Parquet -> static JSON -> static web app (charts + calculator).
@@ -67,24 +68,28 @@ Tests: tax engine unit tests, data validation (totals reconcile, no gaps).
 4. **Wealth and profit-vs-wage share (Phase 4).** Net worth by age and tenure (CSO / ECB household finance survey), and the share of output going to labour vs capital over time. Top-income evidence from Revenue income-band data.
 5. **Peer-country comparison (Phase 7).** Denmark, Netherlands, Finland, Austria, UK on tax take, spending, poverty after transfers and housing costs, using purchasing-power-adjusted figures. Also: which countries today are at Ireland's 1995 income level.
 
-## Status
-- [x] Plan agreed
-- [x] Phase 1: pipeline + 1995+ GDP/GNI*/population/migration/CPI/earnings (4 validation tests pass)
-- [x] Phase 2: government accounts (CSO GFA01/GFA03/GFA13 + Eurostat COFOG gov_10a_exp, debt gov_10dd_edpt1); outputs gov_accounts, tax_composition, cofog, gov_summary (real/per head/% GDP/% GNI*); 10 tests pass
-- [x] Phase 3 (core): living costs (CPI by group 1997+, 15 detailed costs 2003+ relative to overall inflation), median income 2005+, per-head disposable income and consumption 1995+, house prices and rents, affordability ratios; 15 tests pass
-- [x] Gap-filling pass (`python -m irefin.gaps`): estimated house prices 1995-2004 (CSO average-price growth anchored to 2005), mortgage rates 1995-2023 and a mortgage-payment burden, ESB-connections supply proxy 1995-2015, NTPF hospital waiting lists 2014-2026, Eurostat net earnings 2000-2025 and an independent cross-check of the tax engine; 57 tests pass in total
-- [ ] Phase 3 (remaining): pre-2005 income after housing costs, rent before 2008, hours-of-work and deposit-saving metrics, childcare/grocery cost levels, Household Budget Survey spending shares (see gaps below)
-- [x] Phase 4 (core): poverty (national, by tenure, by age), inequality (Gini, S80/S20, market vs disposable), earnings percentiles 2011+, who pays income tax and corporation tax, wage vs profit shares 1995+, household wealth 2018-2023; 23 tests pass in total
-- [x] Phase 4 correction: Eurostat's poverty and median-income tables include the older ECHP survey, so AROP rate and median equivalised income by age now cover 1995+ (2002 missing; ECHP to EU-SILC break at 2003)
-- [ ] Phase 4 (remaining): age x tenure cohorts (needs SILC microdata), wealth before 2018, top-income shares beyond 2018, Gini before 2003
-- [x] Phase 5 (core): population structure and employment/unemployment, housing stock and completions, health capacity and outcomes, education capacity and outcomes, social-protection effect on poverty, public investment; tidy `spending_vs_outcomes` table; 30 tests pass in total
-- [ ] Phase 5 (remaining): completions before 2012 (ESB connections used as a non-comparable proxy), outpatient waiting before 2018, teacher numbers, hospital staffing, crime, water/transport/energy infrastructure
-- [x] Phase 6 (core): sourced tax rules table (`data/rules/tax_rules.csv`, 1999-2027, with source and confidence per row), PAYE tax engine (income tax, USC, PRSI), VAT history 1995-2026, `tax_journey` (4 real-salary cases plus the median employee) and `tax_allocation` (tax spread over spending functions); `python -m irefin.calc 100000 2025`; 43 tests pass in total, including checks against Department of Finance published entry points
-- [x] Browser-assisted pass: Revenue's statistical reports (1996-2011, tables of taxation in force and specimen incomes) and the Department of Social Protection's annual reports (1998-2023, rates of payment) turned out to be downloadable with a normal browser header from revenue.ie and assets.gov.ie (the earlier failures came from the plain HTTP fetch tool, and from guessing wrong URLs). Income tax rules now run 1995-2027 from official tables; net pay is complete from 2001 (2001-2010 levies and PRSI derived from Eurostat); welfare rates 1998-2023; 66 tests pass in total
-- [ ] Phase 6 (remaining): PRSI and levy rules for 1995-2000 (income tax only until then); married/two-earner/children cases; the 2000 PRSI regime; resolve the 2024-2025 PRSI rate and renters' tax credit differences against Revenue; confirm the derived 2001-2010 levy thresholds and PRSI ceilings against a rules document (Revenue/Department of Finance budget summaries for 2001-2010 are the likely source)
-- [x] Phase 7 (core): hypothesis scorecard with criteria fixed in advance (`python -m irefin.scorecard`), peer comparison with Eurostat (`python -m irefin.peers`), and a static report page `docs/index.html` (`python -m irefin.report`) containing charts, tax journey, scorecard and a limits section; 49 tests pass in total
-- [x] Personal tool (`python -m irefin.tool` writes `docs/tool.html` and `docs/engine.js`): enter a salary and a year; see tax, take-home and its value in 2025 prices, the same buying power in other years, position among employees (2011-2025), where the tax goes, and housing against pay. Runs entirely in the browser; the JavaScript engine is tested against the Python engine for every year and 13 salaries (429 cases); 70 tests pass in total
-- [ ] Phase 7 (remaining): fuller narrative text; public/key-worker pay; welfare rates for 1995-1997 and 2024-2026, other payments (Disability Allowance, One-Parent Family Payment) and recipient numbers; age-by-tenure cohorts (microdata); tool support for couples, children, self-employment and age-related rules; hosting/sharing decision
+## Status (December 2026)
+
+**Live:** report https://trenehan.github.io/ireland-finances/ and personal tool https://trenehan.github.io/ireland-finances/tool.html (served from `docs/`; repo github.com/trenehan/ireland-finances). 71 tests pass.
+
+| Layer | State | Entry point |
+|---|---|---|
+| Economy, population, CPI, earnings, 1995+ | Done | `irefin.phase1` |
+| Government accounts, tax mix, COFOG, debt | Done | `irefin.phase2` |
+| Household reality: CPI detail, median income, housing, affordability | Done (pre-2005 prices estimated) | `irefin.phase3`, `irefin.gaps` |
+| Poverty, inequality, tax concentration, wage/profit shares, wealth | Done except age x tenure cohorts | `irefin.phase4` |
+| Capacity and spending vs outcomes, waiting lists | Done (completions before 2012 are a proxy) | `irefin.phase5`, `irefin.gaps` |
+| Tax rules 1995-2027, PAYE engine, tax journey | Income tax 1995-2027 from official tables; net pay complete 2001+ | `irefin.phase6`, `irefin.taxengine`, `irefin.calc` |
+| Welfare rates 1998-2023 | Done (State Pension, Jobseeker's Allowance; Child Benefit partly) | `irefin.welfare` |
+| Peer comparison, hypothesis scorecard, report | Done | `irefin.peers`, `irefin.scorecard`, `irefin.report` |
+| Personal pay-and-tax tool | Done (single PAYE employee) | `irefin.tool` |
+
+**Still open** (details in the caveat sections below and in the Todo sections at the end):
+- Tax: PRSI and levy rules for 1995-2000; couples, children and self-employment; the 2024-2025 PRSI rate and renters' tax credit differences; confirm the derived 2001-2010 levies against a rules document.
+- Data: age x tenure cohorts (microdata); income after housing costs before 2005; rents before 2008; wealth before 2018; completions before 2012; welfare rates 1995-1997 and 2024-2026 and other payments; hours-of-work and deposit-saving metrics; childcare and grocery costs; staffing and teacher numbers.
+- Product: fuller narrative text, treemap with drill-down, public/key-worker pay, governments and policy record (see the Todo sections).
+
+The caveat sections are written phase by phase. Where a later pass superseded an earlier one (for example pre-2005 house prices, Eurostat poverty back to 1995, waiting lists), the earlier text is marked "superseded".
 
 ### Known data gaps (found in Phase 1)
 - CSO earnings: the old survey (QIMA1, 1996-2006, firms with 10+ staff) and the new EHECS (EHA05, 2008+) are different surveys. Levels are not comparable across the break and 2007 is unpublished. Compensation per employee (national accounts, 1998+) is the consistent long-run alternative.
@@ -95,8 +100,8 @@ Tests: tax engine unit tests, data validation (totals reconcile, no gaps).
 - 2009-2010 expenditure includes one-off bank-rescue capital transfers (2010 deficit about 32% of GDP). Compare "underlying" spending by excluding exp_capital_transfers.
 
 ### Known data gaps and caveats (found in Phase 3)
-- No consistent CSO median-income series before 2005 (SILC starts 2004/05; the earlier ECHP survey is not on PxStat). Median equivalised income is derived as the 60% at-risk-of-poverty threshold / 0.6. SILC years are survey years (income mostly refers to the previous year). The 2005-2019 and 2020+ series are separate CSO publications (`silc_break` flag at 2020).
-- House price levels: CSO market-based median price exists from 2010. 2005-2009 values are back-cast with the RPPI and flagged `price_estimated`. 1995-2004 is missing: needs the Department of Housing historical series (not on PxStat).
+- No consistent CSO median-income series before 2005 (SILC starts 2004/05; the earlier ECHP survey is not on PxStat). SUPERSEDED for the national picture: Eurostat's EU-SILC/ECHP tables give median income and poverty from 1995 (see Phase 4). Median equivalised income is derived as the 60% at-risk-of-poverty threshold / 0.6. SILC years are survey years (income mostly refers to the previous year). The 2005-2019 and 2020+ series are separate CSO publications (`silc_break` flag at 2020).
+- House price levels: CSO market-based median price exists from 2010. 2005-2009 values are back-cast with the RPPI and flagged `price_estimated`. SUPERSEDED: 1995-2004 prices are now estimated from the CSO average-price series (HSA06), anchored to 2005 (see the gap-filling section).
 - Rents: RTB average rent exists from 2008 only and has no national figure. Dublin and the UNWEIGHTED mean of the other 25 counties are provided. CPI "private rents" (2003+) gives relative change only. Pre-2003 rents are missing.
 - Affordability ratios use average gross earnings of one employee, not household income; they overstate burden for two-earner households. The earnings survey break (2006/2008) is marked in `earnings_survey`, so don't compare ratios across it.
 - GNDI per head is based on GNI (not GNI*) and is inflated by multinational profits; personal consumption per head is the better household-side indicator at national level.
@@ -107,7 +112,7 @@ Tests: tax engine unit tests, data validation (totals reconcile, no gaps).
 ### Known data gaps and caveats (found in Phase 4)
 - CSO SILC series start in 2004/2006. Eurostat fills 1995-2001 (ECHP; rates rounded to whole numbers, income refers to the previous year) and 2003+ (EU-SILC); 2002 is missing and the 1995-2001 / 2003+ values are not strictly comparable. The 2004-2019 and 2020+ CSO publications are separate (flagged in `silc_series`). Eurostat's Gini and S80/S20 start in 2003.
 - National poverty rates for 2006-2019 are DERIVED (owner/renter rates weighted by population share) because CSO publishes no national table for those years in PxStat. They track Eurostat within 3pp (Eurostat uses a different equivalence scale: modified OECD vs CSO national scale), so don't mix the two in one chart without saying so.
-- Age-group poverty and median income by age come from Eurostat (2003+). Age bands differ by indicator, and there is no age x tenure cross-tab, so the "30-year-old in 1995/2005/2015/2025" comparison is NOT possible with open aggregates. It needs SILC microdata (CSO Research Microdata File) or the Eurostat extraction. Age x tenure remains open.
+- Age-group poverty and median income by age come from Eurostat (1995+, with the ECHP to EU-SILC break and 2002 missing). Age bands differ by indicator, and there is no age x tenure cross-tab, so the "30-year-old in 1995/2005/2015/2025" comparison is NOT possible with open aggregates. It needs SILC microdata (CSO Research Microdata File) or the Eurostat extraction. Age x tenure remains open.
 - Earnings percentiles (DEA03) are annual earnings of employees from administrative data, 2011+; they include part-year and part-time work, so low percentiles are not "full-time pay".
 - Income tax concentration (Revenue via CSO RVA01) covers assessed taxpayers by gross-income band, 2004-2018 only. Corporation tax by size band is available only for 2011-2017 ("Tax due" before 2011 is not published). Large shares from big companies are consistent with the corporation tax windfall hypothesis but this table does not name the firms or their ownership.
 - Factor shares (NA014): "undistributed company profits" include profits of foreign-owned multinationals, so the profit share is inflated relative to Irish-owned business. Treat as an upper bound for domestic capital income. Employee compensation share is relative to net national product at factor cost.
@@ -116,7 +121,7 @@ Tests: tax engine unit tests, data validation (totals reconcile, no gaps).
 ### Known data gaps and caveats (found in Phase 5)
 - New dwelling completions on PxStat start in 2012. For 1995-2011 only census housing stock is available (1996, 2002, 2006, 2011, 2016, 2022), so supply vs population is comparable only between censuses. Department of Housing completions (1970+) would fill this but are not on PxStat or Eurostat.
 - Hospital beds: total beds changed definition between two Eurostat tables (485 to 283 per 100k at 2008/09), so only ACUTE (curative) beds are used; they match exactly across the tables for 2009-2015. Bed counts say nothing about staffing or waiting times.
-- Doctors per 100k exist only for 2011-2021 and nurses have no usable Irish series, so health staffing is largely open. Waiting lists (NTPF) are not in any API used so far.
+- Doctors per 100k exist only for 2011-2021 and nurses have no usable Irish series, so health staffing is largely open. SUPERSEDED: NTPF waiting lists are now loaded (2014+ inpatient, 2018+ outpatient) from the NTPF open-data files.
 - Unemployment: CSO standardised rate to 2014, Eurostat from 2015 (Eurostat has no Irish values 2003-2012). The two differ by about 0.5-0.7pp where they overlap, so the source is flagged per year.
 - Education spend per pupil divides ALL education spending (incl. tertiary) by primary+second-level pupils, so it overstates spend per school pupil; it is named accordingly. Second-level pupils start in 1999/2000. No teacher numbers yet.
 - Poverty reduction by transfers = AROP before minus after social transfers (pensions counted as income, not as transfers). It measures what the transfer system removes from poverty, not whether payments are adequate.
