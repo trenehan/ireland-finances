@@ -74,7 +74,7 @@
     "hypothesis": "The budget relies on windfall corporation tax",
     "criterion": "Supported if corporation tax's share of total taxes in the latest year is at least 1.5 times its 2000 to 2014 average; not supported if below 1.1 times; otherwise mixed.",
     "verdict": "supported",
-    "evidence": "Corporation tax was 11.9% of taxes on average in 2000 to 2014 and 29.5% in 2025 (2.5x). Companies with net income over EUR10m paid about 81% of corporation tax in 2011 to 2017. In 2025 corporation tax above its 2000-2014 share of taxes was about EUR19.7bn against a general government balance of EUR10.7bn.",
+    "evidence": "Corporation tax was 11.9% of taxes on average in 2000 to 2014 and 29.5% in 2025 (2.5x). Companies with net income over EUR10m paid about 81% of corporation tax in 2011 to 2017. Revenue's own concentration figures: the 10 largest payers paid 32% of net corporation tax in 2010 and 56% in 2025 (excluding one-off CJEU receipts), and foreign-owned multinationals paid 87% in 2025. In 2025 corporation tax above its 2000-2014 share of taxes was about EUR19.7bn against a general government balance of EUR10.7bn.",
     "also_note": "Treating the excess as 'windfall' is an assumption; this test reports the size of the gap, not whether it will persist.",
     "would_change": "Company-level data on how much of the tax comes from a few firms in later years (only to 2017 in the sources used).",
     "data": "tax_composition, tax_concentration, gov_accounts"

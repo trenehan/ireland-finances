@@ -83,7 +83,7 @@ def test_report_is_built_from_data_and_complete():
     for i in range(len(j["years"])):
         tot = j["left_after_vat"][i] + j["vat_estimate"][i] + j["income_tax"][i] + j["usc"][i] + j["prsi"][i]
         assert abs(tot - 100_000) < 5, (j["years"][i], tot)
-    assert html.count("<canvas") == 18
+    assert html.count("<canvas") == 21
     assert "cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1" in html  # pinned library version
 
 

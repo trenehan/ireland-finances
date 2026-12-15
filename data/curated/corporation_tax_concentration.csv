@@ -1,0 +1,18 @@
+year,top10_companies_eur_m,top10_share_reported_pct,net_ct_total_eur_m,top100_companies_eur_m,top10_groups_eur_m,foreign_owned_mnc_eur_m,irish_owned_mnc_eur_m,non_mnc_domestic_eur_m,table_note,source,basis
+2009,1345,35,,,,,,,Table 2 (2009-2019 top 10 companies),https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2010,1268,32,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2011,1378,39,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2012,1414,34,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2013,1551,36,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2014,1728,37,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2015,2798,41,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2016,2755,37,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2017,3230,39,,,,,,,Table 2,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2018,4671,45,10387.0,,,,,,Table 2; total from Figure 3 (2018 net receipts EUR10.387bn),https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2019,4390,40,10887.0,7622.0,4687.0,8341.0,807.0,1740.0,Figure 3 'Concentration of Payments' and 'Ownership',https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2020.pdf,net CT receipts
+2020,5983,51,11833.0,9380.0,6663.0,9657.0,841.0,1335.0,Figure 3,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2021.pdf,net CT receipts
+2021,8176,53,15323.0,12059.0,8563.0,12342.0,1348.0,1634.0,Figure 3,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2022.pdf,net CT receipts
+2022,13013,57,22645.0,17878.0,13615.0,19579.0,928.0,2135.0,Figure 3,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2023.pdf,net CT receipts
+2023,12315,52,23842.0,18739.0,13324.0,19990.0,1199.0,2653.0,Figure 3,https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2024.pdf,net CT receipts
+2024,16075,57,28115.0,21792.0,16740.0,24798.0,1206.0,2111.0,Tables 2-5; EXCLUDES the one-off Apple State-Aid (CJEU) receipts (EUR39bn net including them),https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2025.pdf,net CT receipts excluding CJEU one-off
+2025,18603,56,32942.0,25280.0,19526.0,28803.0,1761.0,2378.0,Tables 2-5; EXCLUDES CJEU receipts (EUR34.7bn transferred including them),https://www.revenue.ie/en/corporate/documents/research/ct-analysis-2026.pdf,net CT receipts excluding CJEU one-off

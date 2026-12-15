@@ -48,6 +48,7 @@ def build() -> list[dict]:
     cap_s = _r("social_protection_outcomes").set_index("year")
     al = _r("affordability_long").set_index("year")
     wl = _r("waiting_lists_annual")
+    ctc = pd.read_csv(PROCESSED.parents[1] / "data" / "curated" / "corporation_tax_concentration.csv").set_index("year")
     k = cpi.loc[2025] / cpi
     out: list[dict] = []
 
@@ -192,7 +193,7 @@ def build() -> list[dict]:
     add(id="H7", hypothesis="The budget relies on windfall corporation tax",
         criterion="Supported if corporation tax's share of total taxes in the latest year is at least 1.5 times its 2000 to 2014 average; not supported if below 1.1 times; otherwise mixed.",
         verdict="supported" if ratio_ct >= 1.5 else "not supported" if ratio_ct < 1.1 else "mixed",
-        evidence=f"Corporation tax was {base:.1f}% of taxes on average in 2000 to 2014 and {now:.1f}% in {latest_y} ({ratio_ct:.1f}x). Companies with net income over EUR10m paid about {taxconc['corp_tax_share_from_net_income_over_10m_pct'].dropna().mean():.0f}% of corporation tax in 2011 to 2017. In {latest_y} corporation tax above its 2000-2014 share of taxes was about EUR{excess/1000:.1f}bn against a general government balance of EUR{bal/1000:.1f}bn.",
+        evidence=f"Corporation tax was {base:.1f}% of taxes on average in 2000 to 2014 and {now:.1f}% in {latest_y} ({ratio_ct:.1f}x). Companies with net income over EUR10m paid about {taxconc['corp_tax_share_from_net_income_over_10m_pct'].dropna().mean():.0f}% of corporation tax in 2011 to 2017. Revenue's own concentration figures: the 10 largest payers paid {ctc.loc[2010,'top10_share_reported_pct']:.0f}% of net corporation tax in 2010 and {ctc.loc[2025,'top10_share_reported_pct']:.0f}% in 2025 (excluding one-off CJEU receipts), and foreign-owned multinationals paid {ctc.loc[2025,'foreign_owned_mnc_eur_m']/ctc.loc[2025,'net_ct_total_eur_m']*100:.0f}% in 2025. In {latest_y} corporation tax above its 2000-2014 share of taxes was about EUR{excess/1000:.1f}bn against a general government balance of EUR{bal/1000:.1f}bn.",
         also_note="Treating the excess as 'windfall' is an assumption; this test reports the size of the gap, not whether it will persist.",
         would_change="Company-level data on how much of the tax comes from a few firms in later years (only to 2017 in the sources used).",
         data="tax_composition, tax_concentration, gov_accounts")

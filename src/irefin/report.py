@@ -13,7 +13,8 @@ import pandas as pd
 
 from .phase1 import PROCESSED
 
-REPORT = Path(__file__).resolve().parents[2] / "docs"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+REPORT = ROOT_DIR / "docs"
 
 
 def _r(n: str) -> pd.DataFrame:
@@ -72,6 +73,27 @@ def build_data() -> dict:
                     "Waiting over 12 months (% of list)": _series(wl[wl["list"] == "OP"], "year", "pct_over_12m")}
     d["wait_latest"] = {"year": int(wl["year"].max()), "ipdc_total": int(wl[(wl["list"] == "IPDC") & (wl["year"] == wl["year"].max())]["total"].iloc[0]),
                         "op_total": int(wl[(wl["list"] == "OP") & (wl["year"] == wl["year"].max())]["total"].iloc[0])}
+    ct = pd.read_csv(ROOT_DIR / "data" / "curated" / "corporation_tax_concentration.csv").set_index("year")
+    coh = pd.read_csv(ROOT_DIR / "data" / "curated" / "corporation_tax_top10_cohorts.csv").set_index("year")
+    d["ct_top10_share"] = {"Share of net corporation tax paid by the 10 largest payers (%)": [[int(y), float(v)] for y, v in ct["top10_share_reported_pct"].items()]}
+    t3 = ct.dropna(subset=["top100_companies_eur_m", "net_ct_total_eur_m"])
+    d["ct_tiers"] = {
+        "years": [int(y) for y in t3.index],
+        "top10": [round(float(v) / 1000, 2) for v in t3["top10_companies_eur_m"]],
+        "next90": [round(float(a - b) / 1000, 2) for a, b in zip(t3["top100_companies_eur_m"], t3["top10_companies_eur_m"])],
+        "rest": [round(float(a - b) / 1000, 2) for a, b in zip(t3["net_ct_total_eur_m"], t3["top100_companies_eur_m"])],
+    }
+    t4 = ct.dropna(subset=["foreign_owned_mnc_eur_m"])
+    d["ct_ownership"] = {
+        "years": [int(y) for y in t4.index],
+        "foreign": [round(float(v) / 1000, 2) for v in t4["foreign_owned_mnc_eur_m"]],
+        "irish": [round(float(v) / 1000, 2) for v in t4["irish_owned_mnc_eur_m"]],
+        "domestic": [round(float(v) / 1000, 2) for v in t4["non_mnc_domestic_eur_m"]],
+        "share_foreign": [round(float(a) / float(b) * 100, 1) for a, b in zip(t4["foreign_owned_mnc_eur_m"], t4["net_ct_total_eur_m"])],
+    }
+    d["ct_cohort_2025"] = {"paid_2021": float(coh.loc[2021, "top10_of_2025_paid_eur_m"]), "paid_2025": float(coh.loc[2025, "top10_of_2025_paid_eur_m"])}
+    d["ct_latest"] = {"year": 2025, "top10_pct": float(ct.loc[2025, "top10_share_reported_pct"]), "top100_pct": round(float(ct.loc[2025, "top100_companies_eur_m"] / ct.loc[2025, "net_ct_total_eur_m"] * 100), 0),
+                      "foreign_pct": round(float(ct.loc[2025, "foreign_owned_mnc_eur_m"] / ct.loc[2025, "net_ct_total_eur_m"] * 100), 0), "top10_2010_pct": float(ct.loc[2010, "top10_share_reported_pct"])}
     wf = _r("welfare_rates").set_index("year")
     comp = _r("earnings").set_index("year")["compensation_per_employee_eur"].loc[1998:2023]
     d["welfare"] = {
@@ -202,6 +224,18 @@ a{color:var(--accent)}
 <p class="note">Source: CSO government revenue breakdown, 2000 onward.</p></div>
 </div>
 
+<h3>Who pays corporation tax</h3>
+<p id="ct_intro"></p>
+<div class="grid2">
+<div class="card"><h3>Share paid by the 10 largest payers</h3><div class="chart"><canvas id="c_ct10"></canvas></div>
+<p class="note">Net corporation tax receipts. The 10 largest are chosen each year by payments, so the group changes. 2024 and 2025 exclude the one-off Apple State-Aid receipts. Source: Revenue, Corporation Tax payments and returns reports.</p></div>
+<div class="card"><h3>Who the money comes from (EUR billion)</h3><div class="chart"><canvas id="c_ctt"></canvas></div>
+<p class="note">Largest 10 payers, the next 90 of the top 100, and all other companies. Source: Revenue.</p></div>
+<div class="card"><h3>By ownership (EUR billion)</h3><div class="chart"><canvas id="c_cto"></canvas></div>
+<p class="note">Foreign-owned multinationals, Irish-owned multinationals and domestic (non-multinational) companies. Source: Revenue.</p></div>
+</div>
+<p class="note" id="ct_note"></p>
+
 <h2>3. Costs against pay</h2>
 <div class="card"><h3>Price rise 2008 to 2025 relative to average earnings (1.0 = same as earnings)</h3><div class="chart tall"><canvas id="c_costs"></canvas></div>
 <p class="note" id="costs_note"></p></div>
@@ -295,6 +329,13 @@ document.getElementById('tiles').innerHTML = [
 
 line('c_index', D.index_1995, {scales:{x:{type:'linear',grid:{display:false}},y:{title:{display:true,text:'1995 = 100'}}}});
 line('c_gov', D.gov);
+const L=D.ct_latest;
+document.getElementById('ct_intro').textContent = `Revenue does not publish who the payers are, so individual companies cannot be named from official data. It does publish how concentrated the tax is. In ${L.year} the 10 largest payers paid ${L.top10_pct}% of net corporation tax, up from ${L.top10_2010_pct}% in 2010; the top 100 paid about ${L.top100_pct}%, and foreign-owned multinationals paid about ${L.foreign_pct}%.`;
+line('c_ct10', D.ct_top10_share, {plugins:{legend:{display:false}},scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,max:70,title:{display:true,text:'% of net CT'}}}});
+const stackBar=(id,years,sets)=>new Chart(document.getElementById(id),{type:'bar',data:{labels:years,datasets:sets.map((s,i)=>({label:s[0],data:s[1],backgroundColor:s[2]}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,title:{display:true,text:'EUR billion'}}}}});
+stackBar('c_ctt', D.ct_tiers.years, [['10 largest payers',D.ct_tiers.top10,PAL[8]],['Next 90 of the top 100',D.ct_tiers.next90,PAL[1]],['All other companies',D.ct_tiers.rest,PAL[4]]]);
+stackBar('c_cto', D.ct_ownership.years, [['Foreign-owned multinationals',D.ct_ownership.foreign,PAL[0]],['Irish-owned multinationals',D.ct_ownership.irish,PAL[2]],['Domestic companies',D.ct_ownership.domestic,PAL[4]]]);
+document.getElementById('ct_note').innerHTML = `The group of largest payers changes: the ten largest payers of ${L.year} paid EUR ${(D.ct_cohort_2025.paid_2021/1000).toFixed(1)}bn in 2021 and EUR ${(D.ct_cohort_2025.paid_2025/1000).toFixed(1)}bn in ${L.year} (Revenue, Table 2). Press analysis of company accounts, not Revenue data, has named some of the biggest contributors: see <a href="https://www.irishtimes.com/business/economy/2026/02/19/three-multinational-companies-paid-close-to-50-of-states-corporate-tax-in-2024/">the Irish Times, 19 February 2026</a>. The 2024 and 2025 figures exclude the one-off CJEU receipts.`;
 line('c_ct', {'Corporation tax share':D.ct_share}, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of taxes'}}}});
 new Chart(document.getElementById('c_costs'),{type:'bar',data:{labels:D.costs_vs_wages.map(r=>r[0]),datasets:[{label:'Price rise / earnings rise',data:D.costs_vs_wages.map(r=>r[1]),backgroundColor:D.costs_vs_wages.map(r=>r[1]>=1.2?PAL[8]:(r[1]<=0.8?PAL[2]:PAL[4]))}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true},y:{grid:{display:false}}}}});
 document.getElementById('costs_note').textContent = `Average weekly earnings rose ${D.earnings_multiple}x over the same period. Red: at least 20% faster than earnings; green: at least 20% slower. CPI prices are after subsidies.`;
