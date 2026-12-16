@@ -16,6 +16,8 @@
   const FCOL = ['#d1493f', '#e8833a', '#d9a400', '#7a9e2f', '#2aa9c8', '#4a7c59', '#b0688f', '#6b7fd7', '#9a7b4f', '#7d8597'];
   const fname = f => SHORT[f] || f;
 
+  let hot = null; // key of the part being hovered or tapped; its bar, bands and label are highlighted
+  function mark() { root.querySelectorAll('.fl-draw [data-k]').forEach(e => e.classList.toggle('on', e.dataset.k === hot)); }
   let open = null; // index of the spending area whose breakdown is showing
   let salary = 100000, year = F.years[F.years.length - 1], shown = null, raf = 0, timer = 0;
   const state = () => F.salaries[salary][year].concat(F.shares[year]); // [4 taxes, keep, ...function shares %]
@@ -119,7 +121,7 @@
     const nm = netTop + netH / 2;
     out += `<g data-k="net" text-anchor="end"><text class="fl-t fl-lab" x="${X1 - 12}" y="${nm - 24}">Take-home pay</text><text class="fl-t fl-big" x="${X1 - 12}" y="${nm + 4}">${eur(net)}</text><text class="fl-t fl-s" x="${X1 - 12}" y="${nm + 26}">${eur(net / 12)} a month</text><text class="fl-t fl-s" x="${X1 - 12}" y="${nm + 43}">what hits your bank</text></g>`;
     const km = keepTop + keepH / 2;
-    out += `<text class="fl-t fl-b" x="${X2 + NW + 14}" y="${km - 16}">Left after VAT</text><text class="fl-t fl-huge" fill="${KEEP}" x="${X2 + NW + 14}" y="${km + 20}">${eur(keep)}</text><text class="fl-t fl-m" x="${X2 + NW + 14}" y="${km + 44}">${eur(keep / 12)} a month</text>`;
+    out += `<text data-k="keep" class="fl-t fl-b" x="${X2 + NW + 14}" y="${km - 16}">Left after VAT</text><text data-k="keep" class="fl-t fl-huge" fill="${KEEP}" x="${X2 + NW + 14}" y="${km + 20}">${eur(keep)}</text><text data-k="keep" class="fl-t fl-m" x="${X2 + NW + 14}" y="${km + 44}">${eur(keep / 12)} a month</text>`;
     // fan out to spending areas
     const sh = v.slice(5), sum = sh.reduce((a, b) => a + b, 0), n = sh.length;
     const FH = Math.max(potH, 262), fg = (FH - potH) / (n - 1);
@@ -127,7 +129,7 @@
     sh.forEach((p, i) => {
       const h = potH * p / sum, k = `f${i}`;
       out += `<path class="fl-link" data-k="${k}" fill="${FCOL[i]}" d="${ribbon(X2 + NW, a, a + h, X3, b, b + h)}"/>`;
-      out += `<rect data-k="${k}" x="${X3}" y="${b}" width="${NW - 4}" height="${Math.max(h, 1.5)}" rx="2" fill="${FCOL[i]}"/>`;
+      out += `<rect data-k="${k}" x="${X3}" y="${b}" width="${NW - 4}" height="${Math.max(h, 1.5)}" rx="2" fill="${FCOL[i]}"/><rect data-k="${k}" x="${X3 - 4}" y="${b + h / 2 - Math.max(h, 12) / 2}" width="${NW + 4}" height="${Math.max(h, 12)}" fill="transparent"/>`;
       fm.push(b + h / 2); a += h; b += h + fg;
     });
     const fy = spread(fm, 25, P + 8, Math.max(FH, 262) + 14);
@@ -158,6 +160,7 @@
     shown = v;
     const box = $('.fl-draw');
     box.innerHTML = box.clientWidth < 620 ? bars(v) : sankey(v);
+    mark();
     const tot = v[0] + v[1] + v[2] + v[3];
     $('.fl-head').innerHTML = `In <b>${year}</b>, about <b>${Math.round((tot - v[3]) / salary * 100)}%</b> of this salary came off in payroll taxes. Add the VAT paid when the rest is spent and about <b>${Math.round(tot / salary * 100)}%</b> went in tax.`;
     $('output').textContent = year;
@@ -216,10 +219,10 @@
     down = null;
   });
   root.querySelectorAll('.fl-chips button').forEach(b => b.addEventListener('click', () => { salary = +b.dataset.s; go(true); }));
-  const pick = e => { const t = e.target.closest('[data-k]'); if (t) info(t.dataset.k); };
+  const pick = e => { const t = e.target.closest('[data-k]'); hot = t ? t.dataset.k : null; mark(); info(hot); };
   $('.fl-draw').addEventListener('pointerover', pick);
   $('.fl-draw').addEventListener('click', pick);
-  $('.fl-draw').addEventListener('pointerleave', () => info(null));
+  $('.fl-draw').addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; hot = null; mark(); info(null); });
   let wasNarrow = null;
   new ResizeObserver(() => { const n = $('.fl-draw').clientWidth < 620; if (n !== wasNarrow) { wasNarrow = n; draw(shown || state()); } }).observe($('.fl-draw'));
   go(false);

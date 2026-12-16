@@ -316,7 +316,14 @@ a{color:var(--accent)}
 .fl-head{margin:16px 0 4px;font-size:1.02rem}
 .fl-draw svg{display:block;width:100%;height:auto}
 .fl-link{opacity:.42;transition:opacity .15s}
-.fl-link:hover{opacity:.78}
+.fl-link.on{opacity:.85}
+.fl-draw text{transition:fill .12s}
+.fl-draw text.on,.fl-draw g.on text{font-weight:800;fill:var(--ink)}
+.fl-draw text.fl-huge.on{fill:#1b9e77}
+.fl-row,.fl-fn{border-radius:6px}
+.fl-draw .fl-row.on,.fl-draw .fl-fn.on .fl-row{font-weight:700}
+.fl-draw div.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.fl-draw .fl-stack i.on{filter:brightness(1.3)}
 .fl-t{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .fl-b{font-size:15px;fill:var(--mute)}
 .fl-big{font-size:22px;font-weight:700}
