@@ -348,6 +348,14 @@ a{color:var(--accent)}
 .fl-sub .fl-track i{transition:width .3s}
 .fl-sub .fl-row small{color:var(--mute);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 .fl-sub .note{margin-top:10px}
+.flow.side{position:relative;left:50%;transform:translateX(-50%);width:min(1320px,calc(100vw - 40px))}
+.flow.side .fl-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.flow.side .fl-sub{margin-top:0}
+.flow.narrow .fl-cats{display:none}
+.fl-bars .fl-fn{cursor:pointer;padding:2px 0}
+.fl-bars .fl-row em{width:7px;height:7px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.fl-bars .fl-fn[aria-expanded=true] .fl-row em{transform:rotate(225deg)}
+.fl-bars .fl-slot .fl-sub{margin:4px 0 14px}
 .fl-info{min-height:2.8em;margin-top:6px;color:var(--mute);font-size:.88rem}
 .fl-draw h4{margin:18px 0 8px;font-size:.95rem}
 .fl-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:10px}

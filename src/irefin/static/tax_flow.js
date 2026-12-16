@@ -1,5 +1,6 @@
 /* Section 7: animated flow diagram of one salary -> taxes -> public spending. Data: D.flow (see report.py).
-   Inlined into docs/index.html by report.py. Wide screens get an SVG Sankey, narrow screens get stacked bars. */
+   Inlined into docs/index.html by report.py. Wide screens get an SVG Sankey, narrow screens get stacked bars.
+   A spending area's breakdown opens beside the Sankey (wide), below it (medium) or under its own row (narrow). */
 (function () {
   const F = D.flow, root = document.getElementById('flow');
   const $ = q => root.querySelector(q);
@@ -32,17 +33,36 @@
       </div>
     </div>
     <div class="fl-head"></div>
-    <div class="fl-draw"></div>
+    <div class="fl-body"><div class="fl-draw"></div><div class="fl-side"></div></div>
     <div class="fl-info" aria-live="polite"></div>
     <div class="fl-cats"><span>Click a spending area to see what’s inside it:</span>${F.functions.map((f, i) => `<button type="button" data-f="${i}" aria-expanded="false">${fname(f).replace('&', '&amp;')}</button>`).join('')}</div>
-    <div class="fl-sub" hidden>
+    <div class="fl-below"><div class="fl-sub" hidden>
       <div class="fl-sub-head"><h4></h4><button type="button" class="fl-play" aria-label="Play through the years">▶ Play</button><span class="fl-sub-year"></span><button type="button" class="fl-close" aria-label="Close breakdown">✕</button></div>
       <p class="fl-sub-total"></p>
       <div class="fl-sub-rows"></div>
       <p class="note"></p>
-    </div>`;
+    </div></div>`;
 
   const panel = $('.fl-sub');
+  const narrow = () => root.parentElement.clientWidth < 660;
+  // choose the layout and move the (single) breakdown panel to where that layout wants it
+  function place() {
+    const side = open !== null && !narrow() && document.documentElement.clientWidth >= 1000;
+    root.classList.toggle('side', side);
+    root.classList.toggle('narrow', narrow());
+    let to = side ? $('.fl-side') : $('.fl-below');
+    if (narrow() && open !== null) to = $(`.fl-slot[data-slot="${open}"]`) || to;
+    if (panel.parentNode !== to) to.appendChild(panel);
+    root.querySelectorAll('.fl-draw .fl-fn').forEach(r => r.setAttribute('aria-expanded', String(r.dataset.k === `f${open}`)));
+  }
+  // update text and attributes in place, so rows (and the panel sitting between them) survive each animation frame
+  function morph(a, b) {
+    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+    for (const at of b.attributes) if (at.name !== 'class' && at.name !== 'aria-expanded' && a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    if (a.classList.contains('fl-slot')) return;
+    if (a.childNodes.length !== b.childNodes.length) { a.innerHTML = b.innerHTML; return; }
+    [...a.childNodes].forEach((n, i) => morph(n, b.childNodes[i]));
+  }
   function breakdown(v) {
     if (open === null) return;
     const B = F.breakdowns[open], a = B.shares[Math.floor(year)], tot = (v[0] + v[1] + v[2] + v[3]) * v[5 + open] / v.slice(5).reduce((x, y) => x + y, 0);
@@ -65,10 +85,13 @@
     open = i === open ? null : i;
     root.querySelectorAll('.fl-cats button').forEach(b => b.setAttribute('aria-expanded', String(+b.dataset.f === open)));
     panel.hidden = open === null;
+    place();
+    draw(shown || state());
     if (open === null) return;
     panel.querySelector('h4').textContent = `What’s inside ${F.functions[open].toLowerCase()}`;
     panel.querySelector('.fl-sub-rows').innerHTML = F.breakdowns[open].names.map(n => `<div class="fl-fn"><div class="fl-row"><span>${n}</span><b></b><small></small></div><div class="fl-track"><i style="background:${FCOL[open]}"></i></div></div>`).join('');
     breakdown(shown || state());
+    place();
     panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
@@ -85,7 +108,9 @@
   }
 
   function sankey(v) {
-    const W = 1000, H = 580, P = 10, X0 = 128, X1 = 330, XV = 442, X2 = 590, X3 = 778, NW = 14, G = 26;
+    const W = Math.round(Math.max(780, Math.min(1000, $('.fl-draw').clientWidth)));
+    const H = 580, P = 10, X0 = 128, X3 = W - 222, NW = 14, G = 26, span = X3 - X0, tight = W < 940;
+    const X1 = X0 + span * .311, XV = X0 + span * .483, X2 = X0 + span * .711;
     const s = (H - 2 * P - 3 * G - 46) / salary, taxes = v.slice(0, 4), keep = v[4], vat = taxes[3], net = keep + vat;
     const tot = taxes.reduce((a, b) => a + b, 0), potH = tot * s, keepH = keep * s, netH = net * s, vatH = vat * s;
     let out = '', y = P, src = P + (H - 2 * P - salary * s) / 2, pot = P;
@@ -97,7 +122,7 @@
       out += `<path class="fl-link" data-k="${k}" fill="${TAX[i].c}" d="${ribbon(X1 + NW, y, y + h, X2, pot, pot + h)}"/>`;
       out += `<rect data-k="${k}" x="${X1}" y="${y}" width="${NW}" height="${Math.max(h, 1.5)}" rx="3" fill="${TAX[i].c}"/>`;
       mids.push(y + h / 2);
-      lab.push(`${TAX[i].name(year)}  ${eur(t)}`);
+      lab.push([TAX[i].name(year), eur(t)]);
       src += h; pot += h; y += h + G;
     });
     const netTop = Math.max(y + 10, H - P - netH);
@@ -112,8 +137,12 @@
     out += `<rect data-k="keep" x="${X2}" y="${keepTop}" width="${NW}" height="${keepH}" rx="3" fill="${KEEP}"/>`;
     out += `<rect x="${X0}" y="${srcTop}" width="${NW}" height="${salary * s}" rx="3" fill="#7d8597"/>`;
     out += `<rect x="${X2}" y="${P}" width="${NW}" height="${potH}" rx="3" fill="#7d8597"/>`;
-    const ly = spread(mids.map(m => m - 4), 19, P + 12, H);
-    lab.forEach((t, i) => { out += `<text data-k="t${i}" class="fl-t" x="${X1 + NW + 8}" y="${ly[i] + 4}">${t.replace('&', '&amp;')}</text>`; });
+    const ly = spread(mids.map(m => m - (tight ? 12 : 4)), tight ? 36 : 19, P + 12, H);
+    lab.forEach(([n, a], i) => {
+      const x = X1 + NW + 8, nm_ = n.replace('&', '&amp;');
+      out += tight ? `<text data-k="t${i}" class="fl-t fl-s" x="${x}" y="${ly[i] + 4}">${nm_}</text><text data-k="t${i}" class="fl-t fl-s" x="${x}" y="${ly[i] + 19}">${a}</text>`
+                   : `<text data-k="t${i}" class="fl-t" x="${x}" y="${ly[i] + 4}">${nm_}  ${a}</text>`;
+    });
     const vm = vy + Math.max(vatH, 16) / 2;
     out += `<text data-k="t3" class="fl-t" x="${XV + NW + 7}" y="${vm - 3}">VAT as you spend</text><text data-k="t3" class="fl-t" x="${XV + NW + 7}" y="${vm + 14}">${eur(vat)} (est.)</text>`;
     const midS = srcTop + salary * s / 2;
@@ -153,13 +182,21 @@
       ${stack(parts.slice(3), net)}
       ${parts.slice(3).map(row).join('')}
       <h4>3. Your ${eur(tot)} of tax, including VAT, goes on</h4>
-      ${sh.map((p, i) => `<div class="fl-fn" data-k="f${i}"><div class="fl-row"><span>${fname(F.functions[i])}</span><b>${eur(tot * p / sum)}</b></div><div class="fl-track"><i style="width:${p / top * 100}%;background:${FCOL[i]}"></i></div></div>`).join('')}`;
+      ${sh.map((p, i) => `<div class="fl-fn" data-k="f${i}" role="button" tabindex="0"><div class="fl-row"><span>${fname(F.functions[i])}</span><b>${eur(tot * p / sum)}</b><em aria-hidden="true"></em></div><div class="fl-track"><i style="width:${p / top * 100}%;background:${FCOL[i]}"></i></div></div><div class="fl-slot" data-slot="${i}"></div>`).join('')}`;
   }
 
   function draw(v) {
     shown = v;
     const box = $('.fl-draw');
-    box.innerHTML = box.clientWidth < 620 ? bars(v) : sankey(v);
+    if (narrow()) {
+      const t = document.createElement('div'); t.innerHTML = `<div class="fl-bars">${bars(v)}</div>`;
+      const cur = box.querySelector('.fl-bars');
+      if (cur) morph(cur, t.firstChild); else box.innerHTML = t.innerHTML;
+    } else {
+      if (box.contains(panel)) $('.fl-below').appendChild(panel);
+      box.innerHTML = sankey(v);
+    }
+    place();
     mark();
     const tot = v[0] + v[1] + v[2] + v[3];
     $('.fl-head').innerHTML = `In <b>${year}</b>, about <b>${Math.round((tot - v[3]) / salary * 100)}%</b> of this salary came off in payroll taxes. Add the VAT paid when the rest is spent and about <b>${Math.round(tot / salary * 100)}%</b> went in tax.`;
@@ -223,7 +260,13 @@
   $('.fl-draw').addEventListener('pointerover', pick);
   $('.fl-draw').addEventListener('click', pick);
   $('.fl-draw').addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; hot = null; mark(); info(null); });
-  let wasNarrow = null;
-  new ResizeObserver(() => { const n = $('.fl-draw').clientWidth < 620; if (n !== wasNarrow) { wasNarrow = n; draw(shown || state()); } }).observe($('.fl-draw'));
+  $('.fl-draw').addEventListener('keydown', e => {
+    const t = e.target.closest('.fl-fn');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+t.dataset.k.slice(1)); }
+  });
+  let lastW = null;
+  const onSize = () => { const w = $('.fl-draw').clientWidth; if (w !== lastW) { lastW = w; draw(shown || state()); } };
+  new ResizeObserver(() => requestAnimationFrame(onSize)).observe($('.fl-draw'));
+  addEventListener('resize', onSize);
   go(false);
 })();
