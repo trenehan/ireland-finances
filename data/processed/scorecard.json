@@ -35,7 +35,7 @@
     "criterion": "Over the longest consistent window (2012 to 2025) supported if BOTH real Dublin rent growth and real median house-price growth exceeded real median-income growth; not supported if neither did; otherwise mixed.",
     "verdict": "supported",
     "evidence": "Real growth multiples 2012 to 2025: Dublin rent 1.69x, median house price 1.93x, median equivalised income 1.43x. House price to average earnings: 4.8 (2015) to 7.3 (2025). At-risk-of-poverty rate 2025: renters 24.2%, owners 7.4%.",
-    "also_note": "Added after the criterion was fixed (the criterion is unchanged): a longer view using estimated pre-2005 prices (CSO average-price growth anchored to 2005, so less certain). House price to average earnings: 3.3 (1996), 6.0 (2000), 7.7 (2005) and 7.3 (2025). On a consistent earnings measure (compensation per employee, which avoids the 2006/2008 survey break) the ratio was 7.9 in 2007 and 5.7 in 2025, so prices relative to pay are far above 1996 but below the 2007 peak. Mortgage payment (90% loan, 30 years, prevailing rate) was 47% of compensation in 2007, 18% in 2015 and 28% in 2023. No rent series exists before 2008.",
+    "also_note": "Over a longer period than this test covers (pre-2005 prices are estimated, so less certain): House price to average earnings: 3.3 (1996), 6.0 (2000), 7.7 (2005) and 7.3 (2025). On a consistent earnings measure (compensation per employee, which avoids the 2006/2008 survey break) the ratio was 7.9 in 2007 and 5.7 in 2025, so prices relative to pay are far above 1996 but below the 2007 peak. Mortgage payment (90% loan, 30 years, prevailing rate) was 47% of compensation in 2007, 18% in 2015 and 28% in 2023. No rent series exists before 2008.",
     "would_change": "Pre-2005 price and rent data, or income measured after housing costs back to 1995.",
     "data": "housing, poverty_by_age, poverty_by_tenure, affordability"
   },
@@ -55,8 +55,8 @@
     "criterion": "Supported if real government spending per head (excluding capital transfers such as bank rescues) did not rise 1995 to 2024, or if the primary outcome worsened despite a 1.5x real per-head rise in at least 2 of 4 paired areas (health, education, social protection, housing); not supported if spending rose and no area worsened; otherwise mixed.",
     "verdict": "not supported",
     "evidence": "Real government spending per head excluding capital transfers: 2.11x. health: spend per head 3.67x, outcome 75.5 to 83.1 (improved); education: spend per head 1.81x, outcome 21.4 to 3.6 (improved); social protection: spend per head 2.40x, outcome 19.0 to 13.0 (improved); housing: persons per dwelling (census) 2.88 to 2.44 (improved).",
-    "also_note": "Outcome indicators are crude (life expectancy, early school leaving, poverty after transfers, housing stock per person). Waiting lists were not in the criterion and the data arrived afterwards: hospital inpatient/day-case waiting rose from 13.6 to 21.0 per 1,000 people (2014 to 2026) and outpatient waiting from 106 to 127 (2018 to 2026) while health spending per head rose. Counting that as a worsened health outcome would not change this verdict under the rule (at most 1 of 5 areas worse), but it shows the crude outcomes miss access.",
-    "would_change": "Waiting list, staffing and affordability outcome series (not in the sources used).",
+    "also_note": "This test uses broad outcomes (life expectancy, early school leaving, poverty after transfers, housing stock per person) and does not measure access. On access the picture is worse: hospital inpatient/day-case waiting rose from 13.6 to 21.0 per 1,000 people (2014 to 2026) and outpatient waiting from 106 to 127 (2018 to 2026) while health spending per head rose. So 'not supported' does not mean services are keeping up.",
+    "would_change": "A test built on access and affordability (waiting times, staffing, what people pay) rather than broad outcomes.",
     "data": "gov_accounts, health_capacity, education_outcomes, social_protection_outcomes, housing_capacity"
   },
   {
@@ -66,7 +66,7 @@
     "verdict": "mixed",
     "evidence": "Population rose 1.52x (1995 to 2025). housing stock per person (census 1996 to 2022): persons per dwelling 2.88 to 2.44 (held/improved); acute hospital beds per 100k (1995 to 2024): 305 to 271 (worsened); primary pupils per class (1995 to 2025): 25.9 to 19.6 (held/improved); doctors per 100k (2011 to 2021): 267 to 405 (held/improved); flow 2012-2025: 3.40 extra people per completed home vs 2.44 persons per dwelling (worsened). 2 of 5 worsened.",
     "also_note": "Doctors per 100k jumps 17% between 2020 and 2021 (346 to 405), which may be a definitional change; the direction is the same if 2021 is excluded. Stock measures include homes that were already vacant (about 7% of stock in 2022) and census years only; flow ignores demolitions and conversions. Migration is context here, not a measured cause.",
-    "would_change": "Waiting-time and housing-need data, and completions before 2012.",
+    "would_change": "Housing-need data, and housing completions before 2012.",
     "data": "housing_capacity, health_capacity, education_outcomes, population_structure"
   },
   {
@@ -76,7 +76,7 @@
     "verdict": "supported",
     "evidence": "Corporation tax was 11.9% of taxes on average in 2000 to 2014 and 29.5% in 2025 (2.5x). Companies with net income over EUR10m paid about 81% of corporation tax in 2011 to 2017. Revenue's own concentration figures: the 10 largest payers paid 32% of net corporation tax in 2010 and 56% in 2025 (excluding one-off CJEU receipts), and foreign-owned multinationals paid 87% in 2025. In 2025 corporation tax above its 2000-2014 share of taxes was about EUR19.7bn against a general government balance of EUR10.7bn.",
     "also_note": "Treating the excess as 'windfall' is an assumption; this test reports the size of the gap, not whether it will persist.",
-    "would_change": "Company-level data on how much of the tax comes from a few firms in later years (only to 2017 in the sources used).",
+    "would_change": "A sustained fall in the share back towards its 2000 to 2014 level, or evidence that the higher receipts are permanent.",
     "data": "tax_composition, tax_concentration, gov_accounts"
   },
   {

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import chart_notes
+from . import chart_notes, conclusions
 from .phase1 import PROCESSED
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -356,6 +356,10 @@ a{color:var(--accent)}
 .fl-bars .fl-row em{width:7px;height:7px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
 .fl-bars .fl-fn[aria-expanded=true] .fl-row em{transform:rotate(225deg)}
 .fl-bars .fl-slot .fl-sub{margin:4px 0 14px}
+.answer{font-size:1.08rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px}
+.findings{padding-left:1.4em;margin:20px 0}
+.findings li{margin-bottom:14px;max-width:80ch}
+.findings b{display:block}
 .fl-info{min-height:2.8em;margin-top:6px;color:var(--mute);font-size:.88rem}
 .fl-draw h4{margin:18px 0 8px;font-size:.95rem}
 .fl-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:10px}
@@ -375,9 +379,18 @@ a{color:var(--accent)}
 
 <p><a href="tool.html"><b>Try it with your own salary</b></a>: see your tax in any year since 1995, what it buys today, and where you sit among employees.</p>
 
+<h2>1. Where one person's tax goes</h2>
+<p>Follow a salary from left to right: what comes off in payroll taxes to leave your take-home pay, what goes in VAT when you spend it, and what all that tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
+<div class="card flow" id="flow"></div>
+<details class="notes"><summary>How this is worked out, and its limits</summary>
+<p class="note">A single PAYE employee with standard credits only. Income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and the 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (medium confidence). VAT is an estimate that assumes all take-home pay is spent, so it is an upper bound. Tax is split across spending areas in proportion to each area's share of total government spending that year (2025 uses 2024 shares). That is an illustration: no one's tax is earmarked for a particular service.</p>
+<p class="note" id="journey_note"></p></details>
+<div class="card"><h3>Income tax, USC and PRSI as a % of a EUR 100,000 salary</h3><div class="chart"><canvas id="c_journey"></canvas></div>
+<p class="note">Same buying power every year (2025 prices). VAT is not included in this line.</p></div>
+
 <div class="tiles" id="tiles"></div>
 
-<h2>1. "Rich on paper"</h2>
+<h2>2. "Rich on paper"</h2>
 <p>Real (2025 prices) per-head measures, 1995 = 100. GDP per head is inflated by multinational activity; the household-side measures are what people actually have to spend.</p>
 <div class="card"><div class="chart"><canvas id="c_index"></canvas></div>
 <ol id="idx_callouts" class="callouts"></ol>
@@ -386,7 +399,7 @@ a{color:var(--accent)}
 <p class="note">Source: CSO quarterly national accounts, gross value added for sectors dominated by foreign-owned multinational enterprises and for all other sectors; annual sums. Current prices, so inflation is included in both.</p>
 <p class="note">Sources: CSO national accounts, population and CPI; CSO household accounts; Eurostat EU-SILC/ECHP for median income (1995 to 2001 is a different survey, 2002 is missing).</p></div>
 
-<h2>2. Government income and spending</h2>
+<h2>3. Government income and spending</h2>
 <div class="grid2">
 <div class="card"><h3>Per head, real (EUR, 2025 prices)</h3><div class="chart"><canvas id="c_gov"></canvas></div>
 <p class="note">2009 and 2010 include one-off bank-rescue transfers. Source: CSO general government accounts.</p></div>
@@ -406,11 +419,11 @@ a{color:var(--accent)}
 </div>
 <p class="note" id="ct_note"></p>
 
-<h2>3. Costs against pay</h2>
+<h2>4. Costs against pay</h2>
 <div class="card"><h3>Price rise 2008 to 2025 relative to average earnings (1.0 = same as earnings)</h3><div class="chart tall"><canvas id="c_costs"></canvas></div>
 <p class="note" id="costs_note"></p></div>
 
-<h2>4. Housing</h2>
+<h2>5. Housing</h2>
 <div class="grid2">
 <div class="card"><h3>Median house price / annual pay</h3><div class="chart"><canvas id="c_p2e"></canvas></div>
 <p class="note">Prices before 2005 are ESTIMATED (CSO average-price growth anchored to 2005); 2005 to 2009 are back-cast from the price index. The earnings survey changes in 2006/2008, so the compensation series is the consistent one.</p></div>
@@ -422,7 +435,7 @@ a{color:var(--accent)}
 <p class="note">Repayment on a mortgage of 90% of the median price over 30 years at the prevailing variable rate (building societies to 2007, Central Bank after). Illustrative: ignores deposits, fixed rates and lending rules. Rate data end in 2023.</p></div>
 </div>
 
-<h2>4b. Hospital waiting lists</h2>
+<h2>6. Hospital waiting lists</h2>
 <div class="grid2">
 <div class="card"><h3>Inpatient and day-case list</h3><div class="chart"><canvas id="c_wip"></canvas></div>
 <p class="note">NTPF open data, last snapshot of each year (2026: latest, November). Per 1,000 residents (CSO population).</p></div>
@@ -430,7 +443,7 @@ a{color:var(--accent)}
 <p class="note">Outpatient data start in 2018 in the files available. Waiting over 12 months is shown on the same axis as a percentage.</p></div>
 </div>
 
-<h2>5. Poverty and inequality</h2>
+<h2>7. Poverty and inequality</h2>
 <div class="grid2">
 <div class="card"><h3>Poverty and deprivation (% of people)</h3><div class="chart"><canvas id="c_pov"></canvas></div>
 <p class="note">At-risk-of-poverty is relative to median income; consistent poverty and enforced deprivation are about lacking essentials. 1995 to 2001 is Eurostat ECHP.</p></div>
@@ -438,7 +451,7 @@ a{color:var(--accent)}
 <p class="note">CSO SILC; 2004 to 2019 and 2020 onward are separate publications.</p></div>
 </div>
 
-<h2>5b. Welfare payments against prices and pay</h2>
+<h2>8. Welfare payments against prices and pay</h2>
 <p>Weekly personal rates of the State Pension (Contributory) and Jobseeker's Allowance (long-term unemployment payment), 1998 = 100, against consumer prices and average pay per employee. This is descriptive: no test or verdict is attached.</p>
 <div class="grid2">
 <div class="card"><h3>Rates, prices and pay (1998 = 100)</h3><div class="chart"><canvas id="c_welf"></canvas></div>
@@ -447,7 +460,7 @@ a{color:var(--accent)}
 <p class="note">Average weekly pay = compensation per employee / 52 (includes employer social contributions, so shares are understated).</p></div>
 </div>
 
-<h2>6. How Ireland compares</h2>
+<h2>9. How Ireland compares</h2>
 <p id="peers_text"></p>
 <div class="grid2">
 <div class="card"><h3>Household consumption per head (PPS)</h3><div class="chart"><canvas id="p_cons"></canvas></div></div>
@@ -457,20 +470,13 @@ a{color:var(--accent)}
 </div>
 <p class="note">Source: Eurostat. PPS adjusts for national price levels. Ireland's GDP-based ratios (tax take as % of GDP) are distorted and are not charted. The UK stops reporting around 2019/2020.</p>
 
-<h2>7. Where one person's tax goes</h2>
-<p>Follow a salary from left to right: what comes off in payroll taxes to leave your take-home pay, what goes in VAT when you spend it, and what all that tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
-<div class="card flow" id="flow"></div>
-<details class="notes"><summary>How this is worked out, and its limits</summary>
-<p class="note">A single PAYE employee with standard credits only. Income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and the 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (medium confidence). VAT is an estimate that assumes all take-home pay is spent, so it is an upper bound. Tax is split across spending areas in proportion to each area's share of total government spending that year (2025 uses 2024 shares). That is an illustration: no one's tax is earmarked for a particular service.</p>
-<p class="note" id="journey_note"></p></details>
-<div class="card"><h3>Income tax, USC and PRSI as a % of a EUR 100,000 salary</h3><div class="chart"><canvas id="c_journey"></canvas></div>
-<p class="note">Same buying power every year (2025 prices). VAT is not included in this line.</p></div>
-
-<h2>8. Scorecard</h2>
-<p>Each idea was tested against a criterion fixed in advance (shown in full). Verdicts follow mechanically from the data. They describe what moved together, not what caused what.</p>
+<h2 id="conclusions">10. Conclusions</h2>
+<div id="conclusions_body"></div>
+<h3>How each idea was tested</h3>
+<p>Before looking at the results, each idea was given a pass or fail test. The verdicts below follow mechanically from those tests, which have not been changed since. Where later data says more than a test measures, the card says so. They describe what moved together, not what caused what.</p>
 <div id="scorecard"></div>
 
-<h2>9. How this was made, and what is missing</h2>
+<h2>11. How this was made, and what is missing</h2>
 <div class="warn"><b>Read these limits before drawing conclusions.</b></div>
 <ul>
 <li><b>No housing cost series before 2005</b> (house prices) or 2008 (rents), so whether housing absorbed gains since 1995 cannot be tested directly; the 2012 to 2025 window is used.</li>
@@ -616,6 +622,7 @@ line('c_journey', {'Income tax, USC and PRSI (% of salary)': J.years.map((y,i)=>
 document.getElementById('journey_note').textContent = `Cross-check: the tax calculator matches Eurostat's published net earnings for a single person exactly for ${D.crosscheck.exact_years[0]} to ${D.crosscheck.exact_years.slice(-1)[0]} at every earnings level from 50% to 167% of the average wage. For 2024 and 2025 Eurostat's deductions are lower by up to ${D.crosscheck.gap_2024}% and ${D.crosscheck.gap_2025}% of gross, which matches the renters' tax credit (EUR750 and EUR1,000) not modelled here, plus a PRSI rate difference.`;
 __FLOW_JS__
 const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('conclusions_body').innerHTML = `<p class="answer">${esc(D.conclusions.answer)}</p><ol class="findings">${D.conclusions.findings.map(f=>`<li><b>${esc(f.title)}</b> ${esc(f.text)}</li>`).join('')}</ol><p class="note">${esc(D.conclusions.limit)}</p>`;
 document.getElementById('scorecard').innerHTML = D.scorecard.map(r=>`<div class="sc"><h3><span class="badge v-${r.verdict.replace(' ','-')}">${r.verdict.toUpperCase()}</span> &nbsp;${esc(r.id)}: ${esc(r.hypothesis)}</h3>
 <p>${esc(r.evidence)}</p>
 ${r.also_note?`<p class="small">${esc(r.also_note)}</p>`:''}
@@ -637,6 +644,7 @@ def build() -> Path:
     REPORT.mkdir(exist_ok=True)
     data = build_data()
     data["notes"] = chart_notes.build()
+    data["conclusions"] = conclusions.build()
     flow_js = (Path(__file__).resolve().parent / "static" / "tax_flow.js").read_text(encoding="utf-8")
     page = TEMPLATE.replace("__FLOW_JS__", flow_js).replace("__DATA__", json.dumps(data, ensure_ascii=False))
     out = REPORT / "index.html"

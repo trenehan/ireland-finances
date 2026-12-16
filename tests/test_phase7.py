@@ -172,3 +172,26 @@ def test_every_spending_area_has_a_breakdown_that_adds_up_in_every_year():
             assert abs(sum(shares) - 100) < 0.6, (name, y, sum(shares))
     sp = f["breakdowns"][f["functions"].index("Social protection")]
     assert sp["names"][0] == "Pensions and supports for older people"
+
+
+def test_tax_section_is_first_and_sections_are_numbered_in_order():
+    html = REPORT.read_text(encoding="utf-8")
+    heads = re.findall(r"<h2[^>]*>(\d+)\. ([^<]+)</h2>", html)
+    assert [int(n) for n, _ in heads] == list(range(1, 12))
+    assert heads[0][1].startswith("Where one person") and heads[9][1] == "Conclusions"
+
+
+def test_conclusions_wording_still_matches_the_data():
+    """The conclusions say things rose or fell; fail loudly if a data refresh makes that untrue."""
+    from irefin import conclusions
+
+    c = conclusions.build()
+    f = c["facts"]
+    assert len(c["findings"]) == 8 and all("{" not in x["text"] and "nan" not in x["text"].split() for x in c["findings"])
+    assert f["gdp_x"] > f["cons_x"] > 1 and f["median_x"] > 1 and f["gini_2025"] < f["gini_2003"] and f["median_pay_real_pct"] > 0
+    assert f["home_2013"] < f["home_1998"] < f["home_2025"] < f["home_2007"]
+    assert f["rent_median_2025"] > f["rent_median_2011"] and f["renter"] > f["owner"]
+    assert min(f["health_insurance"], f["gas"], f["electricity"]) > 1 > max(f["food"], f["childcare"])
+    assert f["health_x"] > 1 and f["beds_to"] < f["beds_from"] and f["ip_to"] > f["ip_from"] and f["op_to"] > f["op_from"]
+    assert f["arop_2025"] < f["arop_2006"] and f["dep_2025"] >= f["dep_2006"]
+    assert f["tax_2025"] > f["tax_2008"] and f["ct_2025"] > f["ct_2014"]
