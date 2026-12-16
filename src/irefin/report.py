@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import chart_notes
 from .phase1 import PROCESSED
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -214,6 +215,14 @@ p,li{max-width:75ch}
 .chart{position:relative;height:320px}
 .chart.tall{height:420px}
 .note{color:var(--mute);font-size:.88rem;margin:6px 0 0}
+.notes{margin:10px 0 0;font-size:.88rem}
+.notes summary{font-weight:600}
+.notes ol{list-style:none;margin:10px 0 0;padding:0}
+.notes li{position:relative;padding:0 0 10px 30px;max-width:80ch}
+.notes .n{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+#tip{position:fixed;z-index:50;display:none;max-width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:.84rem;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#tip b{display:block;margin-bottom:3px}
+#tip.pinned{pointer-events:auto}
 .callouts{list-style:none;margin:12px 0 0;padding:0;counter-reset:c}
 .callouts li{position:relative;padding:0 0 10px 34px;font-size:.92rem;max-width:80ch}
 .callouts li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
@@ -353,6 +362,64 @@ const css = getComputedStyle(document.documentElement);
 const INK = css.getPropertyValue('--ink').trim(), MUTE = css.getPropertyValue('--mute').trim(), LINE = css.getPropertyValue('--line').trim();
 const PAL = ['#2a6fdb','#e07b00','#1b9e77','#c0397f','#7d8597','#8c5bd1','#b5a000','#2aa9c8','#d1493f'];
 Chart.defaults.color = MUTE; Chart.defaults.borderColor = LINE; Chart.defaults.font.family = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+// Numbered markers on standout points. Hover (or tap) a marker for the explanation; D.notes is built by chart_notes.py.
+const tip = document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+let pinned = false;
+const escHtml = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const srcLink = n => n.src ? ` <a href="${escHtml(n.src[1])}" target="_blank" rel="noopener">Source: ${escHtml(n.src[0])}</a>` : '';
+function showTip(n, cx, cy){
+  tip.innerHTML = `<b>${escHtml(n.title)}</b>${escHtml(n.text)}${srcLink(n)}`;
+  tip.style.display='block'; tip.classList.toggle('pinned', pinned);
+  const w=tip.offsetWidth, h=tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(cx-w/2, innerWidth-w-8))+'px';
+  tip.style.top = (cy+18+h < innerHeight ? cy+18 : Math.max(8, cy-h-18))+'px';
+}
+function hideTip(){ pinned=false; tip.style.display='none'; tip.classList.remove('pinned'); }
+document.addEventListener('pointerdown', e=>{ if(pinned && !tip.contains(e.target) && e.target.tagName!=='CANVAS') hideTip(); });
+addEventListener('scroll', ()=>{ if(!pinned) tip.style.display='none'; }, {passive:true});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') hideTip(); });
+function noteAnchor(chart, n){
+  const {x,y} = chart.scales;
+  if(chart.config.type==='line'){
+    const i = chart.data.datasets.findIndex(d=>d.label===n.series);
+    if(i<0 || !chart.isDatasetVisible(i)) return null;
+    const p = chart.data.datasets[i].data.find(q=>q.x===n.x);
+    return p ? [x.getPixelForValue(p.x), y.getPixelForValue(p.y)] : null;
+  }
+  const i = chart.data.labels.indexOf(n.x); if(i<0) return null;
+  if(chart.options.indexAxis==='y') return [x.getPixelForValue(chart.data.datasets[0].data[i]), y.getPixelForValue(i)];
+  let top = 0; chart.data.datasets.forEach((d,k)=>{ if(chart.isDatasetVisible(k)) top += d.data[i]; });
+  return [x.getPixelForValue(i), y.getPixelForValue(top)];
+}
+Chart.register({id:'notes',
+  afterDatasetsDraw(chart){
+    const list = (D.notes||{})[chart.canvas.id]; if(!list) return;
+    const {ctx, chartArea:a} = chart, ACC = css.getPropertyValue('--accent').trim();
+    const horizontal = chart.options.indexAxis==='y';
+    chart.$marks = [];
+    ctx.save();
+    list.forEach((n,k)=>{
+      const p = noteAnchor(chart, n); if(!p) return;
+      let bx = p[0], by = p[1];
+      if(horizontal){ bx = p[0]-16; }
+      else { by = p[1]-24; if(by < a.top+10) by = p[1]+26; bx = Math.max(a.left+10, Math.min(bx, a.right-10));
+        ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(bx,by); ctx.strokeStyle=ACC; ctx.lineWidth=1.25; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p[0],p[1],3.5,0,7); ctx.fillStyle=ACC; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(bx,by,10,0,7); ctx.fillStyle=ACC; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle='#fff'; ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.font='bold 11px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(k+1), bx, by+0.5);
+      chart.$marks.push({x:bx, y:by, n});
+    });
+    ctx.restore();
+  },
+  afterInit(chart){
+    if(!(D.notes||{})[chart.canvas.id]) return;
+    const c = chart.canvas;
+    const hit = e => { const r=c.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top; return (chart.$marks||[]).find(m=>Math.hypot(m.x-px,m.y-py) < (e.pointerType==='touch'?22:14)); };
+    c.addEventListener('pointermove', e=>{ if(pinned || e.pointerType==='touch') return; const m=hit(e); c.style.cursor = m?'pointer':''; if(m) showTip(m.n, e.clientX, e.clientY); else tip.style.display='none'; });
+    c.addEventListener('pointerleave', ()=>{ if(!pinned) tip.style.display='none'; });
+    c.addEventListener('click', e=>{ const m=hit(e); if(m){ pinned=true; showTip(m.n, e.clientX, e.clientY); } else hideTip(); });
+  }
+});
 const opts = (extra={}) => Object.assign({responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false,axis:'x'},plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{type:'linear',ticks:{callback:v=>String(v)},grid:{display:false}},y:{beginAtZero:false}}},extra);
 const line = (id, series, o={}) => new Chart(document.getElementById(id), {type:'line',data:{datasets:Object.entries(series).map(([n,pts],i)=>({label:n,data:pts.map(p=>({x:p[0],y:p[1]})),borderColor:PAL[i%PAL.length],backgroundColor:PAL[i%PAL.length],borderWidth:n==='Ireland'?3:2,pointRadius:0,tension:.15,spanGaps:false}))},options:opts(o)});
 const fmt = n => n.toLocaleString('en-IE',{maximumFractionDigits:0});
@@ -430,6 +497,13 @@ document.getElementById('scorecard').innerHTML = D.scorecard.map(r=>`<div class=
 <p>${esc(r.evidence)}</p>
 ${r.also_note?`<p class="small">${esc(r.also_note)}</p>`:''}
 <details><summary>Criterion set in advance, and what would change the verdict</summary><p class="small"><b>Criterion:</b> ${esc(r.criterion)}</p><p class="small"><b>Would change it:</b> ${esc(r.would_change)}</p><p class="small"><b>Data:</b> ${esc(r.data)}</p></details></div>`).join('');
+for(const [id, list] of Object.entries(D.notes||{})){
+  const box = document.getElementById(id).closest('.chart');
+  const el = document.createElement('details'); el.className='notes';
+  el.innerHTML = `<summary>What explains ${list.length>1?'the standout movements ('+list.length+')':'the standout movement'}</summary><ol>`
+    + list.map((n,k)=>`<li><span class="n">${k+1}</span><b>${escHtml(String(n.x))}: ${escHtml(n.title)}.</b> ${escHtml(n.text)}${srcLink(n)}</li>`).join('') + '</ol>';
+  box.after(el);
+}
 </script>
 </body>
 </html>
@@ -439,6 +513,7 @@ ${r.also_note?`<p class="small">${esc(r.also_note)}</p>`:''}
 def build() -> Path:
     REPORT.mkdir(exist_ok=True)
     data = build_data()
+    data["notes"] = chart_notes.build()
     page = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
     out = REPORT / "index.html"
     out.write_text(page, encoding="utf-8")

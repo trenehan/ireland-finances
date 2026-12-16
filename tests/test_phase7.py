@@ -106,3 +106,40 @@ def test_graph_one_callouts_and_explanations_are_computed_and_sourced():
     mult = g.loc[2025, "gva_mne_dominated_sectors"] / g.loc[2013, "gva_mne_dominated_sectors"]
     assert f"grew {mult:.1f} times" in ex  # the number in the text is the number in the data
     assert d["gva"]["years"] == list(range(2013, 2026)) and html.count("c_gva") >= 2
+
+
+def test_chart_notes_all_anchor_to_a_real_chart_and_year():
+    html = REPORT.read_text(encoding="utf-8")
+    d = json.loads(re.search(r"const D = (\{.*?\});\nconst css", html, re.S).group(1))
+    notes = d["notes"]
+    for canvas in notes:
+        assert f'<canvas id="{canvas}"' in html, canvas
+    # line charts: the named series must exist and contain the anchored year
+    lines = {
+        "c_gov": d["gov"], "c_ct": {"Corporation tax share": d["ct_share"]}, "c_ct10": d["ct_top10_share"],
+        "c_p2e": d["afford_long"], "c_rent": {"Dublin": d["rent_dublin_pct_earnings"]}, "c_mort": d["mortgage_payment"],
+        "c_wip": d["wait_ipdc"], "c_wop": d["wait_op"], "c_pov": d["poverty"], "c_ten": d["arop_tenure"],
+        "c_welf": d["welfare"], "c_wshare": d["welfare_share"],
+        "p_cons": d["peers"]["household_consumption_pps_per_head"], "p_price": d["peers"]["price_level_household_consumption_eu27_100"],
+        "p_arop": d["peers"]["arop_rate_pct"], "p_inc": d["peers"]["median_equiv_income_pps"],
+    }
+    bars = {
+        "c_ctt": d["ct_tiers"]["years"], "c_cto": d["ct_ownership"]["years"], "c_gva": d["gva"]["years"],
+        "c_journey": d["journey"]["years"], "c_costs": [r[0] for r in d["costs_vs_wages"]],
+    }
+    assert set(notes) == set(lines) | set(bars)
+    for canvas, series in lines.items():
+        for n in notes[canvas]:
+            assert n["x"] in [p[0] for p in series[n["series"]]], (canvas, n["title"])
+    for canvas, labels in bars.items():
+        for n in notes[canvas]:
+            assert n["x"] in labels, (canvas, n["title"])
+
+
+def test_the_2010_spike_is_explained_and_sourced():
+    from irefin import chart_notes
+
+    note = next(n for n in chart_notes.build()["c_gov"] if n["x"] == 2010)
+    a = pd.read_csv(P / "gov_accounts.csv").set_index("year")
+    assert f"{a.loc[2010, 'exp_capital_transfers'] / 1000:.1f}bn" in note["text"]
+    assert "30.85bn" in note["text"] and "oireachtas.ie" in note["src"][1]
