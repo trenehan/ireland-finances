@@ -76,3 +76,12 @@ def test_page_is_built_and_engine_copy_is_identical():
     d = json.loads(re.search(r"const D = (\{.*?\});\nconst E", html, re.S).group(1))
     assert "rules" in d and "2025" in d["rules"]
     assert "q.total_direct/gross*0" not in html  # leftover from an earlier draft
+
+
+def test_tool_nav_links_point_at_real_report_sections():
+    html = tool.build()[0].read_text(encoding="utf-8")
+    report = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    anchors = re.findall(r'href="index.html#([^"]+)"', html)
+    assert len(anchors) == 11
+    for a in anchors:
+        assert f'<h2 id="{a}"' in report, a

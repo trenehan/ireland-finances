@@ -11,7 +11,53 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:980px;margin:0 auto;padding:0 16px 64px}
-h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:36px 0 6px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+h2,#top{scroll-margin-top:64px}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1360px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;gap:16px;position:relative}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem;white-space:nowrap}
+.flag{display:flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.flag b{flex:1;background:#169b62}.flag b:nth-child(2){background:#fff}.flag b:nth-child(3){background:#ff883e}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{color:var(--mute);text-decoration:none;font-size:.82rem;padding:6px 8px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:var(--card)}
+.nav-links a[aria-current]{color:#fff;background:#137a4f}
+.nav-btn{display:none;margin-left:auto;font:inherit;font-size:.85rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.nav-btn::after{content:"";display:inline-block;width:6px;height:6px;margin-left:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+@media (max-width:1279px){
+  .nav-btn{display:block}
+  .nav-links{display:none;position:absolute;top:48px;right:12px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);min-width:220px;max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:.92rem;padding:10px 12px;border-radius:9px}
+}
+.hero{color:#f2f7f4;background:radial-gradient(900px 420px at 88% -10%,rgba(255,136,62,.22),transparent 65%),radial-gradient(900px 500px at 0% 110%,rgba(22,155,98,.35),transparent 65%),linear-gradient(135deg,#0a2a20,#0d1b22 70%);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#169b62 33.3%,#fff 33.3% 66.6%,#ff883e 66.6%) 1}
+.hero-in{max-width:1200px;margin:0 auto;padding:56px 20px 52px;display:grid;grid-template-columns:1.08fr 1fr;gap:40px;align-items:center}
+.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600;color:#6fdcae}
+.hero h1 em{font-style:normal;color:#ff9d5c}
+.hero p.lede{color:#c4d3cc;font-size:1.08rem;max-width:54ch;margin:0 0 24px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;color:#f2f7f4;border:1px solid rgba(255,255,255,.28);transition:background .15s,transform .15s}
+.btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+.btn.primary{background:#169b62;border-color:#169b62}
+.btn.primary:hover{background:#1bb071}
+.hero-small{margin:22px 0 0;font-size:.78rem;color:#8fa59b;max-width:58ch}
+.hero-art{margin:0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:18px 18px 10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hero-art .draw{animation:none;stroke-dashoffset:0}}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr;padding:36px 16px;gap:28px}}
+.hero-art.ring{display:flex;gap:22px;align-items:center;padding:22px}
+.hero-art.ring svg{width:46%;max-width:230px;flex:none}
+.ring-key{flex:1;min-width:0;font-size:.84rem}
+.ring-key div{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.ring-key div:last-child{border:0}
+.ring-key i{width:10px;height:10px;border-radius:3px;flex:none}
+.ring-key span{color:#c4d3cc}
+.ring-key b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.hero-art.ring{flex-direction:column}.hero-art.ring svg{width:70%}.ring-key{width:100%;flex:none}}
 h2{font-size:1.25rem;margin:34px 0 6px}
 p,li{max-width:72ch}
 .lede{color:var(--mute)}
@@ -36,12 +82,30 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><i class="flag" aria-hidden="true"><b></b><b></b><b></b></i>Ireland&rsquo;s Finances</a>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-links"><span>Sections</span></button>
+    <div class="nav-links" id="nav-links"><a href="index.html#s1">Your tax</a><a href="index.html#s2">GDP</a><a href="index.html#s3">Government</a><a href="index.html#s4">Costs</a><a href="index.html#s5">Housing</a><a href="index.html#s6">Hospitals</a><a href="index.html#s7">Poverty</a><a href="index.html#s8">Welfare</a><a href="index.html#s9">Europe</a><a href="index.html#conclusions">Conclusions</a><a href="index.html#s11">Method</a></div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">Salary calculator &middot; 1995 to today</p>
+      <h1>Your pay and tax, <em>then and now</em></h1>
+      <p class="lede">Enter a salary and see how Irish tax treats it in any year since 1995, what it buys today, and how your pay compares with other employees.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#calc">Enter your salary</a>
+        <a class="btn" href="index.html">Read the full report</a>
+      </div>
+      <p class="hero-small">Calculated in your browser from Revenue, CSO and Eurostat data. Nothing you type is sent anywhere.</p>
+    </div>
+    <figure class="hero-art ring" id="hero_art"></figure>
+  </div>
+</header>
 <main>
-<h1>Your pay and tax, then and now</h1>
-<p class="lede">Enter a salary and see how Irish tax treats it in any year from 1995, what is left after tax, what that is worth in today's money, and how your pay compares with other employees. Everything is calculated in your browser from public data (Revenue, CSO, Eurostat); nothing you type is sent anywhere.</p>
-<p class="note"><a href="index.html">Back to the full report</a></p>
-
-<div class="card">
+<div class="card" id="calc" style="margin-top:28px;scroll-margin-top:64px">
 <form id="f" onsubmit="return false">
   <div><label for="salary">Gross salary per year (EUR)</label><input id="salary" type="number" min="0" step="500" value="100000"></div>
   <div><label for="year">In the euros of the year</label><select id="year"></select></div>
@@ -124,6 +188,8 @@ function update(){
   ];
   $('stats').innerHTML = stats.map(s=>`<div class="stat"><span>${s[0]}</span><div class="big" style="font-size:1.35rem">${s[1]}</div><span>${s[2]}</span></div>`).join('');
 
+  ring(gross, y, parts_(r, net, vat, y));
+
   // breakdown bar
   const parts = r.complete ? [['Take-home after VAT', net-(vat||0)],['Estimated VAT', vat||0],['Income tax', r.income_tax],[y>=2011?'USC':'Levies', (r.usc||0)+r.levies],['PRSI', r.prsi]] : [['Take-home (after income tax only)', net],['Income tax', r.income_tax]];
   if(chBreak) chBreak.destroy();
@@ -172,6 +238,24 @@ function update(){
   if(!hh) hh = '<p>No housing data for this year.</p>';
   $('housing').innerHTML = hh + `<p class="note">${tenure==='rent'?'As a renter, rent is the figure to watch.':tenure==='mortgage'?'With a mortgage, the repayment figure is the guide; your own rate and loan will differ.':'Owning outright, housing costs fall away apart from upkeep and property tax.'} Prices before 2005 are estimates and the earnings basis is your take-home pay, not household income.</p>`;
 }
+function parts_(r, net, vat, y){
+  return r.complete ? [['Left after VAT', net-(vat||0), '#1b9e77'],['VAT (estimate)', vat||0, '#e05a9c'],['Income tax', r.income_tax, '#4d8df0'],[y>=2011?'USC':'Levies', (r.usc||0)+r.levies, '#f29a2e'],['PRSI', r.prsi, '#a77be6']]
+                    : [['After income tax', net, '#1b9e77'],['Income tax', r.income_tax, '#4d8df0']];
+}
+// header graphic: where the entered salary goes, redrawn as the inputs change
+function ring(gross, y, parts){
+  const R=80, C=2*Math.PI*R; let off=0, o=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="26"/>`;
+  if(gross>0) parts.forEach(p=>{ const len=Math.max(0,p[1])/gross*C; o+=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${p[2]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`; off+=len; });
+  o+=`<text x="100" y="96" text-anchor="middle" fill="#f2f7f4" font-size="${gross>=1e6?22:27}" font-weight="750">\u20ac${fmt(gross)}</text><text x="100" y="118" text-anchor="middle" fill="#8fa59b" font-size="12">salary in ${y}</text>`;
+  $('hero_art').innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Where a salary of ${fmt(gross)} euro goes in ${y}">${o}</svg><div class="ring-key">${parts.map(p=>`<div><i style="background:${p[2]}"></i><span>${p[0]}</span><b>\u20ac${fmt(p[1])}</b></div>`).join('')}</div>`;
+}
+(()=>{
+  const box=$('nav-links'), btn=document.querySelector('.nav-btn');
+  const close=()=>{ box.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click', e=>{ e.stopPropagation(); btn.setAttribute('aria-expanded', String(box.classList.toggle('open'))); });
+  document.addEventListener('click', e=>{ if(!box.contains(e.target)) close(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
+})();
 ['salary','year','mode','tenure','spend'].forEach(id=>$(id).addEventListener('input',update));
 update();
 </script>

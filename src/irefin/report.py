@@ -434,7 +434,7 @@ a{color:var(--accent)}
 </header>
 <main>
 
-<h2>1. Where one person's tax goes</h2>
+<h2 id="s1">1. Where one person's tax goes</h2>
 <p>Follow a salary from left to right: what comes off in payroll taxes to leave your take-home pay, what goes in VAT when you spend it, and what all that tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
 <div class="card flow" id="flow"></div>
 <details class="notes"><summary>How this is worked out, and its limits</summary>
@@ -445,7 +445,7 @@ a{color:var(--accent)}
 
 <div class="tiles" id="tiles"></div>
 
-<h2>2. "Rich on paper"</h2>
+<h2 id="s2">2. "Rich on paper"</h2>
 <p>Real (2025 prices) per-head measures, 1995 = 100. GDP per head is inflated by multinational activity; the household-side measures are what people actually have to spend.</p>
 <div class="card"><div class="chart"><canvas id="c_index"></canvas></div>
 <ol id="idx_callouts" class="callouts"></ol>
@@ -454,7 +454,7 @@ a{color:var(--accent)}
 <p class="note">Source: CSO quarterly national accounts, gross value added for sectors dominated by foreign-owned multinational enterprises and for all other sectors; annual sums. Current prices, so inflation is included in both.</p>
 <p class="note">Sources: CSO national accounts, population and CPI; CSO household accounts; Eurostat EU-SILC/ECHP for median income (1995 to 2001 is a different survey, 2002 is missing).</p></div>
 
-<h2>3. Government income and spending</h2>
+<h2 id="s3">3. Government income and spending</h2>
 <div class="grid2">
 <div class="card"><h3>Per head, real (EUR, 2025 prices)</h3><div class="chart"><canvas id="c_gov"></canvas></div>
 <p class="note">2009 and 2010 include one-off bank-rescue transfers. Source: CSO general government accounts.</p></div>
@@ -474,11 +474,11 @@ a{color:var(--accent)}
 </div>
 <p class="note" id="ct_note"></p>
 
-<h2>4. Costs against pay</h2>
+<h2 id="s4">4. Costs against pay</h2>
 <div class="card"><h3>Price rise 2008 to 2025 relative to average earnings (1.0 = same as earnings)</h3><div class="chart tall"><canvas id="c_costs"></canvas></div>
 <p class="note" id="costs_note"></p></div>
 
-<h2>5. Housing</h2>
+<h2 id="s5">5. Housing</h2>
 <div class="grid2">
 <div class="card"><h3>Median house price / annual pay</h3><div class="chart"><canvas id="c_p2e"></canvas></div>
 <p class="note">Prices before 2005 are ESTIMATED (CSO average-price growth anchored to 2005); 2005 to 2009 are back-cast from the price index. The earnings survey changes in 2006/2008, so the compensation series is the consistent one.</p></div>
@@ -490,7 +490,7 @@ a{color:var(--accent)}
 <p class="note">Repayment on a mortgage of 90% of the median price over 30 years at the prevailing variable rate (building societies to 2007, Central Bank after). Illustrative: ignores deposits, fixed rates and lending rules. Rate data end in 2023.</p></div>
 </div>
 
-<h2>6. Hospital waiting lists</h2>
+<h2 id="s6">6. Hospital waiting lists</h2>
 <div class="grid2">
 <div class="card"><h3>Inpatient and day-case list</h3><div class="chart"><canvas id="c_wip"></canvas></div>
 <p class="note">NTPF open data, last snapshot of each year (2026: latest, November). Per 1,000 residents (CSO population).</p></div>
@@ -498,7 +498,7 @@ a{color:var(--accent)}
 <p class="note">Outpatient data start in 2018 in the files available. Waiting over 12 months is shown on the same axis as a percentage.</p></div>
 </div>
 
-<h2>7. Poverty and inequality</h2>
+<h2 id="s7">7. Poverty and inequality</h2>
 <div class="grid2">
 <div class="card"><h3>Poverty and deprivation (% of people)</h3><div class="chart"><canvas id="c_pov"></canvas></div>
 <p class="note">At-risk-of-poverty is relative to median income; consistent poverty and enforced deprivation are about lacking essentials. 1995 to 2001 is Eurostat ECHP.</p></div>
@@ -506,7 +506,7 @@ a{color:var(--accent)}
 <p class="note">CSO SILC; 2004 to 2019 and 2020 onward are separate publications.</p></div>
 </div>
 
-<h2>8. Welfare payments against prices and pay</h2>
+<h2 id="s8">8. Welfare payments against prices and pay</h2>
 <p>Weekly personal rates of the State Pension (Contributory) and Jobseeker's Allowance (long-term unemployment payment), 1998 = 100, against consumer prices and average pay per employee. This is descriptive: no test or verdict is attached.</p>
 <div class="grid2">
 <div class="card"><h3>Rates, prices and pay (1998 = 100)</h3><div class="chart"><canvas id="c_welf"></canvas></div>
@@ -515,7 +515,7 @@ a{color:var(--accent)}
 <p class="note">Average weekly pay = compensation per employee / 52 (includes employer social contributions, so shares are understated).</p></div>
 </div>
 
-<h2>9. How Ireland compares</h2>
+<h2 id="s9">9. How Ireland compares</h2>
 <p id="peers_text"></p>
 <div class="grid2">
 <div class="card"><h3>Household consumption per head (PPS)</h3><div class="chart"><canvas id="p_cons"></canvas></div></div>
@@ -531,7 +531,7 @@ a{color:var(--accent)}
 <p>Before looking at the results, each idea was given a pass or fail test. The verdicts below follow mechanically from those tests, which have not been changed since. Where later data says more than a test measures, the card says so. They describe what moved together, not what caused what.</p>
 <div id="scorecard"></div>
 
-<h2>11. How this was made, and what is missing</h2>
+<h2 id="s11">11. How this was made, and what is missing</h2>
 <div class="warn"><b>Read these limits before drawing conclusions.</b></div>
 <ul>
 <li><b>No housing cost series before 2005</b> (house prices) or 2008 (rents), so whether housing absorbed gains since 1995 cannot be tested directly; the 2012 to 2025 window is used.</li>
