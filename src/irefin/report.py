@@ -184,6 +184,22 @@ def build_data() -> dict:
     a = a[(a["scenario"] == "real_100000") & (a["year"] == 2025)].sort_values("euro", ascending=False)
     d["allocation_2025"] = [[r["function"], round(float(r["euro"]), 0), round(float(r["share_of_spending_pct"]), 1)] for _, r in a.iterrows()]
     d["allocation_shares_year"] = int(a["shares_year_used"].iloc[0])
+    order = list(a["function"])  # spending areas, largest first in 2025; kept fixed so the diagram animates smoothly
+    al = _r("tax_allocation")
+    al = al[al["scenario"] == "real_100000"]
+    shares = al.pivot(index="year", columns="function", values="share_of_spending_pct")[order].fillna(0)
+    d["flow"] = {
+        "functions": order,
+        "years": [int(y) for y in shares.index],
+        "shares": {int(y): [round(float(v), 3) for v in r_] for y, r_ in shares.iterrows()},
+        "shares_year": {int(y): int(v) for y, v in al.groupby("year")["shares_year_used"].first().items()},
+        "salaries": {},
+    }
+    for sal in (30_000, 50_000, 100_000, 150_000):
+        q = j[(j["scenario"] == f"real_{sal}") & (j["coverage"] == "complete")].set_index("year")
+        kk = k.reindex(q.index)
+        parts = pd.DataFrame({"it": q["income_tax"], "usc": q["usc"] + q["levies"].fillna(0), "prsi": q["prsi"], "vat": q["vat_estimate"], "keep": q["net_pay"] - q["vat_estimate"]}).mul(kk, axis=0)
+        d["flow"]["salaries"][sal] = {int(y): [round(float(v), 1) for v in r_] for y, r_ in parts.iterrows()}
     row25 = c[c["year"] == 2025].iloc[0]
     d["tax2025"] = {k_: round(float(row25[k_]), 0) for k_ in ["income_tax", "usc", "prsi", "vat_estimate", "net_pay"]}
     s = _r("scorecard")
@@ -249,6 +265,35 @@ summary{cursor:pointer;color:var(--accent)}
 .small{font-size:.86rem;color:var(--mute)}
 .warn{border-left:4px solid var(--mix);padding:6px 12px;background:var(--card);margin:12px 0}
 a{color:var(--accent)}
+.flow{padding:18px}
+.fl-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.flow button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.flow button:hover{border-color:var(--accent)}
+.fl-chips{display:flex;gap:6px;flex-wrap:wrap}
+.flow .fl-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.fl-time{display:flex;gap:12px;align-items:center;flex:1 1 280px}
+.fl-time input{flex:1;min-width:90px;accent-color:var(--accent)}
+.fl-time output{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.fl-head{margin:16px 0 4px;font-size:1.02rem}
+.fl-draw svg{display:block;width:100%;height:auto}
+.fl-link{opacity:.42;transition:opacity .15s}
+.fl-link:hover{opacity:.78}
+.fl-t{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.fl-b{font-size:15px;fill:var(--mute)}
+.fl-big{font-size:22px;font-weight:700}
+.fl-huge{font-size:38px;font-weight:800;fill:#1b9e77}
+.fl-m{font-size:15px;fill:var(--mute)}
+.fl-s{font-size:12.5px}
+.fl-v{font-size:11.5px;fill:var(--mute)}
+.fl-info{min-height:2.8em;margin-top:6px;color:var(--mute);font-size:.88rem}
+.fl-draw h4{margin:18px 0 8px;font-size:.95rem}
+.fl-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.fl-row{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:.9rem}
+.fl-row b{margin-left:auto;font-variant-numeric:tabular-nums}
+.fl-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.fl-fn{margin-bottom:6px}
+.fl-track{height:8px;border-radius:99px;background:var(--bg);overflow:hidden}
+.fl-track i{display:block;height:100%;border-radius:99px}
 @media print{.chart{height:260px}}
 </style>
 </head>
@@ -342,11 +387,13 @@ a{color:var(--accent)}
 <p class="note">Source: Eurostat. PPS adjusts for national price levels. Ireland's GDP-based ratios (tax take as % of GDP) are distorted and are not charted. The UK stops reporting around 2019/2020.</p>
 
 <h2>7. Where one person's tax goes</h2>
-<p>A single PAYE employee on a salary with the same buying power as EUR100,000 in 2025, with standard credits only. Complete figures run from 2001: income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (flagged medium confidence). Years before 2001 are income tax only. VAT is an estimate that assumes all net pay is spent, so it is an upper bound.</p>
-<div class="card"><div class="chart tall"><canvas id="c_journey"></canvas></div>
-<p class="note" id="journey_note"></p></div>
-<div class="card"><h3>Where those euro go (2025)</h3><div id="alloc"></div>
-<p class="note" id="alloc_note"></p></div>
+<p>Follow a salary from left to right: what is taken in tax, what is left, and what the tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
+<div class="card flow" id="flow"></div>
+<details class="notes"><summary>How this is worked out, and its limits</summary>
+<p class="note">A single PAYE employee with standard credits only. Income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and the 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (medium confidence). VAT is an estimate that assumes all take-home pay is spent, so it is an upper bound. Tax is split across spending areas in proportion to each area's share of total government spending that year (2025 uses 2024 shares). That is an illustration: no one's tax is earmarked for a particular service.</p>
+<p class="note" id="journey_note"></p></details>
+<div class="card"><h3>Income tax, USC and PRSI as a % of a EUR 100,000 salary</h3><div class="chart"><canvas id="c_journey"></canvas></div>
+<p class="note">Same buying power every year (2025 prices). VAT is not included in this line.</p></div>
 
 <h2>8. Scorecard</h2>
 <p>Each idea was tested against a criterion fixed in advance (shown in full). Verdicts follow mechanically from the data. They describe what moved together, not what caused what.</p>
@@ -494,15 +541,9 @@ line('p_arop', P.arop_rate_pct,{scales:{x:{type:'linear',grid:{display:false}},y
 document.getElementById('peers_text').textContent = `In ${D.level_note.year}, Ireland's household consumption per head (PPS) is ${fmt(P.household_consumption_pps_per_head.Ireland.slice(-1)[0][1])}, against ${fmt(D.level_note.ireland_1995)} in 1995 when it was at the EU average. No EU member state is now as low as Ireland was in 1995: the lowest are ${D.level_note.lowest_eu.map(c=>c[0]+' ('+fmt(c[1])+')').join(' and ')}, about ${D.level_note.lowest_eu_ratio}x Ireland's 1995 level. Ireland's price level for household consumption rose from ${P.price_level_household_consumption_eu27_100.Ireland[0][1]} (EU27 = 100) to ${P.price_level_household_consumption_eu27_100.Ireland.slice(-1)[0][1]}.`;
 
 const J = D.journey;
-new Chart(document.getElementById('c_journey'),{type:'bar',data:{labels:J.years,datasets:[
- {label:'Left after tax and estimated VAT',data:J.left_after_vat,backgroundColor:PAL[2]},{label:'Income tax',data:J.income_tax,backgroundColor:PAL[0]},{label:'USC (2011 on) / health and income levies (2001-2010)',data:J.usc,backgroundColor:PAL[1]},{label:'PRSI',data:J.prsi,backgroundColor:PAL[5]},{label:'Estimated VAT, paid from net pay (upper bound)',data:J.vat_estimate,backgroundColor:PAL[3]}]},
- options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,title:{display:true,text:'EUR, 2025 prices'}}}}});
-const t=D.tax2025;
-document.getElementById('journey_note').textContent = `2025: EUR 100,000 gross becomes EUR ${fmt(t.net_pay)} net after EUR ${fmt(t.income_tax)} income tax, EUR ${fmt(t.usc)} USC and EUR ${fmt(t.prsi)} PRSI. Direct tax was ${J.direct_pct[0]}% of gross in ${J.years[0]} and ${J.direct_pct.slice(-1)[0]}% in ${J.years.slice(-1)[0]}. Each bar adds up to the salary: income tax, USC and PRSI come out first, then estimated VAT is paid from what is left (assuming all of it is spent), and the rest is what remains. VAT is an upper-bound estimate.`;
-document.getElementById('journey_note').textContent += ` Cross-check: the tax calculator matches Eurostat's published net earnings for a single person exactly for ${D.crosscheck.exact_years[0]} to ${D.crosscheck.exact_years.slice(-1)[0]} at every earnings level from 50% to 167% of the average wage. For 2024 and 2025 Eurostat's deductions are lower by up to ${D.crosscheck.gap_2024}% and ${D.crosscheck.gap_2025}% of gross, which matches the renters' tax credit (EUR750 and EUR1,000) not modelled here, plus a PRSI rate difference.`;
-document.getElementById('alloc').innerHTML = '<table><tr><th>Function</th><th>EUR</th><th>Share of spending</th></tr>'+D.allocation_2025.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${r[2]}%</td></tr>`).join('')+'</table>';
-document.getElementById('alloc_note').textContent = `Total direct tax plus estimated VAT, spread in proportion to each function's share of government spending (${D.allocation_shares_year} shares, latest available). This is an illustration, not earmarking.`;
-
+line('c_journey', {'Income tax, USC and PRSI (% of salary)': J.years.map((y,i)=>[y, J.direct_pct[i]])}, {plugins:{legend:{display:false}},scales:{x:{type:'linear',min:2001,max:2025,grid:{display:false},ticks:{callback:v=>String(v)}},y:{suggestedMin:25,suggestedMax:42,title:{display:true,text:'% of salary'}}}});
+document.getElementById('journey_note').textContent = `Cross-check: the tax calculator matches Eurostat's published net earnings for a single person exactly for ${D.crosscheck.exact_years[0]} to ${D.crosscheck.exact_years.slice(-1)[0]} at every earnings level from 50% to 167% of the average wage. For 2024 and 2025 Eurostat's deductions are lower by up to ${D.crosscheck.gap_2024}% and ${D.crosscheck.gap_2025}% of gross, which matches the renters' tax credit (EUR750 and EUR1,000) not modelled here, plus a PRSI rate difference.`;
+__FLOW_JS__
 const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 document.getElementById('scorecard').innerHTML = D.scorecard.map(r=>`<div class="sc"><h3><span class="badge v-${r.verdict.replace(' ','-')}">${r.verdict.toUpperCase()}</span> &nbsp;${esc(r.id)}: ${esc(r.hypothesis)}</h3>
 <p>${esc(r.evidence)}</p>
@@ -525,7 +566,8 @@ def build() -> Path:
     REPORT.mkdir(exist_ok=True)
     data = build_data()
     data["notes"] = chart_notes.build()
-    page = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    flow_js = (Path(__file__).resolve().parent / "static" / "tax_flow.js").read_text(encoding="utf-8")
+    page = TEMPLATE.replace("__FLOW_JS__", flow_js).replace("__DATA__", json.dumps(data, ensure_ascii=False))
     out = REPORT / "index.html"
     out.write_text(page, encoding="utf-8")
     return out

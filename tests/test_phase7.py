@@ -122,10 +122,11 @@ def test_chart_notes_all_anchor_to_a_real_chart_and_year():
         "c_welf": d["welfare"], "c_wshare": d["welfare_share"],
         "p_cons": d["peers"]["household_consumption_pps_per_head"], "p_price": d["peers"]["price_level_household_consumption_eu27_100"],
         "p_arop": d["peers"]["arop_rate_pct"], "p_inc": d["peers"]["median_equiv_income_pps"],
+        "c_journey": {"Income tax, USC and PRSI (% of salary)": [[y] for y in d["journey"]["years"]]},
     }
     bars = {
         "c_ctt": d["ct_tiers"]["years"], "c_cto": d["ct_ownership"]["years"], "c_gva": d["gva"]["years"],
-        "c_journey": d["journey"]["years"], "c_costs": [r[0] for r in d["costs_vs_wages"]],
+        "c_costs": [r[0] for r in d["costs_vs_wages"]],
     }
     assert set(notes) == set(lines) | set(bars)
     for canvas, series in lines.items():
@@ -143,3 +144,18 @@ def test_the_2010_spike_is_explained_and_sourced():
     a = pd.read_csv(P / "gov_accounts.csv").set_index("year")
     assert f"{a.loc[2010, 'exp_capital_transfers'] / 1000:.1f}bn" in note["text"]
     assert "30.85bn" in note["text"] and "oireachtas.ie" in note["src"][1]
+
+
+def test_flow_diagram_data_adds_up_for_every_salary_and_year():
+    html = REPORT.read_text(encoding="utf-8")
+    assert "__FLOW_JS__" not in html and 'id="flow"' in html
+    f = json.loads(re.search(r"const D = (\{.*?\});\nconst css", html, re.S).group(1))["flow"]
+    assert f["years"] == list(range(2001, 2026)) and set(f["salaries"]) == {"30000", "50000", "100000", "150000"}
+    for sal, by_year in f["salaries"].items():
+        for y, parts in by_year.items():
+            assert abs(sum(parts) - int(sal)) < 2, (sal, y)  # taxes + what you keep = the salary
+            assert min(parts) >= 0, (sal, y)
+    for y, shares in f["shares"].items():
+        assert abs(sum(shares) - 100) < 0.05, y
+    bailout = f["functions"].index("Economic affairs")
+    assert f["shares"]["2010"][bailout] > 2 * f["shares"]["2009"][bailout]  # what the 2010 message in the diagram says

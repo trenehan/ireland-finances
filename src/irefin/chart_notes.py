@@ -192,8 +192,8 @@ def build() -> dict[str, list[dict]]:
     # --- tax journey
     j = pd.read_csv(PROCESSED / "tax_journey.csv")
     d = j[j["scenario"] == "real_100000"].set_index("year")["direct_tax_pct_gross"]
-    add("c_journey", 2009, "Emergency levies", f"An income levy was introduced and the health levy was doubled during 2009. Direct tax on this salary rose from {d[2008]:.1f}% of gross in 2008 to {d[2009]:.1f}%.", src="budget2011")
-    add("c_journey", 2011, "USC and Budget 2011", f"The Universal Social Charge replaced the income and health levies, tax credits and the standard rate band were cut by about 10%, and the PRSI ceiling was abolished. Direct tax on this salary reached {d[2011]:.1f}% of gross.", src="budget2011")
+    add("c_journey", 2009, "Emergency levies", f"An income levy was introduced and the health levy was doubled during 2009. Direct tax on this salary rose from {d[2008]:.1f}% of gross in 2008 to {d[2009]:.1f}%.", "Income tax, USC and PRSI (% of salary)", "budget2011")
+    add("c_journey", 2011, "USC and Budget 2011", f"The Universal Social Charge replaced the income and health levies, tax credits and the standard rate band were cut by about 10%, and the PRSI ceiling was abolished. Direct tax on this salary reached {d[2011]:.1f}% of gross.", "Income tax, USC and PRSI (% of salary)", "budget2011")
 
     for notes in out.values():
         notes.sort(key=lambda n: (isinstance(n["x"], str), n["x"]))
