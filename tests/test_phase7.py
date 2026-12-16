@@ -195,3 +195,10 @@ def test_conclusions_wording_still_matches_the_data():
     assert f["health_x"] > 1 and f["beds_to"] < f["beds_from"] and f["ip_to"] > f["ip_from"] and f["op_to"] > f["op_from"]
     assert f["arop_2025"] < f["arop_2006"] and f["dep_2025"] >= f["dep_2006"]
     assert f["tax_2025"] > f["tax_2008"] and f["ct_2025"] > f["ct_2014"]
+
+
+def test_header_and_navigation_cover_every_section():
+    html = REPORT.read_text(encoding="utf-8")
+    assert 'class="nav"' in html and 'id="hero_art"' in html and 'href="#conclusions"' in html
+    names = re.search(r"const names = \[(.*?)\];", html).group(1)
+    assert len(re.findall(r"'[^']+'", names)) == len(re.findall(r"<h2[^>]*>\d+\.", html)), "one nav label per section"

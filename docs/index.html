@@ -11,7 +11,44 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1040px;margin:0 auto;padding:0 16px 64px}
-h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:40px 0 8px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+h2,#top{scroll-margin-top:64px}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1360px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;gap:16px;position:relative}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem;white-space:nowrap}
+.flag{display:flex;width:24px;height:16px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.flag b{flex:1;background:#169b62}.flag b:nth-child(2){background:#fff}.flag b:nth-child(3){background:#ff883e}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{color:var(--mute);text-decoration:none;font-size:.82rem;padding:6px 8px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:var(--card)}
+.nav-links a[aria-current]{color:#fff;background:#137a4f}
+.nav-btn{display:none;margin-left:auto;font:inherit;font-size:.85rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.nav-btn::after{content:"";display:inline-block;width:6px;height:6px;margin-left:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+@media (max-width:1279px){
+  .nav-btn{display:block}
+  .nav-links{display:none;position:absolute;top:48px;right:12px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);min-width:220px;max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:.92rem;padding:10px 12px;border-radius:9px}
+}
+.hero{color:#f2f7f4;background:radial-gradient(900px 420px at 88% -10%,rgba(255,136,62,.22),transparent 65%),radial-gradient(900px 500px at 0% 110%,rgba(22,155,98,.35),transparent 65%),linear-gradient(135deg,#0a2a20,#0d1b22 70%);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#169b62 33.3%,#fff 33.3% 66.6%,#ff883e 66.6%) 1}
+.hero-in{max-width:1200px;margin:0 auto;padding:56px 20px 52px;display:grid;grid-template-columns:1.08fr 1fr;gap:40px;align-items:center}
+.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600;color:#6fdcae}
+.hero h1 em{font-style:normal;color:#ff9d5c}
+.hero p.lede{color:#c4d3cc;font-size:1.08rem;max-width:54ch;margin:0 0 24px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;color:#f2f7f4;border:1px solid rgba(255,255,255,.28);transition:background .15s,transform .15s}
+.btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+.btn.primary{background:#169b62;border-color:#169b62}
+.btn.primary:hover{background:#1bb071}
+.hero-small{margin:22px 0 0;font-size:.78rem;color:#8fa59b;max-width:58ch}
+.hero-art{margin:0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:18px 18px 10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hero-art .draw{animation:none;stroke-dashoffset:0}}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr;padding:36px 16px;gap:28px}}
 h2{font-size:1.4rem;margin:48px 0 6px}
 h3{font-size:1.05rem;margin:22px 0 4px}
 p.lede{color:var(--mute);max-width:70ch;margin:0 0 8px}
@@ -119,11 +156,29 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <a class="brand" href="#top"><i class="flag" aria-hidden="true"><b></b><b></b><b></b></i>Ireland&rsquo;s Finances</a>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="nav-links"><span>Sections</span></button>
+    <div class="nav-links" id="nav-links"></div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">Public data &middot; 1995 to 2025</p>
+      <h1>Ireland: a rich country with <em>struggling people?</em></h1>
+      <p class="lede">Where your tax goes, what has happened to incomes, housing and services, and why one of Europe&rsquo;s richest economies doesn&rsquo;t feel that way to many of the people living in it.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#conclusions">Read the conclusions</a>
+        <a class="btn" href="tool.html">Try it with your own salary</a>
+      </div>
+      <p class="hero-small">Every number is computed from CSO, Eurostat, Revenue and Department of Finance data. Each test was written down before its result was calculated.</p>
+    </div>
+    <figure class="hero-art" id="hero_art"></figure>
+  </div>
+</header>
 <main>
-<h1>Ireland: a rich country with struggling people?</h1>
-<p class="lede">A data-first look at public finances and living standards, 1995 to 2025. Every number and verdict on this page is computed from public data (CSO, Eurostat, Revenue, Department of Finance). The test for each idea was written down before the result was calculated, and verdicts come out as supported, not supported, mixed or inconclusive. The page reports what moved, not why.</p>
-
-<p><a href="tool.html"><b>Try it with your own salary</b></a>: see your tax in any year since 1995, what it buys today, and where you sit among employees.</p>
 
 <h2>1. Where one person's tax goes</h2>
 <p>Follow a salary from left to right: what comes off in payroll taxes to leave your take-home pay, what goes in VAT when you spend it, and what all that tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
@@ -652,6 +707,38 @@ for(const [id, list] of Object.entries(D.notes||{})){
     + list.map((n,k)=>`<li><span class="n">${k+1}</span><b>${escHtml(String(n.x))}: ${escHtml(n.title)}.</b> ${escHtml(n.text)}${srcLink(n)}</li>`).join('') + '</ol>';
   box.after(el);
 }
+// header graphic (drawn from the same series as section 2) and section navigation
+(()=>{
+  const lines = [['GDP per head','GDP per head','#ff9d5c'],['Personal consumption per head','What households spend','#4fd69c']];
+  const W=520,H=300,L=10,R=12,T=58,B=28, all=lines.flatMap(l=>D.index_1995[l[0]]);
+  const x0=Math.min(...all.map(p=>p[0])), x1=Math.max(...all.map(p=>p[0])), y1=Math.max(...all.map(p=>p[1]))*1.04, y0=80;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+  let o = `<defs>${lines.map((l,i)=>`<linearGradient id="hg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l[2]}" stop-opacity=".32"/><stop offset="1" stop-color="${l[2]}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
+  [.25,.5,.75,1].forEach(f=>{ const y=H-B-f*(H-T-B); o+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".07"/>`; });
+  lines.forEach((l,i)=>{
+    const pts=D.index_1995[l[0]], path=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(''), e=pts[pts.length-1];
+    o+=`<path d="${path}L${X(e[0])},${H-B}L${X(pts[0][0])},${H-B}Z" fill="url(#hg${i})"/><path class="draw" pathLength="1" d="${path}" fill="none" stroke="${l[2]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(e[0])}" cy="${Y(e[1])}" r="5" fill="${l[2]}"/>`;
+    const tx=L+i*245;
+    o+=`<text x="${tx}" y="28" fill="${l[2]}" font-size="30" font-weight="750">${(e[1]/100).toFixed(1)}&#215;</text><text x="${tx}" y="47" fill="#c4d3cc" font-size="12.5">${l[1]}</text>`;
+  });
+  o+=`<text x="${L}" y="${H-8}" fill="#8fa59b" font-size="11">${x0}</text><text x="${W/2}" y="${H-8}" fill="#8fa59b" font-size="11" text-anchor="middle">per person, after inflation</text><text x="${W-R}" y="${H-8}" fill="#8fa59b" font-size="11" text-anchor="end">${x1}</text>`;
+  document.getElementById('hero_art').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Since ${x0}, GDP per head has grown far faster than what households spend per head">${o}</svg>`;
+
+  const names = ['Your tax','GDP','Government','Costs','Housing','Hospitals','Poverty','Welfare','Europe','Conclusions','Method'];
+  const heads = [...document.querySelectorAll('main h2')], box = document.getElementById('nav-links'), btn = document.querySelector('.nav-btn');
+  const links = heads.map((h,i)=>{ if(!h.id) h.id='s'+(i+1); const a=document.createElement('a'); a.href='#'+h.id; a.textContent=names[i]||h.textContent; box.appendChild(a); return a; });
+  const close = ()=>{ box.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click', e=>{ e.stopPropagation(); btn.setAttribute('aria-expanded', String(box.classList.toggle('open'))); });
+  document.addEventListener('click', e=>{ if(!box.contains(e.target)) close(); });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
+  const spy = ()=>{
+    let cur = -1; heads.forEach((h,i)=>{ if(h.getBoundingClientRect().top < 140) cur=i; });
+    links.forEach((a,i)=> i===cur ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));
+    btn.firstElementChild.textContent = cur<0 ? 'Sections' : names[cur];
+  };
+  addEventListener('scroll', spy, {passive:true}); spy();
+})();
 </script>
 </body>
 </html>
