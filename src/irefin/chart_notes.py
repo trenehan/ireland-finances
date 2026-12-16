@@ -122,10 +122,15 @@ def build() -> dict[str, list[dict]]:
 
     h = _t("housing")["rent_dublin_monthly"]
     e = _t("earnings")["avg_weekly_earnings"]
-    add("c_rent", 2011, "Rents bottom out",
+    med = _t("earnings_distribution")["p50"]
+    add("c_rent_eur", 2011, "Rents bottom out",
         f"Average Dublin rent had fallen from €{h[2008]:,.0f} a month in 2008 to €{h[2011]:,.0f} after the crash.", "Dublin")
+    add("c_rent_eur", 2025, "Still rising",
+        f"Average Dublin rent rose from €{h[2020]:,.0f} a month in 2020 to €{h[2025]:,.0f} in 2025, up {pc(h[2020], h[2025]):.0f}%.", "Dublin")
     add("c_rent", 2019, "Rents outrun pay",
-        f"Between 2011 and 2019 average Dublin rent rose {pc(h[2011], h[2019]):.0f}%, to €{h[2019]:,.0f} a month. Average weekly earnings rose {pc(e[2011], e[2019]):.0f}%.", "Dublin")
+        f"Between 2011 and 2019 average Dublin rent rose {pc(h[2011], h[2019]):.0f}%, while average pay rose {pc(e[2011], e[2019]):.0f}% and median pay {pc(med[2011], med[2019]):.0f}%.", "Dublin, % of average pay")
+    add("c_rent", 2025, "Why the two lines differ",
+        f"From 2020 to 2025 Dublin rent rose {pc(h[2020], h[2025]):.0f}%. Average pay rose {pc(e[2020], e[2025]):.0f}%, so rent as a share of average pay looks flat. Median pay rose only {pc(med[2020], med[2025]):.0f}%, so as a share of median pay rent went from {h[2020] * 1200 / med[2020]:.0f}% to {h[2025] * 1200 / med[2025]:.0f}%. 2020 is an unusual base year because of Covid: from 2019, rent rose {pc(h[2019], h[2025]):.0f}% and median pay {pc(med[2019], med[2025]):.0f}%.", "Dublin, % of median pay")
 
     r = a["mortgage_rate_pct"]
     pay = a["payment_pct_of_compensation"]

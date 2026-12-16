@@ -141,7 +141,15 @@ def build_data() -> dict:
     ex = xc.groupby("year")["deduction_diff_pct_of_gross"].agg(lambda v: float(v.abs().max()))
     d["crosscheck"] = {"exact_years": [int(y) for y in ex.index if ex.loc[y] < 0.001], "gap_2024": round(float(ex.loc[2024]), 1), "gap_2025": round(float(ex.loc[2025]), 1)}
     d["rent_dublin_pct_earnings"] = _series(aff.reset_index(), "year", "rent_dublin_pct_avg_gross_earnings")
-    d["rent_other_pct_earnings"] = _series(aff.reset_index(), "year", "rent_other_pct_avg_gross_earnings")
+    median_pay = _r("earnings_distribution").set_index("year")["p50"]
+    rents = {"Dublin": ho["rent_dublin_monthly"], "Other counties": ho["rent_other_counties_mean_monthly"]}
+    d["rent_eur"] = {("Dublin" if n == "Dublin" else "Other counties (mean)"): [[int(y), round(float(v))] for y, v in s_.dropna().items()] for n, s_ in rents.items()}
+    d["rent_pct"] = {
+        "Dublin, % of average pay": _series(aff.reset_index(), "year", "rent_dublin_pct_avg_gross_earnings"),
+        "Dublin, % of median pay": [[int(y), round(float(v), 3)] for y, v in (rents["Dublin"] * 1200 / median_pay).dropna().items()],
+        "Other counties, % of average pay": _series(aff.reset_index(), "year", "rent_other_pct_avg_gross_earnings"),
+        "Other counties, % of median pay": [[int(y), round(float(v), 3)] for y, v in (rents["Other counties"] * 1200 / median_pay).dropna().items()],
+    }
     pn = _r("poverty_national")
     d["poverty"] = {
         "At risk of poverty (Eurostat, ECHP/SILC)": _series(pa.reset_index(), "year", "arop_rate"),
@@ -290,8 +298,10 @@ a{color:var(--accent)}
 <div class="grid2">
 <div class="card"><h3>Median house price / annual pay</h3><div class="chart"><canvas id="c_p2e"></canvas></div>
 <p class="note">Prices before 2005 are ESTIMATED (CSO average-price growth anchored to 2005); 2005 to 2009 are back-cast from the price index. The earnings survey changes in 2006/2008, so the compensation series is the consistent one.</p></div>
-<div class="card"><h3>Rent as % of one average earner's gross pay</h3><div class="chart"><canvas id="c_rent"></canvas></div>
-<p class="note">RTB average rent from 2008. "Other counties" is an unweighted mean of 25 counties.</p></div>
+<div class="card"><h3>Average rent (EUR a month)</h3><div class="chart"><canvas id="c_rent_eur"></canvas></div>
+<p class="note">What rent actually costs, not adjusted for inflation or pay. RTB average rent from 2008. "Other counties" is an unweighted mean of 25 counties.</p></div>
+<div class="card"><h3>Rent as a % of one person's gross pay</h3><div class="chart tall"><canvas id="c_rent"></canvas></div>
+<p class="note">How big rent is next to pay. A flat line means rent and pay rose at the same rate, not that rent stood still. Average pay is pulled up by high earners; median pay is what the person in the middle earns (available from 2011, from a different CSO source).</p></div>
 <div class="card"><h3>Mortgage payment as % of annual pay</h3><div class="chart"><canvas id="c_mort"></canvas></div>
 <p class="note">Repayment on a mortgage of 90% of the median price over 30 years at the prevailing variable rate (building societies to 2007, Central Bank after). Illustrative: ignores deposits, fixed rates and lending rules. Rate data end in 2023.</p></div>
 </div>
@@ -472,7 +482,8 @@ line('c_p2e', D.afford_long, {scales:{x:{type:'linear',grid:{display:false}},y:{
 line('c_mort', D.mortgage_payment, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of pay'}}}});
 line('c_wip', D.wait_ipdc, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}});
 line('c_wop', D.wait_op, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true}}});
-line('c_rent', {'Dublin':D.rent_dublin_pct_earnings,'Other counties (mean)':D.rent_other_pct_earnings}, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of gross earnings'}}}});
+line('c_rent_eur', D.rent_eur, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'EUR a month'}}}});
+line('c_rent', D.rent_pct, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of gross earnings'}}}});
 line('c_welf', D.welfare, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:false,title:{display:true,text:'1998 = 100'}}}});
 line('c_wshare', D.welfare_share, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of average weekly pay'}}}});
 line('c_pov', D.poverty, {scales:{x:{type:'linear',grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'% of people'}}}});

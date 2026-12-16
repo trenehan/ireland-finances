@@ -83,7 +83,7 @@ def test_report_is_built_from_data_and_complete():
     for i in range(len(j["years"])):
         tot = j["left_after_vat"][i] + j["vat_estimate"][i] + j["income_tax"][i] + j["usc"][i] + j["prsi"][i]
         assert abs(tot - 100_000) < 5, (j["years"][i], tot)
-    assert html.count("<canvas") == 22
+    assert html.count("<canvas") == 23
     assert "cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1" in html  # pinned library version
 
 
@@ -117,7 +117,7 @@ def test_chart_notes_all_anchor_to_a_real_chart_and_year():
     # line charts: the named series must exist and contain the anchored year
     lines = {
         "c_gov": d["gov"], "c_ct": {"Corporation tax share": d["ct_share"]}, "c_ct10": d["ct_top10_share"],
-        "c_p2e": d["afford_long"], "c_rent": {"Dublin": d["rent_dublin_pct_earnings"]}, "c_mort": d["mortgage_payment"],
+        "c_p2e": d["afford_long"], "c_rent": d["rent_pct"], "c_rent_eur": d["rent_eur"], "c_mort": d["mortgage_payment"],
         "c_wip": d["wait_ipdc"], "c_wop": d["wait_op"], "c_pov": d["poverty"], "c_ten": d["arop_tenure"],
         "c_welf": d["welfare"], "c_wshare": d["welfare_share"],
         "p_cons": d["peers"]["household_consumption_pps_per_head"], "p_price": d["peers"]["price_level_household_consumption_eu27_100"],
