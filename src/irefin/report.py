@@ -320,6 +320,7 @@ a{color:var(--accent)}
 .fl-t{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .fl-b{font-size:15px;fill:var(--mute)}
 .fl-big{font-size:22px;font-weight:700}
+.fl-lab{font-size:15px;font-weight:600}
 .fl-huge{font-size:38px;font-weight:800;fill:#1b9e77}
 .fl-m{font-size:15px;fill:var(--mute)}
 .fl-s{font-size:12.5px}
@@ -442,7 +443,7 @@ a{color:var(--accent)}
 <p class="note">Source: Eurostat. PPS adjusts for national price levels. Ireland's GDP-based ratios (tax take as % of GDP) are distorted and are not charted. The UK stops reporting around 2019/2020.</p>
 
 <h2>7. Where one person's tax goes</h2>
-<p>Follow a salary from left to right: what is taken in tax, what is left, and what the tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
+<p>Follow a salary from left to right: what comes off in payroll taxes to leave your take-home pay, what goes in VAT when you spend it, and what all that tax is spent on. Pick a salary, then drag the year or press play. Amounts are in 2025 prices, so every year has the same buying power.</p>
 <div class="card flow" id="flow"></div>
 <details class="notes"><summary>How this is worked out, and its limits</summary>
 <p class="note">A single PAYE employee with standard credits only. Income tax is from official Revenue and Department of Finance tables, USC and PRSI from 2011 onward are from published rates, and the 2001 to 2010 health levy, income levy and PRSI were derived from Eurostat net-earnings data (medium confidence). VAT is an estimate that assumes all take-home pay is spent, so it is an upper bound. Tax is split across spending areas in proportion to each area's share of total government spending that year (2025 uses 2024 shares). That is an illustration: no one's tax is earmarked for a particular service.</p>

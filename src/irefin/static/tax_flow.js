@@ -10,7 +10,7 @@
     { name: () => 'PRSI', c: '#8c5bd1' },
     { name: () => 'VAT (estimate)', c: '#c0397f' },
   ];
-  const KEEP = '#1b9e77';
+  const KEEP = '#1b9e77', NET = '#2f9fb3';
   const SHORT = { 'Recreation, culture and religion': 'Culture & sport', 'Housing and community amenities': 'Housing', 'Environmental protection': 'Environment',
     'General public services': 'Running the State & debt', 'Public order and safety': 'Gardaí, courts, prisons', 'Economic affairs': 'Economy & transport' };
   const FCOL = ['#d1493f', '#e8833a', '#d9a400', '#7a9e2f', '#2aa9c8', '#4a7c59', '#b0688f', '#6b7fd7', '#9a7b4f', '#7d8597'];
@@ -83,12 +83,13 @@
   }
 
   function sankey(v) {
-    const W = 1000, H = 580, P = 10, X0 = 128, X1 = 382, X2 = 590, X3 = 778, NW = 14, G = 26;
-    const s = (H - 2 * P - 3 * G - 46) / salary, taxes = v.slice(0, 4), keep = v[4];
-    const tot = taxes.reduce((a, b) => a + b, 0), potH = tot * s, keepH = keep * s;
+    const W = 1000, H = 580, P = 10, X0 = 128, X1 = 330, XV = 442, X2 = 590, X3 = 778, NW = 14, G = 26;
+    const s = (H - 2 * P - 3 * G - 46) / salary, taxes = v.slice(0, 4), keep = v[4], vat = taxes[3], net = keep + vat;
+    const tot = taxes.reduce((a, b) => a + b, 0), potH = tot * s, keepH = keep * s, netH = net * s, vatH = vat * s;
     let out = '', y = P, src = P + (H - 2 * P - salary * s) / 2, pot = P;
     const srcTop = src, mids = [], lab = [];
-    taxes.forEach((t, i) => {
+    // step 1: income tax, USC and PRSI come off the salary
+    taxes.slice(0, 3).forEach((t, i) => {
       const h = t * s, k = `t${i}`;
       out += `<path class="fl-link" data-k="${k}" fill="${TAX[i].c}" d="${ribbon(X0 + NW, src, src + h, X1, y, y + h)}"/>`;
       out += `<path class="fl-link" data-k="${k}" fill="${TAX[i].c}" d="${ribbon(X1 + NW, y, y + h, X2, pot, pot + h)}"/>`;
@@ -97,17 +98,28 @@
       lab.push(`${TAX[i].name(year)}  ${eur(t)}`);
       src += h; pot += h; y += h + G;
     });
-    const keepTop = Math.max(y + 10, H - P - keepH);
-    out += `<path class="fl-link" data-k="keep" fill="${KEEP}" d="${ribbon(X0 + NW, src, src + keepH, X2, keepTop, keepTop + keepH)}"/>`;
+    const netTop = Math.max(y + 10, H - P - netH);
+    out += `<path class="fl-link" data-k="net" fill="${NET}" d="${ribbon(X0 + NW, src, src + netH, X1, netTop, netTop + netH)}"/>`;
+    out += `<rect data-k="net" x="${X1}" y="${netTop}" width="${NW}" height="${netH}" rx="3" fill="${NET}"/>`;
+    // step 2: VAT is paid out of take-home pay, as it is spent
+    const vy = netTop - 14, keepTop = H - P - keepH;
+    out += `<path class="fl-link" data-k="t3" fill="${TAX[3].c}" d="${ribbon(X1 + NW, netTop, netTop + vatH, XV, vy, vy + vatH)}"/>`;
+    out += `<path class="fl-link" data-k="t3" fill="${TAX[3].c}" d="${ribbon(XV + NW, vy, vy + vatH, X2, pot, pot + vatH)}"/>`;
+    out += `<rect data-k="t3" x="${XV}" y="${vy}" width="${NW}" height="${Math.max(vatH, 1.5)}" rx="3" fill="${TAX[3].c}"/>`;
+    out += `<path class="fl-link" data-k="keep" fill="${KEEP}" d="${ribbon(X1 + NW, netTop + vatH, netTop + netH, X2, keepTop, keepTop + keepH)}"/>`;
     out += `<rect data-k="keep" x="${X2}" y="${keepTop}" width="${NW}" height="${keepH}" rx="3" fill="${KEEP}"/>`;
     out += `<rect x="${X0}" y="${srcTop}" width="${NW}" height="${salary * s}" rx="3" fill="#7d8597"/>`;
     out += `<rect x="${X2}" y="${P}" width="${NW}" height="${potH}" rx="3" fill="#7d8597"/>`;
     const ly = spread(mids.map(m => m - 4), 19, P + 12, H);
     lab.forEach((t, i) => { out += `<text data-k="t${i}" class="fl-t" x="${X1 + NW + 8}" y="${ly[i] + 4}">${t.replace('&', '&amp;')}</text>`; });
+    const vm = vy + Math.max(vatH, 16) / 2;
+    out += `<text data-k="t3" class="fl-t" x="${XV + NW + 7}" y="${vm - 3}">VAT as you spend</text><text data-k="t3" class="fl-t" x="${XV + NW + 7}" y="${vm + 14}">${eur(vat)} (est.)</text>`;
     const midS = srcTop + salary * s / 2;
     out += `<text class="fl-t fl-b" text-anchor="end" x="${X0 - 10}" y="${midS - 6}">Salary</text><text class="fl-t fl-big" text-anchor="end" x="${X0 - 10}" y="${midS + 18}">${eur(salary)}</text>`;
+    const nm = netTop + netH / 2;
+    out += `<g data-k="net" text-anchor="end"><text class="fl-t fl-lab" x="${X1 - 12}" y="${nm - 24}">Take-home pay</text><text class="fl-t fl-big" x="${X1 - 12}" y="${nm + 4}">${eur(net)}</text><text class="fl-t fl-s" x="${X1 - 12}" y="${nm + 26}">${eur(net / 12)} a month</text><text class="fl-t fl-s" x="${X1 - 12}" y="${nm + 43}">what hits your bank</text></g>`;
     const km = keepTop + keepH / 2;
-    out += `<text class="fl-t fl-b" x="${X2 + NW + 14}" y="${km - 16}">You keep</text><text class="fl-t fl-huge" fill="${KEEP}" x="${X2 + NW + 14}" y="${km + 20}">${eur(keep)}</text><text class="fl-t fl-m" x="${X2 + NW + 14}" y="${km + 44}">${eur(keep / 12)} a month</text>`;
+    out += `<text class="fl-t fl-b" x="${X2 + NW + 14}" y="${km - 16}">Left after VAT</text><text class="fl-t fl-huge" fill="${KEEP}" x="${X2 + NW + 14}" y="${km + 20}">${eur(keep)}</text><text class="fl-t fl-m" x="${X2 + NW + 14}" y="${km + 44}">${eur(keep / 12)} a month</text>`;
     // fan out to spending areas
     const sh = v.slice(5), sum = sh.reduce((a, b) => a + b, 0), n = sh.length;
     const FH = Math.max(potH, 262), fg = (FH - potH) / (n - 1);
@@ -122,17 +134,23 @@
     sh.forEach((p, i) => {
       out += `<text data-k="f${i}" class="fl-t fl-s" x="${X3 + NW + 4}" y="${fy[i] + 1}">${fname(F.functions[i]).replace('&', '&amp;')}</text><text data-k="f${i}" class="fl-t fl-s fl-v" x="${X3 + NW + 4}" y="${fy[i] + 13}">${eur(tot * p / sum)}</text>`;
     });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow of a ${eur(salary)} salary into taxes, take-home pay and public spending in ${year}">${out}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow of a ${eur(salary)} salary into payroll taxes and take-home pay, then VAT on spending, and public spending in ${year}">${out}</svg>`;
   }
 
   function bars(v) {
-    const taxes = v.slice(0, 4), keep = v[4], tot = taxes.reduce((a, b) => a + b, 0), sh = v.slice(5), sum = sh.reduce((a, b) => a + b, 0);
-    const parts = taxes.map((t, i) => ({ k: `t${i}`, n: TAX[i].name(year), v: t, c: TAX[i].c })).concat([{ k: 'keep', n: 'You keep', v: keep, c: KEEP }]);
+    const taxes = v.slice(0, 4), keep = v[4], net = keep + taxes[3], tot = taxes.reduce((a, b) => a + b, 0), sh = v.slice(5), sum = sh.reduce((a, b) => a + b, 0);
+    const parts = taxes.map((t, i) => ({ k: `t${i}`, n: TAX[i].name(year), v: t, c: TAX[i].c })).concat([{ k: 'keep', n: 'Left after VAT', v: keep, c: KEEP }]);
+    const row = p => `<div class="fl-row" data-k="${p.k}"><span class="fl-dot" style="background:${p.c}"></span><span>${p.n}</span><b>${eur(p.v)}</b></div>`;
+    const stack = (ps, of) => `<div class="fl-stack">${ps.map(p => `<i data-k="${p.k}" style="width:${p.v / of * 100}%;background:${p.c}"></i>`).join('')}</div>`;
+    const home = { k: 'net', n: '<strong>Take-home pay</strong>', v: net, c: NET };
     const top = Math.max(...sh);
-    return `<h4>Your ${eur(salary)} splits into</h4>
-      <div class="fl-stack">${parts.map(p => `<i data-k="${p.k}" style="width:${p.v / salary * 100}%;background:${p.c}"></i>`).join('')}</div>
-      ${parts.map(p => `<div class="fl-row" data-k="${p.k}"><span class="fl-dot" style="background:${p.c}"></span><span>${p.n}</span><b>${eur(p.v)}</b></div>`).join('')}
-      <h4>And your ${eur(tot)} of tax goes on</h4>
+    return `<h4>1. From your ${eur(salary)} salary</h4>
+      ${stack(parts.slice(0, 3).concat([home]), salary)}
+      ${parts.slice(0, 3).concat([home]).map(row).join('')}
+      <h4>2. When you spend your ${eur(net)} take-home pay</h4>
+      ${stack(parts.slice(3), net)}
+      ${parts.slice(3).map(row).join('')}
+      <h4>3. Your ${eur(tot)} of tax, including VAT, goes on</h4>
       ${sh.map((p, i) => `<div class="fl-fn" data-k="f${i}"><div class="fl-row"><span>${fname(F.functions[i])}</span><b>${eur(tot * p / sum)}</b></div><div class="fl-track"><i style="width:${p / top * 100}%;background:${FCOL[i]}"></i></div></div>`).join('')}`;
   }
 
@@ -141,7 +159,7 @@
     const box = $('.fl-draw');
     box.innerHTML = box.clientWidth < 620 ? bars(v) : sankey(v);
     const tot = v[0] + v[1] + v[2] + v[3];
-    $('.fl-head').innerHTML = `In <b>${year}</b>, about <b>${Math.round(tot / salary * 100)}%</b> of this salary went in tax, including VAT on what was spent.`;
+    $('.fl-head').innerHTML = `In <b>${year}</b>, about <b>${Math.round((tot - v[3]) / salary * 100)}%</b> of this salary came off in payroll taxes. Add the VAT paid when the rest is spent and about <b>${Math.round(tot / salary * 100)}%</b> went in tax.`;
     $('output').textContent = year;
     breakdown(v);
   }
@@ -151,7 +169,8 @@
     const tot = v[0] + v[1] + v[2] + v[3], sh = v.slice(5);
     if (!k) { el.textContent = year === 2010 ? '2010 is unusual: the bank bailout was counted as government spending that year, which is why “Economy & transport” is so large.' : 'Hover or tap any part to see what it is.'; return; }
     let t;
-    if (k === 'keep') t = `You keep ${eur(v[4])} a year (${eur(v[4] / 12)} a month), after tax and estimated VAT.`;
+    if (k === 'net') t = `Take-home pay: ${eur(v[3] + v[4])} a year (${eur((v[3] + v[4]) / 12)} a month). This is what hits your bank account, after income tax, ${TAX[1].name(year)} and PRSI.`;
+    else if (k === 'keep') t = `Left after VAT: ${eur(v[4])} a year (${eur(v[4] / 12)} a month). Your take-home pay, less the estimated VAT you pay if you spend all of it.`;
     else if (k[0] === 't') { const i = +k.slice(1); t = `${TAX[i].name(year)}: ${eur(v[i])} a year, ${eur(v[i] / 12)} a month, ${(v[i] / salary * 100).toFixed(1)}% of salary.`; }
     else { const i = +k.slice(1); t = `${F.functions[i]}: ${sh[i].toFixed(1)}% of government spending in ${F.shares_year[year]}, so about ${eur(tot * sh[i] / 100)} of this person's tax.`; }
     el.textContent = t;
