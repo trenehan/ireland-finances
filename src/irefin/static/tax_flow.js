@@ -16,6 +16,7 @@
   const FCOL = ['#d1493f', '#e8833a', '#d9a400', '#7a9e2f', '#2aa9c8', '#4a7c59', '#b0688f', '#6b7fd7', '#9a7b4f', '#7d8597'];
   const fname = f => SHORT[f] || f;
 
+  let open = null; // index of the spending area whose breakdown is showing
   let salary = 100000, year = F.years[F.years.length - 1], shown = null, raf = 0, timer = 0;
   const state = () => F.salaries[salary][year].concat(F.shares[year]); // [4 taxes, keep, ...function shares %]
 
@@ -30,7 +31,44 @@
     </div>
     <div class="fl-head"></div>
     <div class="fl-draw"></div>
-    <div class="fl-info" aria-live="polite"></div>`;
+    <div class="fl-info" aria-live="polite"></div>
+    <div class="fl-cats"><span>Click a spending area to see what’s inside it:</span>${F.functions.map((f, i) => `<button type="button" data-f="${i}" aria-expanded="false">${fname(f).replace('&', '&amp;')}</button>`).join('')}</div>
+    <div class="fl-sub" hidden>
+      <div class="fl-sub-head"><h4></h4><button type="button" class="fl-play" aria-label="Play through the years">▶ Play</button><span class="fl-sub-year"></span><button type="button" class="fl-close" aria-label="Close breakdown">✕</button></div>
+      <p class="fl-sub-total"></p>
+      <div class="fl-sub-rows"></div>
+      <p class="note"></p>
+    </div>`;
+
+  const panel = $('.fl-sub');
+  function breakdown(v) {
+    if (open === null) return;
+    const B = F.breakdowns[open], a = B.shares[Math.floor(year)], tot = (v[0] + v[1] + v[2] + v[3]) * v[5 + open] / v.slice(5).reduce((x, y) => x + y, 0);
+    const top = Math.max(...a, 1);
+    panel.querySelector('.fl-sub-year').textContent = year;
+    panel.querySelector('.fl-sub-total').innerHTML = `<b>${eur(tot)}</b> of the tax on a ${eur(salary)} salary (${eur(tot / 12)} a month), split the way the State split this spending:`;
+    panel.querySelectorAll('.fl-sub-rows .fl-fn').forEach((row, j) => {
+      const amt = tot * a[j] / 100;
+      row.querySelector('b').textContent = (amt <= -0.5 ? '−' : '') + eur(Math.abs(amt));
+      row.querySelector('small').textContent = Math.round(a[j]) === 0 && a[j] !== 0 ? (a[j] > 0 ? '<1%' : '0%') : Math.round(a[j]) + '%';
+      row.querySelector('i').style.width = Math.max(0, a[j]) / top * 100 + '%';
+    });
+    const notes = [];
+    if (F.shares_year[year] !== year) notes.push(`Spending figures for ${year} are not out yet, so this uses the ${F.shares_year[year]} split.`);
+    if (year === 2010 && F.functions[open] === 'Economic affairs') notes.push('Most of “Business, jobs and general economic support” in 2010 is the bank bailout.');
+    notes.push('Source: Eurostat, government expenditure by function (COFOG). A proportional share: tax is not earmarked.');
+    panel.querySelector('.note').textContent = notes.join(' ');
+  }
+  function show(i) {
+    open = i === open ? null : i;
+    root.querySelectorAll('.fl-cats button').forEach(b => b.setAttribute('aria-expanded', String(+b.dataset.f === open)));
+    panel.hidden = open === null;
+    if (open === null) return;
+    panel.querySelector('h4').textContent = `What’s inside ${F.functions[open].toLowerCase()}`;
+    panel.querySelector('.fl-sub-rows').innerHTML = F.breakdowns[open].names.map(n => `<div class="fl-fn"><div class="fl-row"><span>${n}</span><b></b><small></small></div><div class="fl-track"><i style="background:${FCOL[open]}"></i></div></div>`).join('');
+    breakdown(shown || state());
+    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
 
   function ribbon(x0, t0, b0, x1, t1, b1) {
     const m = (x0 + x1) / 2;
@@ -105,6 +143,7 @@
     const tot = v[0] + v[1] + v[2] + v[3];
     $('.fl-head').innerHTML = `In <b>${year}</b>, about <b>${Math.round(tot / salary * 100)}%</b> of this salary went in tax, including VAT on what was spent.`;
     $('output').textContent = year;
+    breakdown(v);
   }
 
   function info(k) {
@@ -134,17 +173,28 @@
     setTimeout(() => { if (shown !== to && state().every((x, i) => x === to[i])) { cancelAnimationFrame(raf); draw(to); } }, 900);
   }
 
-  function stop() { clearInterval(timer); timer = 0; $('.fl-play').textContent = '▶ Play'; }
+  const playLabel = t => root.querySelectorAll('.fl-play').forEach(b => { b.textContent = t; });
+  function stop() { clearInterval(timer); timer = 0; playLabel('▶ Play'); }
   const range = $('input[type=range]');
   range.addEventListener('input', () => { stop(); year = +range.value; go(true); });
-  $('.fl-play').addEventListener('click', () => {
+  root.querySelectorAll('.fl-play').forEach(btn => btn.addEventListener('click', () => {
     if (timer) { stop(); return; }
     if (year === F.years[F.years.length - 1]) { year = F.years[0]; range.value = year; go(true); }
-    $('.fl-play').textContent = '❚❚ Pause';
+    playLabel('❚❚ Pause');
     timer = setInterval(() => {
       if (year >= F.years[F.years.length - 1]) { stop(); return; }
       year += 1; range.value = year; go(true);
     }, 950);
+  }));
+  root.querySelectorAll('.fl-cats button').forEach(b => b.addEventListener('click', () => show(+b.dataset.f)));
+  $('.fl-close').addEventListener('click', () => show(open));
+  // pointerup rather than click: while playing, the diagram is redrawn between press and release
+  let down = null;
+  $('.fl-draw').addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  $('.fl-draw').addEventListener('pointerup', e => {
+    const t = e.target.closest('[data-k^=f]');
+    if (t && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) show(+t.dataset.k.slice(1));
+    down = null;
   });
   root.querySelectorAll('.fl-chips button').forEach(b => b.addEventListener('click', () => { salary = +b.dataset.s; go(true); }));
   const pick = e => { const t = e.target.closest('[data-k]'); if (t) info(t.dataset.k); };

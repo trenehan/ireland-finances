@@ -27,6 +27,44 @@ def _series(df: pd.DataFrame, x: str, y: str) -> list:
     return [[int(a), round(float(b), 3)] for a, b in zip(d[x], d[y])]
 
 
+# Plainer names for COFOG level-2 lines; anything not listed keeps its Eurostat name.
+COFOG_PLAIN = {
+    "GF0101": "Government departments, Revenue, foreign affairs", "GF0102": "Overseas aid", "GF0103": "General government services",
+    "GF0106": "Other public services", "GF0107": "Interest on the national debt",
+    "GF0201": "Defence Forces", "GF0203": "Military aid abroad", "GF0205": "Other defence",
+    "GF0301": "Garda\u00ed", "GF0302": "Fire services", "GF0303": "Courts", "GF0306": "Other safety and justice",
+    "GF0401": "Business, jobs and general economic support", "GF0402": "Farming, forestry and fishing", "GF0403": "Energy",
+    "GF0404": "Manufacturing, construction and mining", "GF0405": "Roads and public transport", "GF0406": "Communications", "GF0409": "Other economic spending",
+    "GF0502": "Sewage and waste water", "GF0503": "Pollution reduction", "GF0504": "Nature and landscape", "GF0506": "Other environmental",
+    "GF0606": "Other housing and community",
+    "GF0701": "Medicines and medical equipment", "GF0702": "GPs, clinics and other outpatient care", "GF0703": "Hospitals", "GF0704": "Public health", "GF0706": "Other health, including administration",
+    "GF0801": "Sport and recreation", "GF0802": "Arts and culture", "GF0803": "Broadcasting (incl. RT\u00c9)", "GF0804": "Religious and community services", "GF0806": "Other culture and recreation",
+    "GF0901": "Primary schools and pre-school", "GF0902": "Secondary schools", "GF0903": "Further education and training", "GF0904": "Universities and colleges",
+    "GF0905": "Education not tied to a level", "GF0906": "School transport, meals and other services", "GF0908": "Other education",
+    "GF1001": "Sickness and disability", "GF1002": "Pensions and supports for older people", "GF1003": "Widows', widowers' and survivors' pensions",
+    "GF1004": "Family and children", "GF1005": "Unemployment", "GF1006": "Housing supports (e.g. HAP)", "GF1007": "Poverty, homelessness, refugees and similar", "GF1009": "Other, including administration",
+}
+
+
+def flow_breakdowns(functions: list[str], shares_year: dict[int, int]) -> list[dict]:
+    """For each spending area, its sub-areas as % of that area, per diagram year (COFOG level 2)."""
+    c = _r("cofog").dropna(subset=["eur_m"])
+    code_of = {r["name"]: r["code"] for _, r in c[c["code"].str.len() == 4].drop_duplicates("code").iterrows()}
+    names = c.drop_duplicates("code").set_index("code")["name"]
+    wide = c.pivot(index="year", columns="code", values="eur_m")
+    out = []
+    for f in functions:
+        parent = code_of[f]
+        kids = [k_ for k_ in wide.columns if len(k_) == 6 and k_.startswith(parent) and wide[k_].abs().sum() > 0]
+        kids.sort(key=lambda k_: -wide[k_].iloc[-1])
+        label = lambda k_: COFOG_PLAIN.get(k_, "Research" if names[k_].startswith("R&D") else names[k_])
+        out.append({
+            "names": [label(k_) for k_ in kids],
+            "shares": {int(y): [round(float(wide.loc[u, k_] / wide.loc[u, parent] * 100), 2) for k_ in kids] for y, u in shares_year.items()},
+        })
+    return out
+
+
 def build_data() -> dict:
     na, pop, cpi = _r("national_accounts").set_index("year"), _r("population_migration").set_index("year"), _r("cpi").set_index("year")["cpi_avg"]
     hh, gov, taxc = _r("household_income").set_index("year"), _r("gov_summary").set_index("year"), _r("tax_composition").set_index("year")
@@ -195,6 +233,7 @@ def build_data() -> dict:
         "shares_year": {int(y): int(v) for y, v in al.groupby("year")["shares_year_used"].first().items()},
         "salaries": {},
     }
+    d["flow"]["breakdowns"] = flow_breakdowns(order, d["flow"]["shares_year"])
     for sal in (30_000, 50_000, 100_000, 150_000):
         q = j[(j["scenario"] == f"real_{sal}") & (j["coverage"] == "complete")].set_index("year")
         kk = k.reindex(q.index)
@@ -285,6 +324,22 @@ a{color:var(--accent)}
 .fl-m{font-size:15px;fill:var(--mute)}
 .fl-s{font-size:12.5px}
 .fl-v{font-size:11.5px;fill:var(--mute)}
+.fl-cats{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.fl-cats span{font-size:.88rem;color:var(--mute);flex-basis:100%}
+.flow .fl-cats button{font-size:.82rem;padding:5px 11px}
+.flow .fl-cats button[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fl-draw [data-k^=f]{cursor:pointer}
+.fl-sub{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.fl-sub[hidden]{display:none}
+.fl-sub-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fl-sub-head h4{margin:0;font-size:1rem;flex:1 1 200px}
+.flow .fl-sub-head button{background:var(--card)}
+.fl-sub-year{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.fl-sub-total{margin:6px 0 12px;font-size:.9rem}
+.fl-sub .fl-track{background:var(--card)}
+.fl-sub .fl-track i{transition:width .3s}
+.fl-sub .fl-row small{color:var(--mute);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.fl-sub .note{margin-top:10px}
 .fl-info{min-height:2.8em;margin-top:6px;color:var(--mute);font-size:.88rem}
 .fl-draw h4{margin:18px 0 8px;font-size:.95rem}
 .fl-stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:10px}

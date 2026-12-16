@@ -159,3 +159,16 @@ def test_flow_diagram_data_adds_up_for_every_salary_and_year():
         assert abs(sum(shares) - 100) < 0.05, y
     bailout = f["functions"].index("Economic affairs")
     assert f["shares"]["2010"][bailout] > 2 * f["shares"]["2009"][bailout]  # what the 2010 message in the diagram says
+
+
+def test_every_spending_area_has_a_breakdown_that_adds_up_in_every_year():
+    html = REPORT.read_text(encoding="utf-8")
+    f = json.loads(re.search(r"const D = (\{.*?\});\nconst css", html, re.S).group(1))["flow"]
+    assert len(f["breakdowns"]) == len(f["functions"]) == 10
+    for name, b in zip(f["functions"], f["breakdowns"]):
+        assert set(b["shares"]) == {str(y) for y in f["years"]}, name
+        for y, shares in b["shares"].items():
+            assert len(shares) == len(b["names"]), (name, y)
+            assert abs(sum(shares) - 100) < 0.6, (name, y, sum(shares))
+    sp = f["breakdowns"][f["functions"].index("Social protection")]
+    assert sp["names"][0] == "Pensions and supports for older people"
